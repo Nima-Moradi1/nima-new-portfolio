@@ -1,42 +1,41 @@
 import type { MetadataRoute } from "next";
-import { portfolio } from "@/content/portfolio";
-import {
-  findCaseStudy,
-  projectPath,
-  projectSlugs,
-} from "@/content/project-evidence";
-import { getLanguagePaths, getLocalizedPath } from "@/i18n/paths";
+import { findCaseStudy } from "@/content/project-evidence";
+import { getLocalizedPath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
-import { siteUrl } from "@/lib/site";
+import { getPortfolio } from "@/lib/seo/catalog";
+import {
+  absoluteLanguageUrls,
+  absoluteUrl,
+  indexablePaths,
+} from "@/lib/seo/urls";
+import { CONTENT_UPDATED, site } from "@/lib/site";
 
-// Case-study routes come from the slug registry, so a new or removed project
-// cannot leave the sitemap out of step with the route folders.
-const routes = [
-  { pathname: "/", priority: 1 },
-  ...projectSlugs.map((slug) => ({
-    pathname: projectPath(slug),
-    priority: findCaseStudy(portfolio.projects, slug).featured ? 0.9 : 0.8,
-  })),
-];
-
+/**
+ * Every indexable page in every locale, with its language alternates, the
+ * date of the last content change and the images it shows. The routes come
+ * from the slug registry, so a new or removed project cannot leave the
+ * sitemap out of step with the route folders.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = new Date(CONTENT_UPDATED);
+  const projects = getPortfolio(routing.defaultLocale).projects;
 
-  return routes.flatMap(({ pathname, priority }) => {
-    const languagePaths = getLanguagePaths(pathname);
-    const languages = Object.fromEntries(
-      Object.entries(languagePaths).map(([locale, path]) => [
-        locale,
-        `${siteUrl}${path}`,
-      ]),
-    );
+  return indexablePaths.flatMap(({ pathname, slug }) => {
+    const project = slug ? findCaseStudy(projects, slug) : undefined;
+    const images = project
+      ? [
+          project.image,
+          ...(project.caseStudy.gallery ?? []).map((image) => image.src),
+        ]
+      : [site.portrait.path];
 
     return routing.locales.map((locale) => ({
-      url: `${siteUrl}${getLocalizedPath(locale, pathname)}`,
+      url: absoluteUrl(getLocalizedPath(locale, pathname)),
       lastModified,
       changeFrequency: "monthly" as const,
-      priority,
-      alternates: { languages },
+      priority: project ? (project.featured ? 0.9 : 0.8) : 1,
+      alternates: { languages: absoluteLanguageUrls(pathname) },
+      images: [...new Set(images)].map(absoluteUrl),
     }));
   });
 }
