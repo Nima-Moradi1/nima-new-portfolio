@@ -35,7 +35,7 @@ function getServerThemeSnapshot(): Theme {
   return "dark";
 }
 
-function applyTheme(theme: Theme) {
+function commitTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
   try {
@@ -44,6 +44,25 @@ function applyTheme(theme: Theme) {
     // The theme still works when storage is unavailable or disabled.
   }
   window.dispatchEvent(new Event(THEME_EVENT));
+}
+
+/**
+ * Switches the theme. Where the browser supports view transitions the two
+ * themes cross-fade (opacity only, on the compositor); with reduced motion or
+ * without support the switch is instant.
+ */
+function applyTheme(theme: Theme) {
+  const prefersReducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (
+    prefersReducedMotion ||
+    typeof document.startViewTransition !== "function"
+  ) {
+    commitTheme(theme);
+    return;
+  }
+  document.startViewTransition(() => commitTheme(theme));
 }
 
 type ThemeProviderProps = {

@@ -3,22 +3,37 @@ import { Slot as SlotPrimitive } from "radix-ui";
 import * as React from "react";
 import { cn } from "@/lib/cn";
 
+/*
+ * The badge vocabulary (DESIGN_SYSTEM.md, "Badges"). Every badge is a 12px
+ * pill with a hairline border. There are three meanings and no others:
+ * - tech:   a technology name. Outline only, muted-bright text.
+ * - status: a disclosure level (Confidential, Internal platform, Pre-release,
+ *           MVP). Neutral surface fill, paper text, optional leading icon.
+ * - signal: the single thing that matters in a card or section ("Current").
+ *           Signal-soft text on the faint signal tint. At most one per card.
+ */
+const tech = "border-border bg-transparent font-normal text-muted-bright";
+const status = "border-border bg-surface text-foreground";
+const signal = "border-border bg-accent text-signal-soft";
+
 const badgeVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium transition-[color,background-color,border-color,box-shadow] [&>svg]:pointer-events-none [&>svg]:size-3 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20",
+  "inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-(length:--text-micro) leading-[1.35] font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "border-transparent bg-primary text-primary-foreground",
-        secondary: "border-transparent bg-secondary text-secondary-foreground",
-        destructive:
-          "border-transparent bg-destructive text-destructive-foreground",
-        outline: "border-border bg-transparent text-foreground",
-        muted: "border-transparent bg-muted text-muted-foreground",
-        surface: "border-border bg-card text-card-foreground",
+        tech,
+        status,
+        signal,
+        /* Earlier names, kept so existing call sites render the same recipes. */
+        default: signal,
+        secondary: status,
+        surface: status,
+        outline: tech,
+        muted: tech,
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "tech",
     },
   },
 );

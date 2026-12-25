@@ -41,21 +41,11 @@ export function LocaleSwitcher() {
         <button
           className={styles.trigger}
           type="button"
-          aria-label={`${localeMarks[locale]} · ${t("current", { language: t(`locales.${locale}`) })}`}
+          aria-label={`${localeMarks[locale]}, ${t("current", { language: t(`locales.${locale}`) })}`}
         >
-          <Languages
-            className={styles.icon}
-            aria-hidden="true"
-            size={15}
-            strokeWidth={1.7}
-          />
+          <Languages className={styles.icon} aria-hidden="true" />
           <bdi className={styles.activeMark}>{localeMarks[locale]}</bdi>
-          <ChevronDown
-            className={styles.chevron}
-            aria-hidden="true"
-            size={13}
-            strokeWidth={1.8}
-          />
+          <ChevronDown className={styles.chevron} aria-hidden="true" />
         </button>
       </DropdownMenuPrimitive.Trigger>
 
@@ -67,7 +57,6 @@ export function LocaleSwitcher() {
           collisionPadding={12}
           aria-label={t("label")}
         >
-          <p className={styles.label}>{t("label")}</p>
           <DropdownMenuPrimitive.Group>
             {routing.locales.map((candidate) => {
               const active = candidate === locale;
@@ -81,18 +70,17 @@ export function LocaleSwitcher() {
                     scroll={false}
                     aria-current={active ? "page" : undefined}
                   >
-                    <span className={styles.optionMark}>
-                      <bdi>{localeMarks[candidate]}</bdi>
-                    </span>
-                    <span className={styles.optionName}>
+                    <span className={styles.optionName} lang={candidate}>
                       {t(`locales.${candidate}`)}
                     </span>
+                    <bdi className={styles.optionMark}>
+                      {localeMarks[candidate]}
+                    </bdi>
                     <Check
                       className={styles.check}
                       data-active={active}
                       aria-hidden="true"
-                      size={14}
-                      strokeWidth={2}
+                      size={16}
                     />
                   </Link>
                 </DropdownMenuPrimitive.Item>
