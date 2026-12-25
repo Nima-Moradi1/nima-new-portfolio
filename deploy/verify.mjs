@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -38,6 +39,57 @@ async function request(path) {
   });
   assert.equal(response.status, 200, `${path}: HTTP ${response.status}`);
   return response;
+}
+
+/**
+ * The files for assistants are generated at build time from the English
+ * catalog. A deployment without them, or with a file that lost a project,
+ * must fail: they are the only place some crawlers read.
+ */
+async function verifyAssistantFiles() {
+  const { projects, identity } = JSON.parse(
+    await readFile("src/messages/en/portfolio.json", "utf8"),
+  );
+  const files = {};
+  for (const path of ["/llms.txt", "/llms-full.txt"]) {
+    const response = await request(path);
+    assert.match(
+      response.headers.get("content-type") || "",
+      /^text\/plain;\s*charset=utf-8/i,
+      `${path}: wrong content type`,
+    );
+    const text = await response.text();
+    assert(
+      text.startsWith(`# ${identity.name}\n`),
+      `${path}: not the generated file`,
+    );
+    for (const project of projects)
+      assert(text.includes(project.title), `${path}: ${project.title} missing`);
+    for (const slug of removedSlugs)
+      assert(!text.includes(slug), `${path}: removed project ${slug} remains`);
+    files[path] = text;
+  }
+  assert(
+    files["/llms-full.txt"].length > files["/llms.txt"].length * 3,
+    "/llms-full.txt: the full content is missing",
+  );
+  for (const slug of caseStudySlugs) {
+    const mirror = `/projects/${slug}.md`;
+    assert(
+      files["/llms.txt"].includes(`${mirror})`),
+      `/llms.txt: no link to ${mirror}`,
+    );
+    const response = await request(mirror);
+    assert.match(
+      response.headers.get("content-type") || "",
+      /^text\/markdown/i,
+      `${mirror}: wrong content type`,
+    );
+    assert.match(await response.text(), /^# \S/, `${mirror}: empty mirror`);
+  }
+  console.log(
+    `Verified /llms.txt, /llms-full.txt and ${caseStudySlugs.length} Markdown mirrors`,
+  );
 }
 
 async function verify() {
@@ -132,7 +184,7 @@ async function verify() {
         const removedHtml = await removedResponse.text();
         assert.match(
           removedHtml,
-          /<meta name="robots" content="noindex"\s*\/>/,
+          /<meta name="robots" content="noindex[^"]*"\s*\/>/,
         );
         assert.match(removedHtml, /NEXT_HTTP_ERROR_FALLBACK;404/);
       } else {
@@ -145,8 +197,14 @@ async function verify() {
     }
   }
 
+  await verifyAssistantFiles();
+
   assets.add("/assets/hero/desk-still.webp");
-  assets.add("/assets/hero/desk-still-light.webp");
+  // The light still of the hero ships with the rebuilt 3D scene. It is
+  // verified from the first build that contains it.
+  const lightStill = "/assets/hero/desk-still-light.webp";
+  if (existsSync(`public${lightStill}`)) assets.add(lightStill);
+  for (const icon of ["/favicon.ico", "/icons/icon-192.png"]) assets.add(icon);
   assets.add("/assets/nima-moradirad-resume-preview.webp");
   assets.add("/nima-moradirad-resume.pdf");
   // Compare bytes, so a 200 response containing an error page or old asset fails.

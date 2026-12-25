@@ -5,6 +5,13 @@ export const routing = defineRouting({
   defaultLocale: "en",
   localePrefix: "as-needed",
   localeDetection: true,
+  // The cookie only remembers a language choice. SameSite=Lax keeps it out of
+  // cross-site subrequests; Secure is production-only because browsers drop
+  // Secure cookies on plain-HTTP development hosts other than localhost.
+  localeCookie: {
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  },
 });
 
 export type AppLocale = (typeof routing.locales)[number];

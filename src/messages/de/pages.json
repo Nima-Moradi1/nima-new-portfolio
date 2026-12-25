@@ -1,1 +1,25 @@
-{}
+{
+  "caseStudy": {
+    "breadcrumb": "Brotkrümelnavigation",
+    "home": "Startseite",
+    "work": "Projekte",
+    "facts": "Projektdaten",
+    "role": "Rolle",
+    "period": "Zeitraum",
+    "category": "Kategorie",
+    "onThisPage": "Auf dieser Seite",
+    "pager": "Weitere Fallstudien",
+    "previous": "Vorheriges Projekt",
+    "next": "Nächstes Projekt",
+    "withheld": {
+      "confidential": "Screenshots bleiben unter Verschluss, solange dieses Produkt vertraulich ist; das Titelbild ist deshalb ein Architekturdiagramm.",
+      "internal": "Screenshots bleiben unter Verschluss, weil diese Plattform intern ist; das Titelbild ist deshalb ein Architekturdiagramm.",
+      "pre-release": "Screenshots bleiben bis zur Veröffentlichung des Produkts unter Verschluss; das Titelbild ist deshalb ein Diagramm."
+    }
+  },
+  "resume": {
+    "pageCount": "Seite 1 von 2",
+    "file": "Dateiname",
+    "format": "PDF, 2 Seiten"
+  }
+}

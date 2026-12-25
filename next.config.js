@@ -70,7 +70,9 @@ const securityHeaders = [
 
 // Files in public/ keep their names between deployments, so they are cached
 // for a bounded time and refreshed in the background. Hashed files under
-// /_next/static are already served as immutable by Next.js.
+// /_next/static (scripts, styles and the fonts emitted by next/font) are
+// already served as immutable by Next.js. Generated files (llms.txt, the
+// Markdown mirrors, share cards, manifests) set their own Cache-Control.
 const DAY = 86_400;
 const cacheFor = (maxAge, staleWhileRevalidate) => [
   {
@@ -130,28 +132,30 @@ const nextConfig = {
     {
       // Prerendered pages: always revalidate (ETag), never keep a stale copy in
       // a shared cache after a deployment. Paths with a dot are files.
-      source: "/((?!_next/|api/|assets/|fonts/)[^.]*)",
+      source: "/((?!_next/|api/|assets/)[^.]*)",
       headers: [
         { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
       ],
     },
     { source: "/assets/:path*", headers: cacheFor(DAY, 7 * DAY) },
     {
-      // Font files never change in place: a new cut gets a new file name.
-      source: "/fonts/:path*",
-      headers: [
-        { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-      ],
-    },
-    {
-      // Icons in the public root (favicon, touch icon, manifest icons).
+      // Icons: the favicon in the public root and the touch and manifest
+      // icons under /icons.
       source: "/:icon([^/]+\\.(?:ico|png|svg))",
       headers: cacheFor(DAY, 7 * DAY),
     },
+    { source: "/icons/:path*", headers: cacheFor(DAY, 7 * DAY) },
     {
       // The résumé is replaced under the same name: keep it fresh within an hour.
       source: "/nima-moradirad-resume.pdf",
       headers: cacheFor(3600, DAY),
+    },
+    {
+      source: "/.well-known/security.txt",
+      headers: [
+        { key: "Content-Type", value: "text/plain; charset=utf-8" },
+        ...cacheFor(DAY, 7 * DAY),
+      ],
     },
   ],
 };

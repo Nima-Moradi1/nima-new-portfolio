@@ -42,10 +42,10 @@ export function toDateTime(value: string): string | undefined {
   if (!match) return undefined;
   const [, month, year] = match;
   if (!month) return year;
-  const index = MONTHS.indexOf(
-    month.toLowerCase() as (typeof MONTHS)[number],
-  );
-  return index < 0 ? undefined : `${year}-${String(index + 1).padStart(2, "0")}`;
+  const index = MONTHS.indexOf(month.toLowerCase() as (typeof MONTHS)[number]);
+  return index < 0
+    ? undefined
+    : `${year}-${String(index + 1).padStart(2, "0")}`;
 }
 
 /**
@@ -82,14 +82,18 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** Ids the template itself uses; a section anchor never collides with them. */
-const RESERVED_ANCHORS = [
-  "top",
-  "case-study-main",
-  "impact",
-  "gallery",
-  "on-this-page",
-];
+/** The ids the template itself puts on the page. */
+export const CASE_STUDY_ANCHORS = {
+  main: "case-study-main",
+  top: "top",
+  facts: "project-facts",
+  impact: "impact",
+  gallery: "gallery",
+  contents: "on-this-page",
+} as const;
+
+/** A section anchor never collides with an id of the template. */
+const RESERVED_ANCHORS: readonly string[] = Object.values(CASE_STUDY_ANCHORS);
 
 /**
  * One anchor per section, derived from the English titles so a link such as

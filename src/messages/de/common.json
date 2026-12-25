@@ -101,30 +101,6 @@
     "phone": "Telefon",
     "close": "Kontaktoptionen schließen"
   },
-  "ContactForm": {
-    "validation": {
-      "nameMin": "Bitte geben Sie mindestens 2 Zeichen ein.",
-      "nameMax": "Der Name darf höchstens 80 Zeichen lang sein.",
-      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-      "messageMin": "Bitte geben Sie mindestens 20 Zeichen ein.",
-      "messageMax": "Die Nachricht darf höchstens 2.000 Zeichen lang sein.",
-      "company": "Automatisierte Übermittlung abgelehnt."
-    }
-  },
-  "ApiContact": {
-    "tooLarge": "Die Nachricht ist zu groß.",
-    "rateLimited": "Zu viele Versuche. Bitte warten Sie einige Minuten oder verwenden Sie E-Mail.",
-    "invalidBody": "Ungültiger Anfrageinhalt.",
-    "invalidFields": "Bitte prüfen Sie die Formularfelder und versuchen Sie es erneut.",
-    "received": "Nachricht erhalten.",
-    "notConfigured": "Der direkte Versand ist noch nicht eingerichtet. Ihre Nachricht wurde nicht gesendet; bitte verwenden Sie stattdessen E-Mail.",
-    "providerRejected": "Der Versanddienst hat die Nachricht nicht angenommen. Sie wurde nicht gesendet; bitte verwenden Sie stattdessen E-Mail.",
-    "success": "Nachricht erhalten. Ich melde mich so bald wie möglich.",
-    "mailtoSubject": "Portfolio-Anfrage",
-    "mailtoSubjectWithName": "Portfolio-Anfrage von {name}",
-    "providerSubject": "Portfolio-Anfrage von {name}",
-    "emailBody": "Name: {name}\nE-Mail: {email}\n\n{message}"
-  },
   "Footer": {
     "backToTop": "Nach oben",
     "statement": "Als Signalsystem gestaltet. Für das echte Web entwickelt.",

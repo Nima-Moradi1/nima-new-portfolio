@@ -38,9 +38,7 @@ describe("case-study dates", () => {
   });
 
   it("pairs a localized range with the dates of the English range", () => {
-    expect(
-      periodParts("دسامبر ۲۰۲۶ – اکنون", "Dec 2026 – Present"),
-    ).toEqual([
+    expect(periodParts("دسامبر ۲۰۲۶ – اکنون", "Dec 2026 – Present")).toEqual([
       { label: "دسامبر ۲۰۲۶", dateTime: "2026-12" },
       { label: "اکنون", dateTime: undefined },
     ]);

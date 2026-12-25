@@ -1,24 +1,19 @@
 /*
  * Used by: src/components/projects/project-status.tsx
- * Reason: The chip and its note share one neutral treatment on project cards
- * and case studies, next to the CSS Modules those two surfaces already use.
+ * Reason: The badge and its one muted sentence share a neutral treatment on
+ * project cards and case studies. The badge itself is styled by `Badge`.
  */
 .root {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.625rem;
   min-width: 0;
-}
-.chip {
-  padding: 0.25rem 0.625rem;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--muted-bright);
 }
 .note {
   max-width: 60ch;
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  color: var(--muted-bright);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
 }

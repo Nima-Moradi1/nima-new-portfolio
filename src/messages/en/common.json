@@ -101,30 +101,6 @@
     "phone": "Phone",
     "close": "Close contact options"
   },
-  "ContactForm": {
-    "validation": {
-      "nameMin": "Please enter at least 2 characters.",
-      "nameMax": "Please keep your name under 80 characters.",
-      "email": "Please enter a valid email address.",
-      "messageMin": "Please share at least 20 characters.",
-      "messageMax": "Please keep your message under 2,000 characters.",
-      "company": "Automated submission rejected."
-    }
-  },
-  "ApiContact": {
-    "tooLarge": "The message is too large.",
-    "rateLimited": "Too many attempts. Please wait a few minutes or use email.",
-    "invalidBody": "Invalid request body.",
-    "invalidFields": "Please review the form fields and try again.",
-    "received": "Message received.",
-    "notConfigured": "Direct delivery is not configured yet. Your message was not sent; please use email instead.",
-    "providerRejected": "The delivery service did not accept the message. It was not sent; please use email instead.",
-    "success": "Signal received. I’ll get back to you as soon as I can.",
-    "mailtoSubject": "Portfolio enquiry",
-    "mailtoSubjectWithName": "Portfolio enquiry from {name}",
-    "providerSubject": "Portfolio enquiry from {name}",
-    "emailBody": "Name: {name}\nEmail: {email}\n\n{message}"
-  },
   "Footer": {
     "backToTop": "Back to top",
     "statement": "Designed as a signal system. Engineered for the real web.",

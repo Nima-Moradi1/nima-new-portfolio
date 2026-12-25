@@ -106,10 +106,16 @@ jobs:
 
       - name: Deploy the tested release safely
         id: release
+        # Backstop only. deploy/release.mjs stops a stalled upload itself and
+        # fails with the reason long before this limit.
         timeout-minutes: 25
         env:
           LIARA_API_TOKEN: ${{ secrets.LIARA_API_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
+          # Stop the Liara CLI when it prints nothing for this long, or when
+          # one run takes longer than the limit (seconds).
+          LIARA_STALL_SECONDS: "240"
+          LIARA_DEPLOY_LIMIT_SECONDS: "720"
         run: |
           sha256sum --check build/runtime.sha256
           node deploy/release.mjs 2>&1 | tee build/liara-deploy.log

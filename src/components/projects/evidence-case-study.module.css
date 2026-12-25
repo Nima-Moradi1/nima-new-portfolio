@@ -1,69 +1,151 @@
+/*
+ * Used by: src/components/projects/evidence-case-study.tsx (page shell) and
+ * src/components/projects/case-study-article.tsx (the template).
+ * Reason: The case-study layout needs a two-column skeleton, a sticky section
+ * list and RTL-aware arrows, which read better as one stylesheet than as
+ * utility lists. Colours, type steps, radii, durations and easing come from
+ * the tokens in globals.css; every offset is a logical property, so the page
+ * mirrors in Persian without a single override. Scroll reveals are the shared
+ * `data-reveal` motion of globals.css, not rules of this file.
+ */
 .root {
-  padding-block: calc(var(--header-height) + 3rem) 4rem;
+  --cs-rhythm: clamp(2.5rem, 5vw, 4rem);
+  --cs-aside: 20rem;
+  --cs-column-gap: clamp(2.5rem, 5vw, 4rem);
+  padding-block: calc(var(--header-height) + clamp(1rem, 3vw, 2.5rem))
+    var(--section-space);
 }
 .shell {
-  width: min(100% - 2 * var(--gutter), 72rem);
+  width: min(100% - 2 * var(--gutter), var(--content-width));
   margin-inline: auto;
 }
-.back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: var(--signal-soft);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  margin-bottom: 2rem;
+
+/* Title block and facts: one column, then a split from the desktop width. */
+.top {
+  display: grid;
+  gap: 2rem;
 }
-.kind {
-  color: var(--signal-soft);
-  font-size: 0.9375rem;
-  margin-bottom: 1rem;
+.header {
+  min-width: 0;
 }
-.title {
-  max-width: 24ch;
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  font-weight: 650;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  margin-bottom: 1.5rem;
-  text-wrap: balance;
-}
-.intro {
-  max-width: 60ch;
-  color: var(--muted-bright);
-  font-size: 1.1875rem;
-  line-height: 1.65;
-  margin-bottom: 1rem;
-}
-.meta {
-  color: var(--paper);
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 1rem;
-}
-.links {
+
+.breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  margin-top: 1rem;
+  align-items: center;
+  column-gap: 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-small);
 }
-.link,
-.prose a {
-  min-height: 2.75rem;
+.breadcrumb li {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  color: var(--signal-soft);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.75rem;
 }
-.link:hover,
-.prose a:hover,
-.back:hover {
+/* The separator is decoration: the empty alternative keeps it unspoken. */
+.breadcrumb li + li::before {
+  content: "/";
+  content: "/" / "";
+  color: var(--line-strong);
+}
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted-bright);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out);
+}
+.breadcrumb a:hover {
+  color: var(--paper);
+  text-decoration-color: currentColor;
+}
+.breadcrumb [aria-current] {
   color: var(--paper);
 }
-.figure {
-  margin-block: 2rem 3rem;
+
+.title {
+  max-width: 22ch;
+  margin-block-start: 0.5rem;
+  font-size: var(--text-title);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  overflow-wrap: break-word;
+}
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.875rem;
+  margin-block-start: 1.25rem;
+  color: var(--paper);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+.period {
+  font-family: var(--font-label);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-regular);
+}
+/* Beside the role the range stays whole; in a narrow facts column it wraps. */
+.role .period {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lead {
+  max-width: 58ch;
+  margin-block-start: 1rem;
+  color: var(--muted-bright);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+.status {
+  margin-block-start: 1.5rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+}
+
+.facts {
+  min-width: 0;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+.factList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+.fact {
+  min-width: 0;
+}
+.factWide {
+  grid-column: 1 / -1;
+}
+.fact dt {
+  margin-block-end: 0.375rem;
+}
+.fact dd {
+  color: var(--paper);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.cover {
+  margin-block-start: var(--cs-rhythm);
 }
 /* Full width at the ratio given in the markup: never cropped or letterboxed. */
 .image {
@@ -71,66 +153,293 @@
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   background: var(--ink-soft);
 }
-.figure figcaption {
-  margin-top: 1rem;
-  color: var(--muted-bright);
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  max-width: 75ch;
+.cover figcaption,
+.galleryGrid figcaption {
+  max-width: 70ch;
+  margin-block-start: 0.875rem;
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
 }
+
+.impact,
+.gallery {
+  margin-block-start: var(--cs-rhythm);
+}
+.impact {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--ink-soft);
+}
+.impact h2,
+.prose h2,
+.gallery h2 {
+  font-size: var(--text-subheading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+}
+.impactList {
+  display: grid;
+  gap: 1rem 2.5rem;
+}
+.impactList li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  color: var(--paper);
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+.impactList svg {
+  margin-block-start: 0.25em;
+  color: var(--signal);
+}
+
+.body {
+  display: grid;
+  gap: 1.5rem;
+  margin-block-start: var(--cs-rhythm);
+}
+
+/* In-page section list: a scrollable strip here, a sticky column on desktop. */
+.contents {
+  min-width: 0;
+}
+.contentsList {
+  display: flex;
+  gap: 0 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.contentsList li {
+  flex: none;
+}
+.contentsList a {
+  /* The strip clips its children, so the focus outline sits inside. */
+  --focus-offset: -2px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.contentsList a:hover,
+.contentsList a[aria-current] {
+  color: var(--paper);
+}
+
 .prose {
+  min-width: 0;
   max-width: 65ch;
-  margin-inline: auto;
 }
-.prose section {
-  margin-bottom: 2.5rem;
+.prose section + section {
+  margin-block-start: 2.75rem;
 }
 .prose h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 620;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  margin-bottom: 1rem;
+  margin-block-end: 1rem;
 }
 .prose p {
-  font-size: 1.0625rem;
-  line-height: 1.75;
   color: var(--muted-bright);
-  margin-bottom: 1rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
 }
-.list {
-  display: grid;
-  gap: 0.5rem;
-  padding-inline-start: 1.2rem;
-  list-style: disc;
-  font-size: 1.0625rem;
-  line-height: 1.75;
-  color: var(--muted-bright);
+.prose p + p {
+  margin-block-start: 1rem;
 }
-.prose strong {
+/* The one inline highlight of the design system: weight, in paper colour. */
+.prose strong,
+.impactList strong {
   color: var(--paper);
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
 }
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.gallery {
-  margin-bottom: 2.5rem;
-}
+
 .gallery h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 620;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  margin-block-end: 1.5rem;
 }
-:global(html[lang="fa"]) .title,
-:global(html[lang="fa"]) .prose h2,
-:global(html[lang="fa"]) .gallery h2 {
-  letter-spacing: normal;
-  line-height: 1.6;
+.galleryGrid {
+  display: grid;
+  gap: 2rem;
+}
+.galleryGrid figure {
+  min-width: 0;
+}
+
+.pager {
+  display: grid;
+  gap: 1rem;
+  margin-block-start: var(--cs-rhythm);
+  padding-block-start: var(--cs-rhythm);
+  border-block-start: 1px solid var(--line);
+}
+.pagerLink {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  min-height: 4.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  color: var(--paper);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+.pagerLink:hover {
+  border-color: var(--line-strong);
+  background: var(--ink-soft);
+}
+.pagerLink[data-direction="next"] {
+  flex-direction: row-reverse;
+  text-align: end;
+}
+.pagerCopy {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.pagerLabel {
+  color: var(--muted);
+  font-size: var(--text-micro);
+  line-height: 1.4;
+}
+.pagerTitle {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+/* Arrows point with the reading direction and nudge the way they lead. */
+.pagerArrow {
+  flex: none;
+  color: var(--muted-bright);
+  transform: scaleX(var(--directional-icon-scale));
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.pagerLink:hover .pagerArrow {
+  color: var(--signal-soft);
+}
+.pagerLink[data-direction="previous"]:hover .pagerArrow {
+  transform: translateX(calc(var(--inline-nudge) * -1))
+    scaleX(var(--directional-icon-scale));
+}
+.pagerLink[data-direction="next"]:hover .pagerArrow {
+  transform: translateX(var(--inline-nudge))
+    scaleX(var(--directional-icon-scale));
+}
+
+@media (min-width: 40rem) {
+  .pager {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pagerLink[data-direction="next"]:only-child {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 48rem) {
+  .impactList,
+  .galleryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .top,
+  .body {
+    grid-template-columns: minmax(0, 1fr) var(--cs-aside);
+    column-gap: var(--cs-column-gap);
+  }
+  .top {
+    align-items: end;
+  }
+  .facts {
+    padding-block: 0;
+    padding-inline-start: 1.75rem;
+    border-block: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+  .factList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .impact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    column-gap: var(--cs-column-gap);
+  }
+  /* The list comes first in the source and sits beside the text here. */
+  .contents {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 1.5rem);
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+    max-height: calc(100dvh - var(--header-height) - 3rem);
+    padding-inline-start: 1.75rem;
+    overflow-y: auto;
+  }
+  .contentsList {
+    flex-direction: column;
+    gap: 0;
+    margin-block-start: 0.75rem;
+    overflow-x: visible;
+    border-inline-start: 1px solid var(--line);
+  }
+  .contentsList a {
+    display: flex;
+    min-height: 2.25rem;
+    padding-block: 0.375rem;
+    padding-inline-start: 1rem;
+  }
+  /*
+   * The section being read: a 1px signal mark that grows over the rail, the
+   * same active-state language as the underline of the header navigation.
+   */
+  .contentsList a::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.375rem;
+    inset-inline-start: -1px;
+    width: 1px;
+    background: var(--signal);
+    transform: scaleY(0);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .contentsList a[aria-current]::before {
+    transform: scaleY(1);
+  }
+  .prose {
+    grid-row: 1;
+    grid-column: 1;
+  }
+}
+
+/* Touch layouts keep 44px targets even at the desktop width. */
+@media (min-width: 64rem) and (pointer: coarse) {
+  .contentsList a {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagerLink:hover .pagerArrow {
+    transform: scaleX(var(--directional-icon-scale));
+  }
+}
+@media (forced-colors: active) {
+  .contentsList a[aria-current]::before {
+    background: Highlight;
+  }
 }
