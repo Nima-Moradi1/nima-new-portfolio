@@ -146,6 +146,7 @@ async function verify() {
   }
 
   assets.add("/assets/hero/desk-still.webp");
+  assets.add("/assets/hero/desk-still-light.webp");
   assets.add("/assets/nima-moradirad-resume-preview.webp");
   assets.add("/nima-moradirad-resume.pdf");
   // Compare bytes, so a 200 response containing an error page or old asset fails.

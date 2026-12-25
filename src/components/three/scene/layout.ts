@@ -233,7 +233,7 @@ export const PROPS = {
   phone: [0.34, DESK.surfaceY, 0.06] as Vec3,
   /** Foreground, on the near end of the desk. */
   notebook: [-0.56, DESK.surfaceY, 0.2] as Vec3,
-  pen: [-0.45, DESK.surfaceY + 0.012, 0.22] as Vec3,
+  pen: [-0.45, DESK.surfaceY + 0.0042, 0.22] as Vec3,
   /** Hanging on a hook at the near (left) end of the desk top. */
   headphones: [-0.83, 0.59, 0.14] as Vec3,
   /** A floor plant in the corner behind the chair: base centre of the pot. */
