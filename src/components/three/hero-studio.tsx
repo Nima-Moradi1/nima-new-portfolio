@@ -48,16 +48,19 @@ export function HeroStudio() {
         data-live={live}
         aria-busy={loading}
       >
-        {/* One still per theme; CSS shows the matching one. Both are lazy so
-            only the visible one is downloaded, and the blur placeholder
-            fills the frame until it arrives. */}
+        {/* One still per theme; CSS shows the matching one. The dark still is
+            the default theme's picture and the largest element in the first
+            viewport on phones, so it is preloaded; a lazy image is only
+            discovered after layout, which cost about a second there. The
+            light still stays lazy and is fetched only when that theme is on. */}
         <picture className={styles.stillFrame}>
           <Image
             src={HERO_STILLS.dark.src}
             alt={alt}
             fill
             sizes={STILL_SIZES}
-            loading="lazy"
+            preload
+            loading="eager"
             fetchPriority="high"
             placeholder="blur"
             blurDataURL={HERO_STILLS.dark.blurDataURL}
