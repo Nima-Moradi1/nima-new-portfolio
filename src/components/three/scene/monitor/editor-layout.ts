@@ -23,7 +23,8 @@ export const LINE_HEIGHT = Math.floor(
 );
 /** Line numbers live left of this x; code starts here. */
 export const CODE_LEFT = 64;
-export const CODE_RIGHT_PADDING = 8;
+/** Air between the longest line and the bezel. */
+export const CODE_RIGHT_PADDING = 20;
 
 /** Steps of the fade that clears the buffer before the next file. */
 export const FADE_STEPS = 8;
