@@ -254,15 +254,14 @@ export function buildLlmsFullTxt(): string {
         text(project.summary),
         [
           ...projectFacts(project),
-          slug ? `- Case study: ${caseStudyUrl(LOCALE, slug)}` : "",
+          slug
+            ? `- Case study: [${project.caseStudy?.title ?? project.title}](${caseStudyUrl(LOCALE, slug)})`
+            : "",
         ]
           .filter(Boolean)
           .join("\n"),
         ...(slug
-          ? [
-              `#### ${project.caseStudy?.title ?? project.title}`,
-              ...caseStudyBody(findCaseStudy(portfolio.projects, slug), 4),
-            ]
+          ? caseStudyBody(findCaseStudy(portfolio.projects, slug), 4)
           : project.impact.length
             ? [project.impact.map((item) => `- ${text(item)}`).join("\n")]
             : []),

@@ -79,7 +79,7 @@ test("shows useful content immediately, with all roles and direct contact", asyn
   await expect(
     page.locator("#contact a[href='mailto:nimamoradirad@gmail.com']"),
   ).toBeVisible();
-  await expect(page.locator("#contact a[download]")).toHaveAttribute(
+  await expect(page.locator("#top a[download]")).toHaveAttribute(
     "href",
     "/nima-moradirad-resume.pdf",
   );
@@ -90,6 +90,8 @@ test("supports menu navigation and independent persistent theme selection", asyn
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  // On a phone the theme switch lives in the menu sheet.
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("button", { name: "Switch to light theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();

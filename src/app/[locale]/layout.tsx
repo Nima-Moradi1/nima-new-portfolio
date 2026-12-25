@@ -1,18 +1,14 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { materializePortfolio } from "@/content/portfolio";
 import { getLocaleDirection, routing } from "@/i18n/routing";
-import { getLanguagePaths, getLocalizedPath } from "@/i18n/paths";
-import { siteUrl } from "@/lib/site";
-import type { PortfolioContent } from "@/types/portfolio";
+import { fontPreloadUrls } from "@/lib/seo/font-preload";
+import { siteMetadata, siteViewport } from "@/lib/seo/metadata";
+import { site } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,6 +22,43 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+/*
+ * IRANYekanX, the Persian face. next/font writes the three @font-face rules
+ * and a fallback face whose metrics are adjusted to match, so the swap from
+ * the fallback does not move the layout. The stylesheet reads the family
+ * through --font-iran-yekan in every locale (Persian words also appear on the
+ * English and German pages), so the class is always set.
+ *
+ * preload is off on purpose: next/font decides preloading per layout file,
+ * not per locale, so turning it on would make the English and German pages
+ * download Persian font files they barely use. The Persian pages get their
+ * own preload links from `fontPreloadUrls` below.
+ */
+const iranYekan = localFont({
+  src: [
+    {
+      path: "../../assets/fonts/iran-yekan/IRANYekanX-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../assets/fonts/iran-yekan/IRANYekanX-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../assets/fonts/iran-yekan/IRANYekanX-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-iran-yekan",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Arial",
+  fallback: ["Tahoma", "Arial", "sans-serif"],
+});
+
 const themeInitScript = `(() => {
   try {
     const stored = window.localStorage.getItem("nima-portfolio-theme");
@@ -34,12 +67,6 @@ const themeInitScript = `(() => {
     document.documentElement.style.colorScheme = theme;
   } catch {}
 })();`;
-
-const ogLocales = {
-  en: "en_US",
-  fa: "fa_IR",
-  de: "de_DE",
-} as const;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -50,78 +77,22 @@ type LocaleLayoutProps = {
   params: Promise<{ locale: string }>;
 };
 
+/**
+ * Site-wide metadata. It is also the metadata of the home page, which adds
+ * nothing of its own; case studies and the 404 page override their fields.
+ */
 export async function generateMetadata({
   params,
 }: Omit<LocaleLayoutProps, "children">): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-
-  const [t, messages] = await Promise.all([
-    getTranslations({ locale, namespace: "Metadata" }),
-    getMessages({ locale }),
-  ]);
-  const portfolio = materializePortfolio(
-    messages.Portfolio as PortfolioContent,
-  );
-  const languages = getLanguagePaths();
-
-  return {
-    metadataBase: new URL(siteUrl),
-    title: {
-      default: t("homeTitle"),
-      template: `%s · ${portfolio.identity.name}`,
-    },
-    description: t("homeDescription"),
-    applicationName: t("siteName"),
-    authors: [{ name: portfolio.identity.name }],
-    creator: portfolio.identity.name,
-    alternates: {
-      canonical: getLocalizedPath(locale),
-      languages,
-    },
-    keywords: t.raw("keywords") as string[],
-    openGraph: {
-      type: "profile",
-      url: getLocalizedPath(locale),
-      title: t("homeOgTitle"),
-      description: t("homeOgDescription"),
-      siteName: t("siteName"),
-      locale: ogLocales[locale],
-      alternateLocale: routing.locales
-        .filter((candidate) => candidate !== locale)
-        .map((candidate) => ogLocales[candidate]),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("homeOgTitle"),
-      description: t("homeOgDescription"),
-    },
-    manifest: getLocalizedPath(locale, "/manifest.webmanifest"),
-    icons: {
-      icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
-      shortcut: "/favicon.svg",
-      apple: "/assets/nima-moradirad.jpg",
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
-  };
+  return siteMetadata(locale);
 }
 
-export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#090b0a",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport = siteViewport;
+
+/** Namespaces that only the server reads: metadata, JSON-LD and the FAQ. */
+const SERVER_ONLY_NAMESPACES = new Set(["Seo", "Metadata"]);
 
 export default async function LocaleLayout({
   children,
@@ -132,44 +103,45 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages({ locale });
-  const portfolio = materializePortfolio(
-    messages.Portfolio as PortfolioContent,
+  const clientMessages = Object.fromEntries(
+    Object.entries(messages).filter(
+      ([namespace]) => !SERVER_ONLY_NAMESPACES.has(namespace),
+    ),
   );
-  const personSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: portfolio.identity.name,
-    url: `${siteUrl}${getLocalizedPath(locale)}`,
-    jobTitle: portfolio.identity.role,
-    email: `mailto:${portfolio.identity.email}`,
-    sameAs: portfolio.socialLinks.map((link) => link.href),
-    knowsLanguage: ["en"],
-  };
 
   return (
     <html
       lang={locale}
       dir={getLocaleDirection(locale)}
       data-locale={locale}
-      data-theme="dark"
+      data-theme={site.defaultTheme}
+      // Next.js keeps smooth scrolling out of route changes only when the
+      // root element opts in with this attribute.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${iranYekan.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {fontPreloadUrls(locale).map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href={href}
+            // Font requests are anonymous CORS requests even on the same
+            // origin; without this the preloaded file is fetched twice.
+            crossOrigin="anonymous"
+          />
+        ))}
       </head>
       <body>
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <ThemeProvider>
             {children}
           </ThemeProvider>
         </NextIntlClientProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personSchema).replace(/</g, "\\u003c"),
-          }}
-        />
       </body>
     </html>
   );

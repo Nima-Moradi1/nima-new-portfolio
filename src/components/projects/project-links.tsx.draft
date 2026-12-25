@@ -1,0 +1,96 @@
+import { ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+import type { ProjectItem } from "@/types/portfolio";
+
+type ProjectLinksProps = {
+  project: Pick<ProjectItem, "title" | "href" | "links">;
+  /** Cards also link to the case study; the case study itself does not. */
+  includeCaseStudy?: boolean;
+  /**
+   * `links` (default) renders text links styled by the caller. `buttons`
+   * renders the case-study actions: the first destination as the primary
+   * button, the others as outline buttons.
+   */
+  appearance?: "links" | "buttons";
+  className?: string;
+  linkClassName?: string;
+};
+
+/*
+ * One recipe for a case-study action on top of `Button`: a pill at least
+ * 44px tall, the 1px press, and the single focus style of the design system
+ * (the 50% ring of `Button` is switched off here until it is removed there).
+ */
+const actionClassName =
+  "h-auto min-h-11 rounded-full px-5 py-2.5 text-[0.9375rem] active:translate-y-px motion-reduce:transform-none focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-solid focus-visible:outline-signal";
+
+/**
+ * The destinations of a project as one list: the internal case study (on
+ * cards) and its public links. Confidential, internal and pre-release projects
+ * have no public links, so nothing external is rendered for them.
+ */
+export function ProjectLinks({
+  project,
+  includeCaseStudy = false,
+  appearance = "links",
+  className,
+  linkClassName,
+}: ProjectLinksProps) {
+  const t = useTranslations("Employer");
+  const a11y = useTranslations("A11y");
+  const caseStudyHref = includeCaseStudy ? project.href : undefined;
+  if (!caseStudyHref && project.links.length === 0) return null;
+  const asButtons = appearance === "buttons";
+
+  return (
+    <ul className={className} aria-label={`${t("links")}: ${project.title}`}>
+      {caseStudyHref ? (
+        <li>
+          <Link
+            className={linkClassName}
+            href={caseStudyHref}
+            aria-label={`${t("caseStudy")}: ${project.title}`}
+          >
+            {t("caseStudy")}
+          </Link>
+        </li>
+      ) : null}
+      {project.links.map((link, index) => {
+        const anchor = (
+          <a
+            className={asButtons ? undefined : linkClassName}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${link.label}: ${project.title} (${a11y("externalSuffix")})`}
+          >
+            {link.label}
+            <ArrowUpRight
+              aria-hidden="true"
+              size={16}
+              className="rtl:-scale-x-100"
+            />
+          </a>
+        );
+        return (
+          <li key={link.id}>
+            {asButtons ? (
+              <Button
+                asChild
+                variant={index === 0 ? "default" : "outline"}
+                className={cn(actionClassName, linkClassName)}
+              >
+                {anchor}
+              </Button>
+            ) : (
+              anchor
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

@@ -1,0 +1,244 @@
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Fragment } from "react";
+import { EmphasizedText } from "@/components/ui/emphasized-text";
+import { Link } from "@/i18n/navigation";
+import type { CaseStudyModel, ProjectNeighbour } from "./case-study-model";
+import { ProjectBadge } from "./project-badge";
+import { ProjectLinks } from "./project-links";
+import { ProjectStatus } from "./project-status";
+import styles from "./evidence-case-study.module.css";
+
+const IMPACT_ID = "impact";
+const GALLERY_ID = "gallery";
+const CONTENTS_ID = "on-this-page";
+
+function PagerLink({
+  project,
+  direction,
+  label,
+}: {
+  project: ProjectNeighbour;
+  direction: "previous" | "next";
+  label: string;
+}) {
+  const Arrow = direction === "previous" ? ArrowLeft : ArrowRight;
+  return (
+    <Link
+      className={styles.pagerLink}
+      href={project.href}
+      rel={direction === "previous" ? "prev" : "next"}
+      data-direction={direction}
+    >
+      <Arrow aria-hidden="true" size={20} className={styles.pagerArrow} />
+      <span className={styles.pagerCopy}>
+        <span className={styles.pagerLabel}>{label}</span>
+        <bdi className={styles.pagerTitle}>{project.title}</bdi>
+      </span>
+    </Link>
+  );
+}
+
+/**
+ * The one template behind every `/projects/<slug>` route: breadcrumb, title
+ * block, facts, cover, impact, prose with an in-page section list, gallery
+ * and the neighbouring projects. It renders what the model holds and nothing
+ * else, so it has no data access of its own.
+ */
+export function CaseStudyArticle({ model }: { model: CaseStudyModel }) {
+  const t = useTranslations("Employer");
+  const pages = useTranslations("Pages.caseStudy");
+  const { project, period, sections, previous, next } = model;
+  const { caseStudy } = project;
+  const gallery = caseStudy.gallery ?? [];
+  const hasImpact = project.impact.length > 0;
+
+  return (
+    <article className={styles.shell}>
+      <header className={styles.header} id="top">
+        <nav className={styles.breadcrumb} aria-label={pages("breadcrumb")}>
+          <ol>
+            <li>
+              <Link href="/">{pages("home")}</Link>
+            </li>
+            <li>
+              <Link href="/#work">{pages("work")}</Link>
+            </li>
+            <li>
+              <bdi aria-current="page">{project.title}</bdi>
+            </li>
+          </ol>
+        </nav>
+        <h1 className={styles.title}>{caseStudy.title}</h1>
+        <p className={styles.lead}>{project.summary}</p>
+        <ProjectStatus project={project} showNote className={styles.status} />
+        <ProjectLinks
+          project={project}
+          appearance="buttons"
+          className={styles.actions}
+        />
+      </header>
+
+      <section className={styles.facts} aria-labelledby="project-facts">
+        <h2 className="sr-only" id="project-facts">
+          {pages("facts")}
+        </h2>
+        <dl className={styles.factList}>
+          {project.role ? (
+            <div className={styles.fact}>
+              <dt>{pages("role")}</dt>
+              <dd>{project.role}</dd>
+            </div>
+          ) : null}
+          {period.length > 0 ? (
+            <div className={styles.fact}>
+              <dt>{pages("period")}</dt>
+              <dd>
+                <bdi className={styles.period}>
+                  {period.map((part, index) => (
+                    <Fragment key={part.label}>
+                      {index > 0 ? model.periodSeparator : null}
+                      {part.dateTime ? (
+                        <time dateTime={part.dateTime}>{part.label}</time>
+                      ) : (
+                        part.label
+                      )}
+                    </Fragment>
+                  ))}
+                </bdi>
+              </dd>
+            </div>
+          ) : null}
+          <div className={styles.fact}>
+            <dt>{pages("category")}</dt>
+            <dd>{project.category}</dd>
+          </div>
+          <div className={`${styles.fact} ${styles.factWide}`}>
+            <dt>{t("technologies")}</dt>
+            <dd>
+              <ul className={styles.stack}>
+                {project.technologies.map((technology) => (
+                  <li key={technology}>
+                    <ProjectBadge kind="tech">
+                      <bdi dir="ltr" translate="no">
+                        {technology}
+                      </bdi>
+                    </ProjectBadge>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <figure className={styles.cover}>
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          width={project.imageWidth}
+          height={project.imageHeight}
+          sizes="(max-width: 80rem) 92vw, 1200px"
+          className={styles.image}
+          loading="eager"
+          fetchPriority="high"
+        />
+        <figcaption>{caseStudy.caption}</figcaption>
+      </figure>
+
+      {hasImpact ? (
+        <section className={styles.impact} aria-labelledby={IMPACT_ID}>
+          <h2 id={IMPACT_ID}>{t("impact")}</h2>
+          <ul className={styles.impactList}>
+            {project.impact.map((item) => (
+              <li key={item}>
+                <Check aria-hidden="true" size={18} />
+                <span>
+                  <EmphasizedText text={item} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <div className={styles.body}>
+        <nav className={styles.contents} aria-labelledby={CONTENTS_ID}>
+          <p className={styles.contentsTitle} id={CONTENTS_ID}>
+            {pages("onThisPage")}
+          </p>
+          <ol className={styles.contentsList}>
+            {hasImpact ? (
+              <li>
+                <a href={`#${IMPACT_ID}`}>{t("impact")}</a>
+              </li>
+            ) : null}
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a href={`#${section.id}`}>{section.title}</a>
+              </li>
+            ))}
+            {gallery.length > 0 ? (
+              <li>
+                <a href={`#${GALLERY_ID}`}>{t("gallery")}</a>
+              </li>
+            ) : null}
+          </ol>
+        </nav>
+        <div className={styles.prose}>
+          {sections.map((section) => (
+            <section key={section.id} aria-labelledby={section.id}>
+              <h2 id={section.id}>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>
+                  <EmphasizedText text={paragraph} />
+                </p>
+              ))}
+            </section>
+          ))}
+        </div>
+      </div>
+
+      {gallery.length > 0 ? (
+        <section className={styles.gallery} aria-labelledby={GALLERY_ID}>
+          <h2 id={GALLERY_ID}>{t("gallery")}</h2>
+          <div className={styles.galleryGrid}>
+            {gallery.map((image) => (
+              <figure key={image.src}>
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  sizes="(max-width: 48rem) 92vw, 600px"
+                  className={styles.image}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {image.caption ? (
+                  <figcaption>{image.caption}</figcaption>
+                ) : null}
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {previous || next ? (
+        <nav className={styles.pager} aria-label={pages("pager")}>
+          {previous ? (
+            <PagerLink
+              project={previous}
+              direction="previous"
+              label={pages("previous")}
+            />
+          ) : null}
+          {next ? (
+            <PagerLink project={next} direction="next" label={pages("next")} />
+          ) : null}
+        </nav>
+      ) : null}
+    </article>
+  );
+}
