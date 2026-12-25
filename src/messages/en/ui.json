@@ -1,1 +1,38 @@
-{}
+{
+  "proof": {
+    "label": "At a glance",
+    "years": {
+      "value": "5+",
+      "label": "years building production software"
+    },
+    "platforms": {
+      "value": "3",
+      "label": "platforms: web, Android and iOS"
+    },
+    "bundle": {
+      "value": "73%",
+      "label": "smaller initial bundle on an ERP client"
+    },
+    "delivery": {
+      "prefix": "up to",
+      "value": "50x",
+      "label": "faster delivery with AI agents"
+    }
+  },
+  "experience": {
+    "current": "Current"
+  },
+  "capabilities": {
+    "bundleBefore": "2.1 MB",
+    "bundleAfter": "548 KB",
+    "bundleCaption": "Initial JavaScript of an ERP client, before and after route-level lazy loading."
+  },
+  "about": {
+    "portraitAlt": "Portrait of Nima Moradirad",
+    "facts": "Facts",
+    "location": "Location"
+  },
+  "footer": {
+    "links": "Footer links"
+  }
+}

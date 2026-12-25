@@ -1,0 +1,21 @@
+/*
+ * Used by: src/components/sections/contact-section.tsx
+ * Reason: The closing statement is set larger than a section lede and the
+ * actions wrap as one row of pills.
+ */
+.contact {
+  border-block-start: 1px solid var(--line);
+}
+.statement {
+  max-width: 34ch;
+  color: var(--paper);
+  font-size: var(--text-subheading);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+}

@@ -43,20 +43,27 @@ describe("home page sections", () => {
         .getAllByRole("heading", { level: 3 })
         .map((heading) => heading.textContent),
     ).toEqual(portfolio.projects.map((project) => project.title));
+    // The title of a card is its one link to the case study.
     expect(
-      screen.getAllByRole("link", {
-        name: new RegExp(`^${labels.caseStudy}: `),
-      }),
-    ).toHaveLength(8);
+      screen
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("href")?.startsWith("/projects/"))
+        .map((link) => link.textContent),
+    ).toEqual(
+      portfolio.projects.flatMap((project) =>
+        project.href ? [project.title] : [],
+      ),
+    );
   });
 
-  it("opens every public project link in a new tab without an opener", () => {
+  it("opens the one public link of a card in a new tab without an opener", () => {
     const { container } = renderWithIntl(<ProjectsSection />);
     const links = externalLinks(container);
 
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
+      // A card shows the first public link; the case study lists them all.
       portfolio.projects.flatMap((project) =>
-        project.links.map((link) => link.href),
+        project.links.slice(0, 1).map((link) => link.href),
       ),
     );
     for (const link of links) {

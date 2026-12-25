@@ -1,22 +1,71 @@
 import Image from "next/image";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { usePortfolio } from "@/content/use-portfolio";
-import { Badge } from "@/components/ui/badge";
-import { ProjectLinks } from "@/components/projects/project-links";
 import { ProjectStatus } from "@/components/projects/project-status";
+import { Badge } from "@/components/ui/badge";
+import { usePortfolio } from "@/content/use-portfolio";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+import { reveal } from "@/lib/reveal-props";
 import type { ProjectItem } from "@/types/portfolio";
-import styles from "./portfolio-layout.module.css";
+import styles from "./projects-section.module.css";
+import shared from "./section.module.css";
 
-function ProjectPreview({
-  project,
-  supporting = false,
-}: {
+/** A card never lists more technologies than this; the case study has all. */
+const MAX_CARD_TECHNOLOGIES = 5;
+const MAX_ROW_TECHNOLOGIES = 3;
+
+/**
+ * - feature: the lead project, full width, cover beside the copy;
+ * - card:    cover above the copy, in the asymmetric grid;
+ * - wide:    closes the grid at full width, copy first;
+ * - row:     a compact row for the projects outside the featured set.
+ */
+type CardLayout = "feature" | "card" | "wide" | "row";
+
+/** Column spans of the featured grid after the lead project (12 columns). */
+const GRID_LAYOUTS: ReadonlyArray<{ layout: CardLayout; span: number }> = [
+  { layout: "card", span: 7 },
+  { layout: "card", span: 5 },
+  { layout: "card", span: 5 },
+  { layout: "card", span: 7 },
+  { layout: "wide", span: 12 },
+];
+
+type ProjectCardProps = {
   project: ProjectItem;
-  supporting?: boolean;
-}) {
+  layout: CardLayout;
+  span?: number;
+  revealIndex?: number;
+};
+
+/**
+ * One project. The card itself is not a link: the title is the ONE link to
+ * the case study, with a hit area stretched over the card, so the heading
+ * keeps the project name as its accessible name. A project with a public
+ * site also shows that single external link.
+ */
+function ProjectCard({
+  project,
+  layout,
+  span,
+  revealIndex = 0,
+}: ProjectCardProps) {
   const t = useTranslations("Employer");
+  const a11y = useTranslations("A11y");
+  const site = project.links[0];
+  const technologies = project.technologies.slice(
+    0,
+    layout === "row" ? MAX_ROW_TECHNOLOGIES : MAX_CARD_TECHNOLOGIES,
+  );
+
   return (
-    <article className={supporting ? undefined : styles.project}>
+    <article
+      className={styles.card}
+      data-layout={layout}
+      data-span={span}
+      {...reveal(revealIndex)}
+    >
       <div className={styles.media}>
         <Image
           className={styles.image}
@@ -24,35 +73,42 @@ function ProjectPreview({
           alt={project.imageAlt}
           width={project.imageWidth}
           height={project.imageHeight}
-          sizes={
-            supporting
-              ? "(max-width: 768px) 90vw, 540px"
-              : "(max-width: 768px) 90vw, 580px"
-          }
         />
       </div>
-      <div className={styles.projectCopy}>
-        <div className={styles.projectMeta}>
-          <p className={styles.kind}>{project.category}</p>
+      <div className={styles.copy}>
+        <div className={styles.meta}>
+          <p className={shared.label}>{project.category}</p>
           <ProjectStatus project={project} />
         </div>
-        <h3 className={styles.projectTitle}>{project.title}</h3>
+        <h3 className={styles.title}>
+          {project.href ? (
+            <Link
+              className={styles.titleLink}
+              href={project.href}
+              aria-describedby={`${project.id}-case-study`}
+            >
+              {project.title}
+            </Link>
+          ) : (
+            project.title
+          )}
+        </h3>
         {project.role ? (
-          <p className={styles.projectRole}>
+          <p className={styles.role}>
             {project.role}
             {project.period ? (
               <>
                 {" · "}
-                <bdi className="whitespace-nowrap">{project.period}</bdi>
+                <bdi className={styles.period}>{project.period}</bdi>
               </>
             ) : null}
           </p>
         ) : null}
-        <p className={styles.body}>{project.summary}</p>
-        <ul className={styles.tags} aria-label={t("technologies")}>
-          {project.technologies.map((technology) => (
+        <p className={shared.copy}>{project.summary}</p>
+        <ul className={shared.tags} aria-label={t("technologies")}>
+          {technologies.map((technology) => (
             <li key={technology}>
-              <Badge variant="outline">
+              <Badge variant="tech">
                 <bdi dir="ltr" translate="no">
                   {technology}
                 </bdi>
@@ -60,40 +116,83 @@ function ProjectPreview({
             </li>
           ))}
         </ul>
-        <ProjectLinks
-          project={project}
-          includeCaseStudy
-          className={styles.links}
-          linkClassName={styles.link}
-        />
+        <div className={styles.foot}>
+          {project.href ? (
+            // The title link carries this action and reads this label as its
+            // description; on its own the label is hidden from the tree.
+            <span
+              className={styles.cta}
+              id={`${project.id}-case-study`}
+              aria-hidden="true"
+            >
+              {t("caseStudy")}
+              <ArrowRight />
+            </span>
+          ) : null}
+          {site ? (
+            <a
+              className={cn("text-link", styles.site)}
+              href={site.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${site.label}: ${project.title} (${a11y("externalSuffix")})`}
+            >
+              {site.label}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   );
 }
 
+/**
+ * Selected work: the lead project as one full-width feature, the other
+ * featured projects in an asymmetric grid, the rest as compact rows.
+ */
 export function ProjectsSection() {
-  const portfolio = usePortfolio();
+  const { projects } = usePortfolio();
   const t = useTranslations("Employer");
-  const featured = portfolio.projects.filter((project) => project.featured);
-  const supporting = portfolio.projects.filter((project) => !project.featured);
+  const [lead, ...featured] = projects.filter((project) => project.featured);
+  const supporting = projects.filter((project) => !project.featured);
+
   return (
-    <section className={styles.section} id="work" aria-labelledby="work-title">
-      <div className={styles.shell}>
-        <h2 className={styles.heading} id="work-title">
-          {t("work")}
-        </h2>
-        <p className={styles.description}>{t("workIntro")}</p>
-        <div className={styles.projects}>
-          {featured.map((project) => (
-            <ProjectPreview project={project} key={project.id} />
-          ))}
+    <section className={shared.section} id="work" aria-labelledby="work-title">
+      <div className={shared.shell}>
+        <div className={shared.head} {...reveal()}>
+          <h2 className={shared.heading} id="work-title">
+            {t("work")}
+          </h2>
+          <p className={shared.lede}>{t("workIntro")}</p>
         </div>
-        <h2 className={styles.supportingTitle}>{t("supporting")}</h2>
-        <div className={styles.supporting}>
-          {supporting.map((project) => (
-            <ProjectPreview project={project} key={project.id} supporting />
-          ))}
+        <div className={styles.grid}>
+          {lead ? <ProjectCard project={lead} layout="feature" /> : null}
+          {featured.map((project, index) => {
+            const placement = GRID_LAYOUTS[index % GRID_LAYOUTS.length];
+            return (
+              <ProjectCard
+                project={project}
+                key={project.id}
+                layout={placement.layout}
+                span={placement.span}
+                revealIndex={index % 2}
+              />
+            );
+          })}
         </div>
+        {supporting.length > 0 ? (
+          <>
+            <h2 className={styles.moreTitle} {...reveal()}>
+              {t("supporting")}
+            </h2>
+            <div className={styles.rows}>
+              {supporting.map((project) => (
+                <ProjectCard project={project} key={project.id} layout="row" />
+              ))}
+            </div>
+          </>
+        ) : null}
       </div>
     </section>
   );
