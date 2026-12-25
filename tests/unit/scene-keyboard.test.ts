@@ -90,7 +90,8 @@ describe("key press shared by caps and fingertips", () => {
       }
     }
     expect(pressedFrames).toBeGreaterThan(100);
-  });
+    // About 700,000 assertions: give a loaded machine room instead of the 5 s default.
+  }, 30_000);
 
   it("bottoms the struck key out at the moment of the strike", () => {
     const stroke = script.strokes[40]!;
