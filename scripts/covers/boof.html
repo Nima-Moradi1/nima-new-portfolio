@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Boof cover: 3 apps, 5 shared packages, 159 typed API operations
+    </title>
+    <link rel="stylesheet" href="./cover.css" />
+  </head>
+  <body>
+    <!--
+      Confidential project: this cover states three approved facts and nothing else.
+      No product UI, no internal name, no client, no endpoint.
+    -->
+    <header class="plate">
+      <span class="plate__name">Boof</span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </svg>
+        Confidential
+      </span>
+    </header>
+
+    <svg class="diagram" viewBox="0 0 1600 1000" aria-hidden="true">
+      <!-- 3 apps -->
+      <g id="apps">
+        <rect
+          class="box"
+          x="120.5"
+          y="228.5"
+          width="419"
+          height="139"
+          rx="16"
+        />
+        <text class="name" x="154" y="290">Customer panel</text>
+        <text class="meta" x="154" y="334">React 19 · Vite</text>
+
+        <rect
+          class="box"
+          x="590.5"
+          y="228.5"
+          width="419"
+          height="139"
+          rx="16"
+        />
+        <text class="name" x="624" y="290">Admin console</text>
+        <text class="meta" x="624" y="334">React 19 · Vite</text>
+
+        <rect
+          class="box"
+          x="1060.5"
+          y="228.5"
+          width="419"
+          height="139"
+          rx="16"
+        />
+        <text class="name" x="1094" y="290">Public site</text>
+        <text class="meta" x="1094" y="334">Next.js 16</text>
+      </g>
+
+      <!-- Every app depends on the shared packages. -->
+      <path
+        class="wire"
+        d="M330.5 368V426.5M800.5 368V426.5M1270.5 368V426.5M244.5 426.5H1356.5M244.5 426.5V484M522.5 426.5V484M1078.5 426.5V484M1356.5 426.5V484"
+      />
+      <path class="wire wire--accent" d="M800.5 426.5V484" />
+
+      <!-- 5 shared packages; the typed API layer is the accent. -->
+      <g id="packages">
+        <rect
+          class="tile"
+          x="120.5"
+          y="484.5"
+          width="247"
+          height="99"
+          rx="9.6"
+        />
+        <rect
+          class="tile"
+          x="398.5"
+          y="484.5"
+          width="247"
+          height="99"
+          rx="9.6"
+        />
+        <rect
+          class="accent"
+          x="676.5"
+          y="484.5"
+          width="247"
+          height="99"
+          rx="9.6"
+        />
+        <rect
+          class="tile"
+          x="954.5"
+          y="484.5"
+          width="247"
+          height="99"
+          rx="9.6"
+        />
+        <rect
+          class="tile"
+          x="1232.5"
+          y="484.5"
+          width="247"
+          height="99"
+          rx="9.6"
+        />
+        <text class="meta meta--accent" x="800" y="543" text-anchor="middle">
+          API layer
+        </text>
+      </g>
+
+      <!-- 159 typed operations, one tick each (drawn by the script below). -->
+      <path class="wire wire--accent" d="M800.5 584V664" />
+      <g id="operations"></g>
+      <text class="meta" x="168" y="738">001</text>
+      <text class="meta" x="1433" y="738" text-anchor="end">159</text>
+    </svg>
+
+    <p class="statement">
+      <b>3</b> apps<i>·</i><b>5</b> shared packages<i>·</i><b>159</b> typed API
+      operations
+    </p>
+
+    <script>
+      // One 1px tick per typed operation, on whole pixels, centred on x = 800.
+      const OPERATIONS = 159;
+      const STEP = 8;
+      const start = 800 - ((OPERATIONS - 1) / 2) * STEP;
+      const group = document.getElementById("operations");
+      for (let index = 0; index < OPERATIONS; index += 1) {
+        const tick = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "rect",
+        );
+        tick.setAttribute("x", String(start + index * STEP));
+        tick.setAttribute("y", "664");
+        tick.setAttribute("width", "1");
+        tick.setAttribute("height", "28");
+        tick.setAttribute("fill", "var(--signal)");
+        group.append(tick);
+      }
+    </script>
+  </body>
+</html>

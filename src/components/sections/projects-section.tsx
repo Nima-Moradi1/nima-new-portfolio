@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { usePortfolio } from "@/content/use-portfolio";
-import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
+import { ProjectLinks } from "@/components/projects/project-links";
+import { ProjectStatus } from "@/components/projects/project-status";
 import type { ProjectItem } from "@/types/portfolio";
 import styles from "./portfolio-layout.module.css";
-import { ProjectStatusNotice } from "@/components/projects/project-status-notice";
 
 function ProjectPreview({
   project,
@@ -22,7 +22,8 @@ function ProjectPreview({
           className={styles.image}
           src={project.image}
           alt={project.imageAlt}
-          fill
+          width={project.imageWidth}
+          height={project.imageHeight}
           sizes={
             supporting
               ? "(max-width: 768px) 90vw, 540px"
@@ -31,94 +32,50 @@ function ProjectPreview({
         />
       </div>
       <div className={styles.projectCopy}>
-        <p className={styles.kind}>{project.category}</p>
+        <div className={styles.projectMeta}>
+          <p className={styles.kind}>{project.category}</p>
+          <ProjectStatus project={project} />
+        </div>
         <h3 className={styles.projectTitle}>{project.title}</h3>
-        <p className={styles.body}>{project.summary}</p>
-        <p className={styles.contribution}>{project.contribution}</p>
-        {project.status && project.statusNote ? (
-          <ProjectStatusNotice
-            title={project.status}
-            description={project.statusNote}
-          />
-        ) : project.status ? (
-          <p className={styles.period}>{project.status}</p>
+        {project.role ? (
+          <p className={styles.projectRole}>
+            {project.role}
+            {project.period ? (
+              <>
+                {" · "}
+                <bdi className="whitespace-nowrap">{project.period}</bdi>
+              </>
+            ) : null}
+          </p>
         ) : null}
-        <div className={styles.tags}>
-          {project.technologies.slice(0, 4).map((tech) => (
-            <Badge variant="outline" key={tech}>
-              <bdi dir="ltr">{tech}</bdi>
-            </Badge>
+        <p className={styles.body}>{project.summary}</p>
+        <ul className={styles.tags} aria-label={t("technologies")}>
+          {project.technologies.map((technology) => (
+            <li key={technology}>
+              <Badge variant="outline">
+                <bdi dir="ltr" translate="no">
+                  {technology}
+                </bdi>
+              </Badge>
+            </li>
           ))}
-        </div>
-        <div className={styles.links}>
-          {project.href?.startsWith("/") ? (
-            <Link
-              className={styles.link}
-              href={project.href}
-              aria-label={`${t("caseStudy")}: ${project.title}`}
-            >
-              {t("caseStudy")}
-            </Link>
-          ) : project.href ? (
-            <a
-              className={styles.link}
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t("live")}
-            </a>
-          ) : null}
-          {project.liveVerified && project.requestedDestination ? (
-            <a
-              className={styles.link}
-              href={project.requestedDestination}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t("live")}: ${project.title}`}
-            >
-              {t("live")}
-            </a>
-          ) : null}
-          {project.companyUrl ? (
-            <a
-              className={styles.link}
-              href={project.companyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t("company")}: ${project.title}`}
-            >
-              {t("company")}
-            </a>
-          ) : null}
-          {project.sourceUrl ? (
-            <a
-              className={styles.link}
-              href={project.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${t("source")}: ${project.title}`}
-            >
-              {t("source")}
-            </a>
-          ) : null}
-          {project.walkthroughUrl ? (
-            <a
-              className={styles.link}
-              href={project.walkthroughUrl}
-              aria-label={`${t("walkthrough")}: ${project.title}`}
-            >
-              {t("walkthrough")}
-            </a>
-          ) : null}
-        </div>
+        </ul>
+        <ProjectLinks
+          project={project}
+          includeCaseStudy
+          className={styles.links}
+          linkClassName={styles.link}
+        />
       </div>
     </article>
   );
 }
+
 export function ProjectsSection() {
   const portfolio = usePortfolio();
   const t = useTranslations("Employer");
+  const featured = portfolio.projects.filter((project) => project.featured);
+  const supporting = portfolio.projects.filter((project) => !project.featured);
   return (
     <section className={styles.section} id="work" aria-labelledby="work-title">
       <div className={styles.shell}>
@@ -127,19 +84,15 @@ export function ProjectsSection() {
         </h2>
         <p className={styles.description}>{t("workIntro")}</p>
         <div className={styles.projects}>
-          {portfolio.projects
-            .filter((p) => p.featured)
-            .map((project) => (
-              <ProjectPreview project={project} key={project.id} />
-            ))}
+          {featured.map((project) => (
+            <ProjectPreview project={project} key={project.id} />
+          ))}
         </div>
         <h2 className={styles.supportingTitle}>{t("supporting")}</h2>
         <div className={styles.supporting}>
-          {portfolio.projects
-            .filter((p) => !p.featured)
-            .map((project) => (
-              <ProjectPreview project={project} key={project.id} supporting />
-            ))}
+          {supporting.map((project) => (
+            <ProjectPreview project={project} key={project.id} supporting />
+          ))}
         </div>
       </div>
     </section>

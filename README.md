@@ -1,13 +1,13 @@
 # Nima Moradirad - engineering portfolio
 
-Employer-focused portfolio for Nima Moradirad, Senior Software Engineer and Frontend Chapter Lead. Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, next-intl, and accessible Radix/shadcn primitives. The existing dark/green identity and English, Persian RTL, and German routes are preserved.
+Employer-focused portfolio for Nima Moradirad, Software Engineer, App Developer and Frontend Chapter Lead. Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, next-intl, and accessible Radix/shadcn primitives. The existing dark/green identity and English, Persian RTL, and German routes are preserved.
 
 ## What visitors can inspect
 
-- Role-specific hero with work and résumé links, available without a loading gate.
-- Professional experience first, then skills, then projects. Selected work is led by Hesabo, XO Arena and 3D Online Shop.
-- Five professional role entries in a vertical chronology, eight evidence-linked capability groups, About, education, languages, and direct contact links.
-- Case studies with personal contribution, implementation decisions, genuine captures, source links, and factual limitations.
+- A hero whose single H1 carries the name and the role, with work and résumé links, available without a loading gate.
+- Professional experience first, then skills, the AI-driven engineering workflow, then projects. Selected work is Hesabo, Robook, Boof, Telsi ERP, Telsi 2.0 and PTS Guard; 3D Online Shop, Moradi Gallery and Lingo Learn follow as earlier work.
+- Six professional role entries in a vertical chronology, eight capability groups that each link to a case study, About, education, languages, and direct contact links.
+- Eight case studies with role, period, impact, engineering decisions, a cover image and public links. Confidential, internal and pre-release projects carry a neutral status chip and link nowhere outside the site.
 - An optional workstation scene. Its default still is a genuine capture of the existing scene; the Three.js code loads only after **Explore 3D**. A conventional header control changes theme independently.
 - The original selectable-text, two-page résumé supplied by the owner. The original public URL is retained.
 
@@ -35,11 +35,11 @@ Playwright browser checks can use installed Chrome. Set `PLAYWRIGHT_CHROME=1` wh
 
 ## Content and routes
 
-Edit `src/messages/{en,fa,de}/portfolio.json` for identity, chronology, projects, skills, education, and social profiles. `common.json` holds interface labels. `src/content/project-evidence.ts` contains public destinations; all three locales include the complete updated case studies. Updated Persian/German copy is disclosed as AI-assisted pending owner language review.
+Edit `src/messages/{en,fa,de}/portfolio.json` for identity, chronology, projects, skills, the AI-driven engineering block, education, and social profiles. `common.json` holds interface labels. `src/types/portfolio.ts` is the content contract; every locale keeps the same keys, ids, image paths and link destinations.
 
-Existing case-study routes remain available. New routes are `/projects/hesabo` and `/projects/3d-online-shop`, with the same locale-prefix convention. The latter route has a stable project ID; its correct destination is **https://3d-shop-design.ir/**, confirmed by the owner. Do not substitute the unrelated `sarochi-new` repository. The actual source is the private `Nima-Moradi1/sarochi-shop-design` repository. Its source link is omitted so reviewers are not sent to a login or 404 page.
+Case studies live at `/projects/<slug>` with the usual locale prefix: `hesabo`, `robook`, `boof`, `telsi-erp`, `telsi-app`, `pts-guard`, `3d-online-shop` and `moradi-gallery`. `projectSlugs` in `src/content/project-evidence.ts` is the registry. Each slug needs one 18-line wrapper folder under `src/app/[locale]/projects/`, one project with `href: "/projects/<slug>"` and a `caseStudy` in every locale, and one entry in `caseStudySlugs` in `deploy/verify.mjs`. The sitemap and the share image are derived from the registry and the project's cover. `tests/unit/project-routes.test.ts` fails when any of these drift apart.
 
-Live-link visibility is controlled separately by `liveVerified`. Update that flag only after confirming the application, HTTPS, and destination identity; `liveVerifiedAt` records the date. Source inspection does not establish a completed payment or a production performance result.
+A project's `href` is its internal case study only. Public destinations go in `links` (id, localized label, https URL) and always open in a new tab with `rel="noopener noreferrer"`. A project with a `badge` (`confidential`, `internal` or `pre-release`) has no links at all. To retire a project, delete its route folder, content and assets and add its slug to `removedSlugs` in `deploy/verify.mjs`, which checks after every deploy that the route answers 404.
 
 To update the résumé, run `node scripts/generate-resume.mjs <original.pdf>` to copy the owner-supplied PDF unchanged. Render the resulting PDF with Poppler, inspect it, and regenerate `public/assets/nima-moradirad-resume-preview.webp` from the first page before publication. Keep historical job titles and factual dates synchronized with the site. Never include private credentials or unsupported metrics.
 
@@ -51,4 +51,4 @@ The optional contact API is preserved. Without configured Resend credentials it 
 
 ## Evidence and boundaries
 
-See [implementation notes](docs/employer-focused-implementation.md), [design system](DESIGN_SYSTEM.md), [performance](PERFORMANCE.md), and [asset provenance](ASSET_LICENSES.md). Historical verification documents describe their own revisions; they are not current performance measurements. Private employer applications and data are not published. Moradi Gallery and 3D Online Shop are public MVPs of confidential platforms; Emerald Case processing servers are temporarily offline; XO Arena is represented by its local recording and source.
+See [implementation notes](docs/employer-focused-implementation.md), [design system](DESIGN_SYSTEM.md), [performance](PERFORMANCE.md), and [asset provenance](ASSET_LICENSES.md). Historical verification documents describe their own revisions; they are not current performance measurements. Private employer applications and data are not published. Boof is confidential until its public launch, Telsi ERP is an internal platform and Telsi 2.0 is pre-release: their pages show architecture diagrams, not product screens. Moradi Gallery and 3D Online Shop are early MVPs of confidential platforms.

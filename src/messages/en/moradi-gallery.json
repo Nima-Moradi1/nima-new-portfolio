@@ -6,10 +6,10 @@
     "description": "A visual engineering case study for Moradi Gallery: a bilingual luxury watch experience built around WebGL, 3D storytelling and precise motion."
   },
   "hero": {
-    "eyebrow": "Moradi Gallery · Immersive commerce concept",
+    "eyebrow": "Moradi Gallery · Independent concept",
     "title": "Watchmaking told through space and motion.",
     "intro": "A bilingual luxury-gallery concept where an original watch moves from hero object to an explorable mechanical story, without losing a fast server-rendered foundation.",
-    "availability": "MVP / Early-stage platform prototype. An initial implementation of a broader platform under confidential development. The full production scope cannot currently be shown publicly."
+    "availability": "MVP. Early MVP of a broader platform that is in confidential development. The public demo shows the concept only."
   },
   "live": {
     "eyebrow": "Live view",

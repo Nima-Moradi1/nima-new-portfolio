@@ -10,6 +10,26 @@ assert(
 );
 const assets = new Set();
 
+// Keep in step with projectSlugs in src/content/project-evidence.ts
+// (tests/unit/project-routes.test.ts fails when the two lists differ).
+const caseStudySlugs = [
+  "hesabo",
+  "robook",
+  "boof",
+  "telsi-erp",
+  "telsi-app",
+  "pts-guard",
+  "3d-online-shop",
+  "moradi-gallery",
+];
+// Projects that were published once. Their routes must answer 404 now.
+const removedSlugs = [
+  "azita-mohajer",
+  "tarabari-nima",
+  "xo-arena",
+  "emerald-case",
+];
+
 async function request(path) {
   const response = await fetch(new URL(path, origin), {
     redirect: "error",
@@ -37,13 +57,7 @@ async function verify() {
     );
     for (const route of [
       prefix || "/",
-      ...[
-        "hesabo",
-        "3d-online-shop",
-        "emerald-case",
-        "moradi-gallery",
-        "xo-arena",
-      ].map((slug) => `${prefix}/projects/${slug}`),
+      ...caseStudySlugs.map((slug) => `${prefix}/projects/${slug}`),
     ]) {
       const response = await request(route);
       assert.equal(
@@ -64,18 +78,24 @@ async function verify() {
           .replaceAll(">", "&gt;")
           .replaceAll('"', "&quot;")
           .replaceAll("'", "&#x27;");
+      const isHome = route === (prefix || "/");
       const project = copy.projects.find((p) => route === `${prefix}${p.href}`);
-      const expectedTitle =
-        project?.caseStudy?.title ??
-        (project?.id === "xo-arena" ? "XO Arena" : copy.identity.role);
+      assert(
+        isHome || project?.caseStudy?.title,
+        `${route}: no case-study content in ${locale}/portfolio.json`,
+      );
+      const expectedTitle = isHome
+        ? copy.identity.role
+        : project.caseStudy.title;
       assert(
         html.includes(escape(expectedTitle)),
         `${route}: current professional content missing`,
       );
-      assert(
-        !html.includes("tarabari-nima"),
-        `${route}: removed project reference remains`,
-      );
+      for (const slug of removedSlugs)
+        assert(
+          !html.includes(slug),
+          `${route}: reference to removed project ${slug} remains`,
+        );
       if (project?.statusNote)
         assert(
           html.includes(escape(project.statusNote)),
@@ -99,7 +119,7 @@ async function verify() {
       chunks.forEach((url) => assets.add(url));
       console.log(`Verified ${route}: ${locale}, ${sha.slice(0, 7)}`);
     }
-    for (const slug of ["azita-mohajer", "tarabari-nima"]) {
+    for (const slug of removedSlugs) {
       const removedRoute = `${prefix}/projects/${slug}`;
       const removedResponse = await fetch(new URL(removedRoute, origin), {
         redirect: "error",

@@ -1,0 +1,256 @@
+/*
+ * Shared stage for the cover sources in this folder.
+ * Rendered to static WebP by scripts/generate-project-covers.mjs; nothing here
+ * ships to the site. The tokens mirror the dark theme in src/app/globals.css
+ * and must be kept in sync by hand.
+ */
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ink: #090b0a;
+  --ink-soft: #111411;
+  --surface: #151915;
+  --surface-lift: #1b201b;
+  --paper: #f1f4ec;
+  --muted: #9ba399;
+  --muted-bright: #c9cec6;
+  --line: rgba(241, 244, 236, 0.14);
+  --line-strong: rgba(241, 244, 236, 0.26);
+  --signal: #b8ff45;
+
+  /* 0.6rem, 1rem and 1.6rem at 16px. */
+  --radius-compact: 9.6px;
+  --radius-control: 16px;
+  --radius-card: 25.6px;
+
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Geist Mono", ui-monospace, monospace;
+
+  /* Every cover keeps its content inside this margin. */
+  --gutter: 120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 1600px;
+  height: 1000px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+body {
+  position: relative;
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+}
+
+/* ---------- Screenshot stages ---------- */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A plain browser outline: three rings, the public address, the capture. */
+.browser {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.browser__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 60px;
+  padding-inline: 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.browser__rings {
+  display: flex;
+  gap: 10px;
+}
+
+.browser__rings i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.browser__address {
+  color: var(--muted-bright);
+  font: 400 26px/1 var(--font-label);
+}
+
+/* A plain phone outline: body, bezel, capture. */
+.phone {
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 46px;
+  background: var(--surface);
+}
+
+.phone img {
+  border-radius: 36px;
+}
+
+.caption {
+  color: var(--muted-bright);
+  font: 400 26px/1 var(--font-label);
+}
+
+/* ---------- Diagram covers ---------- */
+
+.plate {
+  position: absolute;
+  inset-inline: var(--gutter);
+  top: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.plate__name {
+  font: 500 28px/1 var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Neutral status chip, the same vocabulary as the site badges. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding-inline: 22px 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted-bright);
+  font: 400 26px/1 var(--font-body);
+}
+
+.chip svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagram {
+  position: absolute;
+  inset: 0;
+  width: 1600px;
+  height: 1000px;
+}
+
+.statement {
+  position: absolute;
+  inset-inline: var(--gutter);
+  bottom: 92px;
+  margin: 0;
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+  color: var(--muted-bright);
+  font: 400 42px/1.1 var(--font-body);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.statement b {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.statement i {
+  margin-inline: 0.32em;
+  color: var(--muted);
+  font-style: normal;
+}
+
+/* SVG primitives. Strokes sit on half pixels so 1px lines stay crisp. */
+.box {
+  fill: var(--ink-soft);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.tile {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.accent {
+  fill: var(--ink-soft);
+  stroke: var(--signal);
+  stroke-width: 1;
+}
+
+.wire {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.wire--accent {
+  stroke: var(--signal);
+}
+
+.node {
+  fill: var(--muted);
+}
+
+.node--accent {
+  fill: var(--signal);
+}
+
+.name {
+  fill: var(--paper);
+  font: 500 34px/1 var(--font-body);
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  fill: var(--muted);
+  font: 400 26px/1 var(--font-label);
+}
+
+.meta--accent {
+  fill: var(--signal);
+}

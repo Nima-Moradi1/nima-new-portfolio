@@ -1,5 +1,7 @@
 # Employer-focused portfolio implementation - 22 October 2026
 
+> Historical record of the 22 October 2026 revision. Two personal projects it covered were removed from the site in the December 2026 content update, and the notes about them were deleted from this record. Role titles, counts and link policy described below are those of that revision, not of the current site.
+
 ## Contract and owner corrections
 
 Implemented the supplied employer-focused brief in the existing repository, preserving routes, locale conventions, contact API, and deployment tooling. Owner corrections during implementation override the reference brief:
@@ -8,14 +10,11 @@ Implemented the supplied employer-focused brief in the existing repository, pres
 - Basilica ended two months before the February 2025 Hesabo start: December 2024. Historical titles remain unchanged.
 - Institution: Tehran Azad University. Graduation year: 2026, as supplied in the brief.
 - The shop destination is **https://3d-shop-design.ir/**, a personal project built alongside professional work. The stable case-study route is `/projects/3d-online-shop`.
-- The owner confirms Emerald Case is their full-stack project; its public repository establishes tools. No unverified tutorial attribution is asserted.
 
 ## Evidence inspected
 
-- Public Emerald Case `main` README and `prisma/schema.prisma`: PostgreSQL (schema blob `f77613b902f9bdb132af27639ea687ce534828c2`). Its package lists Next.js, TypeScript, next-intl, Kinde, UploadThing, Prisma, Stripe, Resend, and React Query. It does not list Zustand. Corrected portfolio data, retained message catalogs, résumé, and current case study accordingly.
-- Fresh Chrome HTTPS visits returned the actual Hesabo company site, Emerald Case entry page, Moradi Gallery concept, and 3D boutique. The shop rendered garment racks and Persian controls. Screenshot captured directly from the deployed app. Domain/source mapping also appears in the local shop's Liara configuration and publication records.
+- Fresh Chrome HTTPS visits returned the actual Hesabo company site, Moradi Gallery concept, and 3D boutique. The shop rendered garment racks and Persian controls. Screenshot captured directly from the deployed app. Domain/source mapping also appears in the local shop's Liara configuration and publication records.
 - `hesabo.com` is the public company/product marketing site; `hesabo.app` is an application host referenced in local platform code. Only the company destination is linked, labeled Company website.
-- Existing XO Arena recording/screenshots preserved. Local source inspection confirms hashed session-token lookup, access-controlled room joins, server move validation, and NOT_YOUR_TURN rejection. No fresh two-client runtime failure/reconnect test is claimed.
 - The workstation still is captured from the existing deployed scene, with decorative HTML labels hidden before capture. No invented application media was generated.
 
 ## Delivery choices
@@ -26,7 +25,6 @@ New detailed engineering notes are written in English and carry `lang=en`, `dir=
 
 ## Boundaries and follow-up
 
-- Emerald payment completion, email delivery, and configured production database are unverified. PostgreSQL is a statement about the inspected public branch.
 - Shop photo previews are appearance aids, not measured fitting or animated 3D garments. No owned checkout, payments, sales, or client relationship is claimed. External generation can fail; prepared imagery exists independently.
 - Hesabo contribution is team-based; private screens/source and customer data remain private. No numerical business impact is claimed.
 - The external Moradi Gallery README describes an earlier static-only implementation; update that separate repository to match its live interactive stage. No external project repository was modified in this task.
@@ -50,4 +48,4 @@ The shop repository was confirmed PRIVATE through GitHub CLI after the connector
 - Initial browser failures exposed mobile media overflow, remaining route loading shells, and unsupported WebP share rendering; these were corrected and rechecked. Theme audits wait for the controls' brief feedback transitions to finish.
 - Binding Next.js to the loopback IP triggered a known Next 16 rewrite/redirect issue during local checks. The production-style 0.0.0.0 binding serves English correctly. The original locale middleware was preserved; no experimental workaround or dependency upgrade shipped.
 
-Remaining limits: Persian/German updates await owner language review; new engineering notes explicitly remain English. No dedicated VoiceOver/NVDA session, physical-device matrix, field Web Vitals, comparable pre-change benchmark, live XO multiplayer failure/reconnect test, Emerald transaction/email completion, or globally independent demo availability result is claimed. The accessibility tree was spot-checked; automated axe results are not a complete WCAG certification. External project READMEs were not modified.
+Remaining limits: Persian/German updates await owner language review; new engineering notes explicitly remain English. No dedicated VoiceOver/NVDA session, physical-device matrix, field Web Vitals, comparable pre-change benchmark, or globally independent demo availability result is claimed. The accessibility tree was spot-checked; automated axe results are not a complete WCAG certification. External project READMEs were not modified.

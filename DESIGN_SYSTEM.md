@@ -104,9 +104,11 @@ Labels always remain visible. Errors sit directly beneath their fields. Pending,
 
 The first uncached landing visit uses orbiting signal fields, a live percentage, and plain-language loading phases. The portfolio renders behind the overlay so its fonts, assets, and required WebGL frame can settle before reveal. A versioned local marker removes the loader from returning visits.
 
-### XO Arena case study
+### Project case study
 
-XO Arena extends the editorial grid into a documented product walkthrough. The video is the primary evidence surface; engineering cards explain the surrounding systems, and lazy image frames use masked grid skeletons until their optimized captures decode.
+Every case study is one data-driven page (`EvidenceCaseStudy`). Reading order: category, H1, summary, role and period, status chip with its note, public links, cover figure with caption, impact list, four or five prose sections, technologies, optional gallery of further views. Figures carry explicit dimensions; the cover loads with priority and gallery images load lazily.
+
+Project images are never cropped or letterboxed. On the home cards and in the case study the frame takes its ratio from the `width` and `height` stored in the catalog (1600x1000, except the 1440x1000 boutique capture), so the space is reserved before the image loads. A unit test compares those numbers with the files.
 
 ### Mobile experience reader
 
@@ -165,6 +167,8 @@ The mobile site is recomposed, not scaled. Hover-only affordances are removed on
 
 The current homepage supersedes the earlier theatrical/chapter layout: restrained variation/motion/density 5/3/4; 1200px content shell; 72px compact header; one green accent; semantic dark/light tokens; 16px media panels and rounded actions. Hero title is solid and fluid (approximately 38-64px), section headings 29-40px, body 16-18px, essential metadata 14-15px. Persian uses the existing IranYekanX font without letter spacing. Ordinary vertical reading order and visible evidence take priority over motion. No full-page loader or canvas-dependent navigation.
 
-## Project scope and availability notices
+## Project status chip
 
-Use the shared ProjectStatusNotice for public MVP/confidential scope and temporarily unavailable processing infrastructure. A mild amber `--warning` token adapts to light/dark themes. Keep a tinted surface, restrained border and icon, a semibold status title and neutral explanatory text. These static notices are visually distinct from ordinary project copy and do not use urgent live-alert semantics.
+Use the shared `ProjectStatus` for the disclosure level of a project: Confidential (with a lock icon), Internal platform, Pre-release, or the status text of an MVP. It is the existing `Badge` in its neutral surface variant. Cards show the chip only; case studies add one sentence of plain explanatory text under it. The chip states a fact about the project, so it never uses the amber `--warning` token, an alert icon or live-alert semantics.
+
+A project with a chip for confidential, internal or pre-release work renders no external link. Public links of other projects use the shared `ProjectLinks` list, open in a new tab and name that behaviour in their accessible name.

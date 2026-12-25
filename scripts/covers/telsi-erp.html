@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Telsi ERP cover: 18 modules, one kernel, AI assistants with human
+      confirmation
+    </title>
+    <link rel="stylesheet" href="./cover.css" />
+    <style>
+      /* The kernel sits on the SVG grid: x 330, y 345, 940 by 280. */
+      .kernel {
+        position: absolute;
+        left: 330px;
+        top: 345px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 940px;
+        height: 280px;
+        padding: 34px 32px 56px;
+        border: 1px solid var(--signal);
+        border-radius: var(--radius-control);
+        background: var(--ink-soft);
+      }
+
+      .kernel__head {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font: 400 26px/1 var(--font-label);
+      }
+
+      .kernel__label {
+        color: var(--signal);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      /* An assistant proposes, a person confirms, then the command runs. */
+      .flow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .flow li {
+        display: flex;
+        align-items: center;
+        height: 60px;
+        padding-inline: 24px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: var(--muted-bright);
+        font: 400 26px/1 var(--font-body);
+        white-space: nowrap;
+      }
+
+      .flow li.flow__gate {
+        gap: 12px;
+        padding-inline-start: 20px;
+        color: var(--paper);
+      }
+
+      .flow svg {
+        flex: none;
+        fill: none;
+        stroke: var(--line-strong);
+        stroke-width: 1;
+      }
+
+      .flow .flow__check {
+        width: 26px;
+        height: 26px;
+        stroke: var(--signal);
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Internal platform: module tiles are numbered, never named, and nothing
+      here identifies the organisation, its vendors or its data.
+    -->
+    <header class="plate">
+      <span class="plate__name">Telsi ERP</span>
+      <span class="chip">Internal platform</span>
+    </header>
+
+    <!-- 18 module tiles and their links to the kernel (drawn by the script). -->
+    <svg class="diagram" viewBox="0 0 1600 1000" aria-hidden="true">
+      <g id="modules"></g>
+    </svg>
+
+    <div class="kernel">
+      <div class="kernel__head">
+        <span class="kernel__label">Kernel</span>
+        <span>Rust · PostgreSQL</span>
+      </div>
+      <ol class="flow">
+        <li>Assistant proposes</li>
+        <svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true">
+          <path d="M0 6.5H33M27.5 1.5 33 6.5 27.5 11.5" />
+        </svg>
+        <li class="flow__gate">
+          <svg class="flow__check" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12.5 10 17.5 19 7.5" />
+          </svg>
+          Person confirms
+        </li>
+        <svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true">
+          <path d="M0 6.5H33M27.5 1.5 33 6.5 27.5 11.5" />
+        </svg>
+        <li>Command runs</li>
+      </ol>
+    </div>
+
+    <p class="statement">
+      <b>18</b> modules<i>·</i><b>one</b> kernel<i>·</i>AI assistants with
+      <b>human confirmation</b>
+    </p>
+
+    <script>
+      // 18 numbered tiles around the kernel like the pins of a chip:
+      // 7 above, 2 right, 7 below, 2 left, numbered clockwise.
+      const MODULES = 18;
+      const KERNEL = { x: 330, y: 345, width: 940, height: 280 };
+      const TILE = { width: 112, height: 64 };
+      const LINK = 60;
+      const COLUMNS = 7;
+      const pitch = (KERNEL.width - TILE.width) / (COLUMNS - 1);
+      const columnX = Array.from(
+        { length: COLUMNS },
+        (_, index) => KERNEL.x + index * pitch,
+      );
+      const rowGap = 28;
+      const firstRowY =
+        KERNEL.y + (KERNEL.height - 2 * TILE.height - rowGap) / 2;
+      const rowY = [firstRowY, firstRowY + TILE.height + rowGap];
+      const above = KERNEL.y - LINK - TILE.height;
+      const below = KERNEL.y + KERNEL.height + LINK;
+      const left = KERNEL.x - LINK - TILE.width;
+      const right = KERNEL.x + KERNEL.width + LINK;
+
+      const slots = [
+        ...columnX.map((x) => ({ x, y: above, side: "top" })),
+        ...rowY.map((y) => ({ x: right, y, side: "right" })),
+        ...[...columnX].reverse().map((x) => ({ x, y: below, side: "bottom" })),
+        ...[...rowY].reverse().map((y) => ({ x: left, y, side: "left" })),
+      ];
+      if (slots.length !== MODULES) throw new Error("Expected 18 module slots");
+
+      const SVG = "http://www.w3.org/2000/svg";
+      const group = document.getElementById("modules");
+      const add = (tag, attributes, text) => {
+        const element = document.createElementNS(SVG, tag);
+        for (const [key, value] of Object.entries(attributes)) {
+          element.setAttribute(key, String(value));
+        }
+        if (text) element.textContent = text;
+        group.append(element);
+      };
+
+      slots.forEach(({ x, y, side }, index) => {
+        const centerX = x + TILE.width / 2 + 0.5;
+        const centerY = y + TILE.height / 2 + 0.5;
+        const link = {
+          top: `M${centerX} ${y + TILE.height}V${KERNEL.y}`,
+          bottom: `M${centerX} ${y}V${KERNEL.y + KERNEL.height}`,
+          left: `M${x + TILE.width} ${centerY}H${KERNEL.x}`,
+          right: `M${x} ${centerY}H${KERNEL.x + KERNEL.width}`,
+        }[side];
+        add("path", { class: "wire", d: link });
+        add("rect", {
+          class: "tile",
+          x: x + 0.5,
+          y: y + 0.5,
+          width: TILE.width - 1,
+          height: TILE.height - 1,
+          rx: 9.6,
+        });
+        add(
+          "text",
+          {
+            class: "meta",
+            x: x + TILE.width / 2,
+            y: y + 41,
+            "text-anchor": "middle",
+          },
+          String(index + 1).padStart(2, "0"),
+        );
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Robook on a phone: website and web app</title>
+    <link rel="stylesheet" href="./cover.css" />
+    <style>
+      /*
+       * Both phones stand on one rule and are cut there, so only the top of
+       * each screen shows. Book covers and expert portraits sit below the cut.
+       */
+      .shelf {
+        position: absolute;
+        inset-inline: var(--gutter);
+        top: 169px;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line-strong);
+      }
+
+      .phone {
+        padding: 12px 12px 0;
+        border-bottom: 0;
+        border-radius: 58px 58px 0 0;
+      }
+
+      .phone img {
+        border-radius: 46px 46px 0 0;
+      }
+
+      .captions {
+        position: absolute;
+        inset-inline: var(--gutter);
+        top: 878px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .caption {
+        width: 626px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shelf">
+      <div class="phone">
+        <img
+          data-capture="robook-site-hero-mobile.webp"
+          src="./captures/robook-site-hero-mobile.webp"
+          width="600"
+          height="660"
+          alt=""
+        />
+      </div>
+      <div class="phone">
+        <img
+          data-capture="robook-app-home-mobile.webp"
+          src="./captures/robook-app-home-mobile.webp"
+          width="600"
+          height="660"
+          alt=""
+        />
+      </div>
+    </div>
+    <div class="captions">
+      <span class="caption">robook.co</span>
+      <span class="caption">robook.co/app</span>
+    </div>
+  </body>
+</html>

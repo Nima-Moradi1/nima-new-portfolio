@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Telsi 2.0 cover: one codebase, four targets</title>
+    <link rel="stylesheet" href="./cover.css" />
+  </head>
+  <body>
+    <!--
+      Pre-release project: the cover shows how the codebase is delivered and
+      claims no store listing, launch or product UI.
+    -->
+    <header class="plate">
+      <span class="plate__name">Telsi 2.0</span>
+      <span class="chip">Pre-release</span>
+    </header>
+
+    <svg class="diagram" viewBox="0 0 1600 1000" aria-hidden="true">
+      <!-- One codebase. -->
+      <rect
+        class="accent"
+        x="120.5"
+        y="395.5"
+        width="419"
+        height="179"
+        rx="16"
+      />
+      <text class="name" x="156" y="476">One codebase</text>
+      <text class="meta" x="156" y="522">Next.js 16 · React 19</text>
+
+      <!-- Two delivery paths: the web build and the Capacitor shells. -->
+      <path
+        class="wire"
+        d="M540 485.5H610.5M610.5 357.5V613.5M610.5 357.5H690M610.5 613.5H690"
+      />
+      <rect class="box" x="690.5" y="327.5" width="239" height="59" rx="29.5" />
+      <text class="meta" x="810" y="366" text-anchor="middle">Web build</text>
+      <rect class="box" x="690.5" y="583.5" width="239" height="59" rx="29.5" />
+      <text class="meta" x="810" y="622" text-anchor="middle">Capacitor 9</text>
+
+      <!-- Four targets. -->
+      <path
+        class="wire"
+        d="M930 357.5H1010.5M1010.5 293.5V421.5M1010.5 293.5H1100M1010.5 421.5H1100"
+      />
+      <path
+        class="wire"
+        d="M930 613.5H1010.5M1010.5 549.5V677.5M1010.5 549.5H1100M1010.5 677.5H1100"
+      />
+
+      <rect class="box" x="1100.5" y="241.5" width="379" height="103" rx="16" />
+      <text class="name" x="1134" y="288">Web SSR</text>
+      <text class="meta" x="1134" y="325">server-rendered</text>
+
+      <rect class="box" x="1100.5" y="369.5" width="379" height="103" rx="16" />
+      <text class="name" x="1134" y="416">PWA</text>
+      <text class="meta" x="1134" y="453">service worker</text>
+
+      <rect class="box" x="1100.5" y="497.5" width="379" height="103" rx="16" />
+      <text class="name" x="1134" y="544">Android</text>
+      <text class="meta" x="1134" y="581">Java · Keystore</text>
+
+      <rect class="box" x="1100.5" y="625.5" width="379" height="103" rx="16" />
+      <text class="name" x="1134" y="672">iOS</text>
+      <text class="meta" x="1134" y="709">Swift · Keychain</text>
+
+      <!-- Ports. -->
+      <circle class="node node--accent" cx="540.5" cy="485.5" r="4" />
+      <circle class="node" cx="1100.5" cy="293.5" r="3" />
+      <circle class="node" cx="1100.5" cy="421.5" r="3" />
+      <circle class="node" cx="1100.5" cy="549.5" r="3" />
+      <circle class="node" cx="1100.5" cy="677.5" r="3" />
+    </svg>
+
+    <p class="statement"><b>One</b> codebase<i>·</i><b>four</b> targets</p>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 # Portfolio modernization — November 2026
 
+> Historical record of the November 2026 revision. Two personal projects it covered were removed from the site in the December 2026 content update, and the notes about them were deleted from this record. Role titles, counts and link policy described below are those of that revision, not of the current site.
+
 Completed and production-verified: Liara **v67**, application source **07b48ad64d7e35effe761ef7f774316ff78b682e**. English, Persian and German are live on both public domains. Final documentation commits do not change the deployed application.
 
 ## Scope and source
@@ -11,7 +13,7 @@ The owner-supplied two-page `Nima-Moradirad-2027-update.pdf` is authoritative fo
 - Five role entries, eight capability groups, localized metadata and four complete case studies in English, Persian and German. Only résumé-supported English C1 proficiency is listed; no graduation year is invented.
 - The 17% bundle reduction and 9% initial-load improvement are explicitly attributed to the supplied résumé, not independently measured employer results.
 - The public PDF is byte-for-byte identical to the supplied source, SHA-256 `D3A8412B034586FC556AAB3D8888C6B7C5C78222B207BE0F58893A91F81E4CDD`. The preview is its first page. The replacement script copies the original without rewriting it.
-- Moradi Gallery and 3D Online Shop consistently identify their public MVP scope and confidential larger platforms. Emerald Case identifies temporarily unavailable processing servers. The removed project has no remaining public route, catalog, card, asset or sitemap entry.
+- Moradi Gallery and 3D Online Shop consistently identify their public MVP scope and confidential larger platforms. The removed project has no remaining public route, catalog, card, asset or sitemap entry.
 
 ## Engineering changes
 
@@ -82,7 +84,7 @@ Both lab LCP/CLS results meet the specified good thresholds. Field p75, INP and 
 
 ## Boundaries
 
-Browser mobile checks emulate Chromium devices; physical Android/iPhone validation and field performance are not established. German/Persian copy is complete but still benefits from owner language review. GitHub-runner upload transport remains unreliable; the successful release used the exact CI-tested artifact through the local authenticated CLI. This external transport limitation is not presented as a repaired automated CI deployment. The portfolio does not deploy or restart Emerald Case processing infrastructure. Existing untracked user work is preserved.
+Browser mobile checks emulate Chromium devices; physical Android/iPhone validation and field performance are not established. German/Persian copy is complete but still benefits from owner language review. GitHub-runner upload transport remains unreliable; the successful release used the exact CI-tested artifact through the local authenticated CLI. This external transport limitation is not presented as a repaired automated CI deployment. Existing untracked user work is preserved.
 
 ## Owner follow-up
 

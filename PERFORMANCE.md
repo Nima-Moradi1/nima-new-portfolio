@@ -4,7 +4,7 @@ The employer-focused revision renders professional text, ordinary navigation, pr
 
 The hero defaults to an optimized genuine scene capture. The Three.js/React Three Fiber module is imported only after explicit Explore 3D activation; closing it unmounts the scene. The scene retains its offscreen render-loop suspension. Mobile exposes a compact opt-in control; its preview and scene load when opened, preserving the initial reading layout. Desktop preloads the small static preview with high priority. Inner Suspense keeps asynchronous textures from suspending the canvas; readiness crossfades the preview only after a composed frame. Reduced motion uses demand rendering, and editor texture painting is capped at 15 Hz. Rotation is scoped to the canvas with existing Drei OrbitControls; semantic rotation buttons support keyboard access. Optional rendering failure leaves text and the static preview available.
 
-Project images use reserved aspect ratios and Next Image sizing. Below-fold images load lazily. XO Arena video uses a poster, `preload=none`, native controls, and a direct recording link; it does not autoplay or preload the whole recording.
+Project covers and gallery images are WebP files under 150 KB with explicit dimensions and Next Image sizing, so they reserve their space before they load. A case-study cover loads with priority; card and gallery images load lazily. No project page ships video.
 
 No portfolio service worker is registered. Résumé and preview updates retain stable public URLs; deployments verify the exact PDF bytes. The provider and cache configuration were preserved.
 

@@ -1,3 +1,4 @@
+import { AiEngineeringSection } from "@/components/sections/ai-engineering-section";
 import { CapabilitiesSection } from "@/components/sections/capabilities-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -34,6 +35,7 @@ export default async function HomePage({
         <HeroSection />
         <ExperienceSection />
         <CapabilitiesSection />
+        <AiEngineeringSection />
         <ProjectsSection />
         <AboutSection />
         <ContactSection />

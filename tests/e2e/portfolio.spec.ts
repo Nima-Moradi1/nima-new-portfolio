@@ -1,25 +1,79 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+const caseStudySlugs = [
+  "hesabo",
+  "robook",
+  "boof",
+  "telsi-erp",
+  "telsi-app",
+  "pts-guard",
+  "3d-online-shop",
+  "moradi-gallery",
+];
+const externalInMain = "main a[href^='http']";
+
 test("shows useful content immediately, with all roles and direct contact", async ({
   page,
 }) => {
   await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(
-    page.getByRole("heading", { level: 1, name: "Senior Software Engineer" }),
+    page.getByRole("heading", {
+      level: 1,
+      name: "Nima Moradirad Software Engineer & App Developer",
+    }),
   ).toBeVisible();
   await expect(page.locator(".landing-preloader")).toHaveCount(0);
   expect(
     await page
       .locator("main > section[id]")
       .evaluateAll((es) => es.map((e) => e.id)),
-  ).toEqual(["top", "experience", "capabilities", "work", "about", "contact"]);
+  ).toEqual([
+    "top",
+    "experience",
+    "capabilities",
+    "ai-engineering",
+    "work",
+    "about",
+    "contact",
+  ]);
+  await expect(
+    page.locator("#ai-engineering").getByRole("heading", { level: 2 }),
+  ).toHaveText("AI-driven engineering");
+  await expect(page.locator("#ai-engineering ol > li")).toHaveCount(4);
   await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(page.locator("#experience article")).toHaveCount(5);
+  await expect(page.locator("#experience article")).toHaveCount(6);
   for (const role of await page.locator("#experience article").all())
     await expect(role).toBeVisible();
   const titles = await page.locator("#work h3").allTextContents();
-  expect(titles.slice(0, 3)).toEqual(["Hesabo", "XO Arena", "3D Online Shop"]);
+  expect(titles).toEqual([
+    "Hesabo",
+    "Robook",
+    "Boof",
+    "Telsi ERP",
+    "Telsi 2.0 (Tel30)",
+    "PTS Guard",
+    "3D Online Shop",
+    "Moradi Gallery",
+    "Lingo Learn",
+  ]);
+  // Every outbound link on the page opens a new tab without an opener.
+  for (const link of await page.locator(externalInMain).all()) {
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await expect(page.locator("main")).not.toContainText(
+    /AI-assisted translation/i,
+  );
+  // Every project link on the page leads to a published case study.
+  expect(
+    await page
+      .locator("main a[href*='/projects/']")
+      .evaluateAll((links) =>
+        [...new Set(links.map((link) => link.getAttribute("href")))].sort(),
+      ),
+  ).toEqual(caseStudySlugs.map((slug) => `/projects/${slug}`).sort());
   await page.getByRole("link", { name: "View work", exact: true }).click();
   await expect(page).toHaveURL(/#work$/);
   await expect(
@@ -48,34 +102,71 @@ test("supports menu navigation and independent persistent theme selection", asyn
   await expect(page).toHaveURL(/#contact$/);
 });
 
-test("preserves case study routes, real media, and status-specific links", async ({
+test("serves every case study with real media and status-specific links", async ({
   page,
 }) => {
-  for (const slug of [
-    "hesabo",
-    "xo-arena",
-    "3d-online-shop",
-    "emerald-case",
-    "moradi-gallery",
-  ]) {
+  for (const slug of caseStudySlugs) {
     const response = await page.goto(`/projects/${slug}`);
-    expect(response?.status()).toBe(200);
+    expect(response?.status(), slug).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    // The cover reserves its space and actually loads.
+    const cover = page.locator("main figure img").first();
+    await expect(cover).toHaveAttribute("width", /^\d+$/);
+    await expect(cover).toHaveAttribute("height", /^\d+$/);
+    expect(
+      await cover.evaluate(
+        (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
+      ),
+      `${slug} cover must load`,
+    ).toBe(true);
   }
+
   await page.goto("/projects/hesabo");
-  await expect(
-    page.getByRole("link", { name: "Company website" }),
-  ).toHaveAttribute("href", "https://hesabo.com/");
+  const company = page.getByRole("link", { name: /^Company site/ });
+  await expect(company).toHaveAttribute("href", "https://hesabo.com/");
+  await expect(company).toHaveAttribute("target", "_blank");
+  await expect(company).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.locator(externalInMain)).toHaveCount(3);
+
+  await page.goto("/projects/robook");
+  await expect(page.locator("main figure img")).toHaveCount(3);
+  await expect(page.locator(externalInMain)).toHaveCount(3);
+
+  // Confidential, internal and pre-release work links nowhere outside.
+  for (const [slug, chip] of [
+    ["boof", "Confidential"],
+    ["telsi-erp", "Internal platform"],
+    ["telsi-app", "Pre-release"],
+  ]) {
+    await page.goto(`/projects/${slug}`);
+    await expect(
+      page.locator("main [data-badge]").getByText(chip, { exact: true }),
+    ).toBeVisible();
+    await expect(page.locator(externalInMain)).toHaveCount(0);
+    await expect(page.locator("main [role='alert']")).toHaveCount(0);
+  }
+
+  // The withdrawn shop destination is gone; the MVP note stays.
   await page.goto("/projects/3d-online-shop");
-  await expect(
-    page.getByRole("link", { name: "Live demo", exact: true }),
-  ).toHaveAttribute("href", "https://3d-shop-design.ir/");
-  await page.goto("/projects/xo-arena");
-  await expect(page.locator("video")).toHaveAttribute("preload", "none");
-  expect(await page.locator("video").getAttribute("autoplay")).toBeNull();
-  await expect(
-    page.getByRole("link", { name: "Source code", exact: true }),
-  ).toHaveAttribute("href", "https://github.com/Nima-Moradi1/xo-arena");
+  await expect(page.locator(externalInMain)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Live demo/ })).toHaveCount(0);
+  await expect(page.locator("main [data-badge]")).toContainText("MVP");
+});
+
+test("answers removed project routes as not found", async ({ page }) => {
+  for (const slug of ["xo-arena", "emerald-case", "tarabari-nima"]) {
+    for (const prefix of ["", "/fa", "/de"]) {
+      const response = await page.goto(`${prefix}/projects/${slug}`);
+      const noindex = await page
+        .locator("meta[name='robots'][content*='noindex']")
+        .count();
+      expect(
+        response?.status() === 404 || noindex > 0,
+        `${prefix}/projects/${slug} must be gone`,
+      ).toBe(true);
+      await expect(page.locator("main figure")).toHaveCount(0);
+    }
+  }
 });
 
 test("keeps a readable static page when optional scripts are unavailable", async ({
@@ -89,8 +180,9 @@ test("keeps a readable static page when optional scripts are unavailable", async
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator("#work h3")).toHaveCount(6);
-  await expect(page.locator("#experience article")).toHaveCount(5);
+  await expect(page.locator("#work h3")).toHaveCount(9);
+  await expect(page.locator("#experience article")).toHaveCount(6);
+  await expect(page.locator("#ai-engineering ol > li")).toHaveCount(4);
   await expect(page.locator("#contact a[href^='mailto:']")).toBeVisible();
   await context.close();
 });

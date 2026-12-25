@@ -1,6 +1,8 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import portfolio from "@/messages/en/portfolio.json";
+import type { PortfolioContent } from "@/types/portfolio";
 
 const root = resolve(process.cwd(), "public");
 
@@ -9,32 +11,18 @@ function size(path: string) {
 }
 
 describe("optimized portfolio assets", () => {
-  it("ships compact XO Arena screenshots and poster", () => {
-    for (const file of [
-      "landing.webp",
-      "lobby.webp",
-      "game-room.webp",
-      "profile.webp",
-      "video-poster.webp",
-    ]) {
-      expect(size(`assets/projects/xo-arena/${file}`)).toBeLessThan(100_000);
+  it("ships every project cover and gallery image as a compact WebP", () => {
+    const images = (portfolio as PortfolioContent).projects.flatMap(
+      ({ image, caseStudy }) => [
+        image,
+        ...(caseStudy?.gallery ?? []).map(({ src }) => src),
+      ],
+    );
+    expect(images.length).toBeGreaterThanOrEqual(13);
+    for (const image of images) {
+      expect(image, `${image} must be WebP`).toMatch(/\.webp$/);
+      expect(size(image.slice(1)), image).toBeLessThan(150_000);
     }
-  });
-
-  it("ships a compact Lingo Learn preview and logo", () => {
-    expect(size("assets/projects/lingo-learn/homepage.jpg")).toBeLessThan(
-      100_000,
-    );
-    expect(size("assets/projects/lingo-learn/logo.png")).toBeLessThan(25_000);
-  });
-
-  it("ships fast-start-ready video alternatives within the route budget", () => {
-    expect(size("assets/projects/xo-arena/xo-arena-preview.mp4")).toBeLessThan(
-      500_000,
-    );
-    expect(size("assets/projects/xo-arena/xo-arena-preview.webm")).toBeLessThan(
-      500_000,
-    );
   });
 
   it("ships one compact senior-engineer painting texture", () => {

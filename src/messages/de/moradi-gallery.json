@@ -1,73 +1,73 @@
 {
-  "skip": "Zur Fallstudie springen",
-  "back": "Zurück zu ausgewählten Arbeiten",
+  "skip": "Skip to case study",
+  "back": "Back to selected work",
   "metadata": {
-    "title": "Moradi Gallery · Immersives Uhrenerlebnis",
-    "description": "Eine visuelle Engineering-Fallstudie für Moradi Gallery: ein zweisprachiges Luxusuhrenerlebnis mit WebGL, 3D-Storytelling und präziser Bewegung."
+    "title": "Moradi Gallery · Immersive watch experience",
+    "description": "A visual engineering case study for Moradi Gallery: a bilingual luxury watch experience built around WebGL, 3D storytelling and precise motion."
   },
   "hero": {
-    "eyebrow": "Moradi Gallery · Immersives Commerce-Konzept",
-    "title": "Uhrmacherkunst erzählt durch Raum und Bewegung.",
-    "intro": "Ein zweisprachiges Galeriekonzept, das eine eigene Uhr vom Hero-Objekt zur erkundbaren mechanischen Geschichte entwickelt und dabei ein schnelles serverseitiges Fundament behält.",
-    "availability": "MVP / Früher Plattformprototyp. Eine erste Umsetzung einer umfassenderen Plattform in vertraulicher Entwicklung. Der vollständige Produktionsumfang kann derzeit nicht öffentlich gezeigt werden."
+    "eyebrow": "Moradi Gallery · Independent concept",
+    "title": "Watchmaking told through space and motion.",
+    "intro": "A bilingual luxury-gallery concept where an original watch moves from hero object to an explorable mechanical story, without losing a fast server-rendered foundation.",
+    "availability": "MVP. Early MVP of a broader platform that is in confidential development. The public demo shows the concept only."
   },
   "live": {
-    "eyebrow": "Live-Ansicht",
-    "title": "Erlebe die Galerie in Bewegung.",
-    "description": "Im Live-Produkt lassen sich WebGL-Kamerafahrt, stufenweise Uhrenmontage und responsives Storytelling gemeinsam erleben.",
-    "primaryLabel": "Moradi Gallery öffnen",
-    "sourceLabel": "Quellcode ansehen"
+    "eyebrow": "Live view",
+    "title": "Experience the gallery in motion.",
+    "description": "The live product is the best way to see the WebGL camera travel, staged watch assembly and responsive storytelling together.",
+    "primaryLabel": "Open Moradi Gallery",
+    "sourceLabel": "View source code"
   },
   "screenshot": {
-    "alt": "Persische Moradi-Gallery-Startseite mit einer eigenen schwarz-goldenen Uhr"
+    "alt": "Persian Moradi Gallery homepage featuring an original black and gold watch"
   },
   "product": {
-    "eyebrow": "Das Produkt im Überblick",
-    "title": "Ein visueller Store mit technischem Rückgrat.",
-    "description": "Die Erfahrung verbindet filmische Art Direction mit den praktischen Grenzen, die ein echter Katalog, Lokalisierung und zugängliche Fallbacks benötigen.",
+    "eyebrow": "Product, at a glance",
+    "title": "A visual storefront with an engineering spine.",
+    "description": "The experience balances cinematic art direction with the practical boundaries a real catalog, localization system and accessible fallback need.",
     "features": [
       {
         "id": "bilingual",
-        "title": "Von Grund auf zweisprachig",
-        "text": "Persische RTL- und englische LTR-Routen teilen sich ein strukturiertes Inhalts- und Navigationssystem."
+        "title": "Bilingual by design",
+        "text": "Persian RTL and English LTR routes share one structured content and navigation system."
       },
       {
         "id": "story",
-        "title": "Durchgehende 3D-Geschichte",
-        "text": "Eine persistente Szene verbindet Kamerabewegung, redaktionellen Text und die mechanische Erzählung der Uhr."
+        "title": "Continuous 3D story",
+        "text": "One persistent scene connects camera movement, editorial copy and the watch’s mechanical narrative."
       },
       {
         "id": "assembly",
-        "title": "Stufenweise Montage",
-        "text": "Separat modellierte Teile, Materialoberflächen und Keyframes enthüllen das Objekt Schicht für Schicht."
+        "title": "Staged assembly",
+        "text": "Separately modeled watch parts, material finishes and keyframes reveal the object layer by layer."
       },
       {
         "id": "adaptive",
-        "title": "Adaptive Erfahrung",
-        "text": "Qualitätsstufen, reduzierte Bewegung und ein statischer Fallback halten das Konzept geräteübergreifend nutzbar."
+        "title": "Adaptive experience",
+        "text": "Quality tiers, reduced-motion behavior and a static fallback keep the concept usable across devices."
       }
     ]
   },
   "engineering": {
-    "eyebrow": "Technologie & Entscheidungen",
-    "title": "Ein Motion-Stack mit klaren Zuständigkeiten.",
-    "description": "GSAP steuert die Scroll-Choreografie, React Three Fiber rendert die persistente Szene und Motion bleibt auf isolierte UI-Übergänge fokussiert.",
-    "stackLabel": "Technologie-Stack von Moradi Gallery",
+    "eyebrow": "Technology & decisions",
+    "title": "A motion stack with clear ownership.",
+    "description": "GSAP owns scroll choreography, React Three Fiber renders the persistent scene, and Motion stays focused on isolated interface transitions.",
+    "stackLabel": "Moradi Gallery technology stack",
     "notes": [
       {
         "id": "rendering",
-        "title": "Server-Shell, Client-Szene",
-        "text": "Die lokalisierte Seite bleibt servergerendert, während WebGL hinter einer kontrollierten Client-Grenze lädt."
+        "title": "Server shell, client scene",
+        "text": "The localized page remains server-rendered while the WebGL experience loads behind a controlled client boundary."
       },
       {
         "id": "timeline",
-        "title": "Ref-gesteuerte Choreografie",
-        "text": "Normalisierter GSAP-Fortschritt steuert Kamera und Objekte ohne React-State-Updates pro Frame."
+        "title": "Ref-driven choreography",
+        "text": "Normalized GSAP progress feeds camera and object transforms without per-frame React state updates."
       },
       {
         "id": "resilience",
-        "title": "Bewusst robust",
-        "text": "Reduzierte Bewegung, Geräte-Qualitätsstufen und Fehler-Fallbacks bewahren die Geschichte ohne vollständiges 3D."
+        "title": "Designed to degrade well",
+        "text": "Reduced motion, device quality tiers and error fallback preserve the story when full 3D is unavailable."
       }
     ]
   }

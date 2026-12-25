@@ -1,8 +1,8 @@
 # Pre-Publish Content Checklist
 
-- [x] Identity, role, location, email, positioning, and initials match the supplied résumé.
-- [x] Four roles, dates, employers, summaries, highlights, and technologies use verified résumé facts.
-- [x] Three résumé projects are present; the inactive blog domain is clearly marked archived.
+- [x] Identity, role, availability, email and positioning match the content brief of the December 2026 update.
+- [x] Six roles, dates, employers, summaries, highlights, and technologies use facts from the content brief.
+- [x] Nine projects are present, eight with a case study. Confidential, internal and pre-release projects carry a status chip and no external links.
 - [x] LinkedIn and GitHub point to Nima Moradirad's supplied profiles.
 - [x] Education and language proficiency are included.
 - [x] A public-safe résumé PDF is linked from the hero and footer.

@@ -8,9 +8,15 @@ import {
   routing,
   type AppLocale,
 } from "@/i18n/routing";
+import type { PortfolioContent } from "@/types/portfolio";
 import { testMessages } from "../helpers/render-with-intl";
 
 type Catalog = (typeof testMessages)[AppLocale];
+
+/** The catalog under the content model, so optional fields are typed. */
+function content(catalog: Catalog): PortfolioContent {
+  return catalog.Portfolio as PortfolioContent;
+}
 
 function valueKind(value: unknown): string {
   if (value === null) return "null";
@@ -103,16 +109,16 @@ function expectContentIdentity(reference: Catalog, candidate: Catalog): void {
   expect(ids(candidate.Portfolio.socialLinks)).toEqual(
     ids(reference.Portfolio.socialLinks),
   );
-  expect(ids(candidate.XoArena.signals)).toEqual(
-    ids(reference.XoArena.signals),
+  expect(ids(candidate.Portfolio.aiEngineering.steps)).toEqual(
+    ids(reference.Portfolio.aiEngineering.steps),
   );
-  expect(ids(candidate.XoArena.gallery.items)).toEqual(
-    ids(reference.XoArena.gallery.items),
+  expect(ids(candidate.Portfolio.aiEngineering.proof)).toEqual(
+    ids(reference.Portfolio.aiEngineering.proof),
+  );
+  expect(content(candidate).projects.map(({ links }) => ids(links))).toEqual(
+    content(reference).projects.map(({ links }) => ids(links)),
   );
 
-  expect(candidate.Portfolio.signals).toHaveLength(
-    reference.Portfolio.signals.length,
-  );
   expect(candidate.Portfolio.about.paragraphs).toHaveLength(
     reference.Portfolio.about.paragraphs.length,
   );
@@ -129,15 +135,45 @@ function stableAssetPolicy(catalog: Catalog) {
       id,
       href,
     })),
-    projects: catalog.Portfolio.projects.map(
-      ({ id, image, href, featured, accent }) => ({
+    projects: content(catalog).projects.map(
+      ({
         id,
         image,
+        imageWidth,
+        imageHeight,
         href,
         featured,
-        accent,
+        badge,
+        links,
+        caseStudy,
+      }) => ({
+        id,
+        image,
+        imageWidth,
+        imageHeight,
+        href,
+        featured,
+        // Badges and link destinations are facts, never translated.
+        badge,
+        linkHrefs: links.map((link) => ({ id: link.id, href: link.href })),
+        gallery: (caseStudy?.gallery ?? []).map(({ src, width, height }) => ({
+          src,
+          width,
+          height,
+        })),
       }),
     ),
+    experienceLinks: content(catalog).experience.map(({ id, companyUrl }) => ({
+      id,
+      companyUrl,
+    })),
+    capabilityEvidence: catalog.Portfolio.capabilities.map(
+      ({ id, evidenceHref }) => ({ id, evidenceHref }),
+    ),
+    proofHrefs: catalog.Portfolio.aiEngineering.proof.map(({ id, href }) => ({
+      id,
+      href,
+    })),
     socialHrefs: catalog.Portfolio.socialLinks.map(({ id, href }) => ({
       id,
       href,
@@ -167,20 +203,18 @@ describe("internationalization architecture", () => {
     expect(getLocalizedPath("en")).toBe("/");
     expect(getLocalizedPath("fa")).toBe("/fa");
     expect(getLocalizedPath("de")).toBe("/de");
-    expect(getLocalizedPath("en", "/projects/xo-arena")).toBe(
-      "/projects/xo-arena",
+    expect(getLocalizedPath("en", "/projects/hesabo")).toBe("/projects/hesabo");
+    expect(getLocalizedPath("fa", "projects/hesabo")).toBe(
+      "/fa/projects/hesabo",
     );
-    expect(getLocalizedPath("fa", "projects/xo-arena")).toBe(
-      "/fa/projects/xo-arena",
+    expect(getLocalizedPath("de", "/projects/hesabo")).toBe(
+      "/de/projects/hesabo",
     );
-    expect(getLocalizedPath("de", "/projects/xo-arena")).toBe(
-      "/de/projects/xo-arena",
-    );
-    expect(getLanguagePaths("/projects/xo-arena")).toEqual({
-      en: "/projects/xo-arena",
-      fa: "/fa/projects/xo-arena",
-      de: "/de/projects/xo-arena",
-      "x-default": "/projects/xo-arena",
+    expect(getLanguagePaths("/projects/hesabo")).toEqual({
+      en: "/projects/hesabo",
+      fa: "/fa/projects/hesabo",
+      de: "/de/projects/hesabo",
+      "x-default": "/projects/hesabo",
     });
   });
 
@@ -204,11 +238,11 @@ describe("internationalization architecture", () => {
 
   it("contains recognizable Persian and German localized signals", () => {
     expect(testMessages.fa.LocaleSwitcher.label).toMatch(/[\u0600-\u06ff]/u);
-    expect(testMessages.fa.Hero.titleLine1).toMatch(/[\u0600-\u06ff]/u);
+    expect(testMessages.fa.Employer.work).toMatch(/[\u0600-\u06ff]/u);
     expect(testMessages.fa.Portfolio.identity.role).toMatch(/[\u0600-\u06ff]/u);
     expect(testMessages.de.LocaleSwitcher.label).toBe("Sprache wechseln");
-    expect(testMessages.de.Hero.titleLine1).not.toBe(
-      testMessages.en.Hero.titleLine1,
+    expect(testMessages.de.Employer.work).not.toBe(
+      testMessages.en.Employer.work,
     );
     expect(testMessages.de.Portfolio.identity.shortRole).not.toBe(
       testMessages.en.Portfolio.identity.shortRole,
@@ -233,7 +267,10 @@ describe("internationalization architecture", () => {
     const assetPaths = [
       testMessages.en.Portfolio.identity.resumeUrl,
       testMessages.en.Portfolio.identity.resumePreview,
-      ...testMessages.en.Portfolio.projects.map(({ image }) => image),
+      ...content(testMessages.en).projects.flatMap(({ image, caseStudy }) => [
+        image,
+        ...(caseStudy?.gallery ?? []).map(({ src }) => src),
+      ]),
     ];
 
     for (const assetPath of assetPaths) {

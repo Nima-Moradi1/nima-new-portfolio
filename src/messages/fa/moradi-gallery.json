@@ -1,73 +1,73 @@
 {
-  "skip": "رفتن به مطالعهٔ موردی",
-  "back": "بازگشت به نمونه‌کارها",
+  "skip": "Skip to case study",
+  "back": "Back to selected work",
   "metadata": {
-    "title": "گالری مرادی · تجربهٔ تعاملی ساعت",
-    "description": "مطالعهٔ موردی بصری گالری مرادی؛ تجربه‌ای دو‌زبانه برای ساعت لوکس با WebGL، روایت سه‌بعدی و موشن دقیق."
+    "title": "Moradi Gallery · Immersive watch experience",
+    "description": "A visual engineering case study for Moradi Gallery: a bilingual luxury watch experience built around WebGL, 3D storytelling and precise motion."
   },
   "hero": {
-    "eyebrow": "گالری مرادی · کانسپت تجارت تعاملی",
-    "title": "روایت ساعت‌سازی با فضا و حرکت.",
-    "intro": "یک کانسپت دو‌زبانه برای گالری لوکس که ساعت اختصاصی را از تصویر قهرمان به یک داستان مکانیکی قابل‌کشف می‌برد، بدون اینکه زیرساخت سریع سمت سرور را قربانی کند.",
-    "availability": "MVP / نمونهٔ اولیهٔ پلتفرم. پیاده‌سازی اولیهٔ پلتفرمی گسترده‌تر است که توسعهٔ آن محرمانه ادامه دارد. نمایش عمومی تمام دامنهٔ نسخهٔ نهایی در حال حاضر ممکن نیست."
+    "eyebrow": "Moradi Gallery · Independent concept",
+    "title": "Watchmaking told through space and motion.",
+    "intro": "A bilingual luxury-gallery concept where an original watch moves from hero object to an explorable mechanical story, without losing a fast server-rendered foundation.",
+    "availability": "MVP. Early MVP of a broader platform that is in confidential development. The public demo shows the concept only."
   },
   "live": {
-    "eyebrow": "نمایش زنده",
-    "title": "گالری را در حال حرکت تجربه کنید.",
-    "description": "نسخهٔ زنده بهترین راه دیدن حرکت دوربین WebGL، مونتاژ مرحله‌ای ساعت و روایت واکنش‌گرا در کنار هم است.",
-    "primaryLabel": "باز کردن گالری مرادی",
-    "sourceLabel": "دیدن کد منبع"
+    "eyebrow": "Live view",
+    "title": "Experience the gallery in motion.",
+    "description": "The live product is the best way to see the WebGL camera travel, staged watch assembly and responsive storytelling together.",
+    "primaryLabel": "Open Moradi Gallery",
+    "sourceLabel": "View source code"
   },
   "screenshot": {
-    "alt": "صفحهٔ اصلی فارسی گالری مرادی با ساعت اختصاصی مشکی و طلایی"
+    "alt": "Persian Moradi Gallery homepage featuring an original black and gold watch"
   },
   "product": {
-    "eyebrow": "محصول در یک نگاه",
-    "title": "یک ویترین بصری با ستون فقرات مهندسی.",
-    "description": "این تجربه کارگردانی سینمایی را با مرزهای عملی موردنیاز کاتالوگ واقعی، سیستم چندزبانه و مسیر جایگزین دسترس‌پذیر متعادل می‌کند.",
+    "eyebrow": "Product, at a glance",
+    "title": "A visual storefront with an engineering spine.",
+    "description": "The experience balances cinematic art direction with the practical boundaries a real catalog, localization system and accessible fallback need.",
     "features": [
       {
         "id": "bilingual",
-        "title": "دو‌زبانه از پایه",
-        "text": "مسیرهای فارسی راست‌به‌چپ و انگلیسی چپ‌به‌راست یک ساختار محتوایی و ناوبری مشترک دارند."
+        "title": "Bilingual by design",
+        "text": "Persian RTL and English LTR routes share one structured content and navigation system."
       },
       {
         "id": "story",
-        "title": "داستان سه‌بعدی پیوسته",
-        "text": "یک صحنهٔ ماندگار، حرکت دوربین، متن روایی و داستان مکانیکی ساعت را به هم وصل می‌کند."
+        "title": "Continuous 3D story",
+        "text": "One persistent scene connects camera movement, editorial copy and the watch’s mechanical narrative."
       },
       {
         "id": "assembly",
-        "title": "مونتاژ مرحله‌ای",
-        "text": "قطعات جداگانهٔ مدل، پرداخت متریال‌ها و کی‌فریم‌ها ساعت را لایه‌به‌لایه آشکار می‌کنند."
+        "title": "Staged assembly",
+        "text": "Separately modeled watch parts, material finishes and keyframes reveal the object layer by layer."
       },
       {
         "id": "adaptive",
-        "title": "تجربهٔ تطبیق‌پذیر",
-        "text": "سطوح کیفیت، حالت کاهش حرکت و جایگزین ثابت، کانسپت را روی دستگاه‌های مختلف قابل‌استفاده نگه می‌دارند."
+        "title": "Adaptive experience",
+        "text": "Quality tiers, reduced-motion behavior and a static fallback keep the concept usable across devices."
       }
     ]
   },
   "engineering": {
-    "eyebrow": "فناوری و تصمیم‌ها",
-    "title": "استک موشن با مسئولیت‌های روشن.",
-    "description": "GSAP کنترل روایت اسکرولی را برعهده دارد، React Three Fiber صحنهٔ ماندگار را رندر می‌کند و Motion روی گذارهای محدود رابط کاربری متمرکز می‌ماند.",
-    "stackLabel": "فناوری‌های گالری مرادی",
+    "eyebrow": "Technology & decisions",
+    "title": "A motion stack with clear ownership.",
+    "description": "GSAP owns scroll choreography, React Three Fiber renders the persistent scene, and Motion stays focused on isolated interface transitions.",
+    "stackLabel": "Moradi Gallery technology stack",
     "notes": [
       {
         "id": "rendering",
-        "title": "پوستهٔ سرور، صحنهٔ کلاینت",
-        "text": "صفحهٔ چندزبانه سمت سرور رندر می‌شود و تجربهٔ WebGL پشت یک مرز کنترل‌شدهٔ کلاینت بارگذاری می‌شود."
+        "title": "Server shell, client scene",
+        "text": "The localized page remains server-rendered while the WebGL experience loads behind a controlled client boundary."
       },
       {
         "id": "timeline",
-        "title": "حرکت مبتنی بر ref",
-        "text": "پیشرفت نرمال‌شدهٔ GSAP بدون به‌روزرسانی state ری‌اکت در هر فریم، دوربین و آبجکت‌ها را کنترل می‌کند."
+        "title": "Ref-driven choreography",
+        "text": "Normalized GSAP progress feeds camera and object transforms without per-frame React state updates."
       },
       {
         "id": "resilience",
-        "title": "افت کیفیت حساب‌شده",
-        "text": "کاهش حرکت، سطوح کیفیت دستگاه و fallback خطا، داستان را هنگام نبود سه‌بعدی کامل حفظ می‌کنند."
+        "title": "Designed to degrade well",
+        "text": "Reduced motion, device quality tiers and error fallback preserve the story when full 3D is unavailable."
       }
     ]
   }

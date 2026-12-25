@@ -7,17 +7,20 @@ import styles from "./portfolio-layout.module.css";
 import { EmphasizedText } from "@/components/ui/emphasized-text";
 
 export function HeroSection() {
-  const portfolio = usePortfolio();
+  const { identity } = usePortfolio();
   const t = useTranslations("Employer");
   return (
     <section className={styles.hero} id="top" aria-labelledby="hero-title">
       <div className={`${styles.shell} ${styles.heroGrid}`}>
         <div>
+          {/* One heading for people and search engines: name, then role. */}
           <h1 className={styles.heroTitle} id="hero-title">
-            {portfolio.identity.role}
+            <span className={styles.heroName}>{identity.name}</span>{" "}
+            <span className={styles.heroRole}>{identity.role}</span>
           </h1>
+          <p className={styles.heroLead}>{identity.positioning}</p>
           <p className={styles.heroIntro}>
-            <EmphasizedText text={portfolio.identity.intro} />
+            <EmphasizedText text={identity.intro} />
           </p>
           <div className={styles.actions}>
             <Button asChild className={styles.action}>
@@ -31,10 +34,7 @@ export function HeroSection() {
               </a>
             </Button>
             <Button asChild variant="outline" className={styles.action}>
-              <a
-                href={portfolio.identity.resumeUrl}
-                download="Nima-Moradirad-2027-update.pdf"
-              >
+              <a href={identity.resumeUrl} download="Nima-Moradirad-Resume.pdf">
                 {t("resume")}
               </a>
             </Button>
