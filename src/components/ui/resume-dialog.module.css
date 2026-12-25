@@ -1,9 +1,207 @@
 /*
  * Used by: src/components/ui/resume-dialog.tsx
- * Reason: The native dialog backdrop is a top-layer pseudo-element that
- * cannot receive a Tailwind class directly.
+ * Reason: A native modal dialog needs rules that utility lists cannot carry:
+ * the open state, the top-layer backdrop and the entry animation. Every
+ * colour, type step, radius, shadow and duration is a token, so the dialog
+ * follows the dark and the light theme like the rest of the site. Its buttons
+ * are `Button`; its scrollbar is the thin token scrollbar of globals.css.
  */
+
+/*
+ * The dialog element fills the viewport and is its own scrim. Custom
+ * properties reach it in every browser, which is not yet true of ::backdrop.
+ */
+.dialog {
+  --dialog-gap: clamp(0.75rem, 3vw, 2rem);
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: max(var(--dialog-gap), env(safe-area-inset-top))
+    max(var(--dialog-gap), env(safe-area-inset-right))
+    max(var(--dialog-gap), env(safe-area-inset-bottom))
+    max(var(--dialog-gap), env(safe-area-inset-left));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  color: var(--paper);
+}
+/* In the light theme the paper token is the dark one: it dims the page. */
+:global([data-theme="light"]) .dialog {
+  background: color-mix(in srgb, var(--paper) 46%, transparent);
+}
+.dialog[open] {
+  display: grid;
+  place-items: center;
+}
 .dialog::backdrop {
-  background: rgba(4, 6, 5, 0.76);
-  backdrop-filter: blur(14px) saturate(75%);
+  background: transparent;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(100%, 54rem);
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface-lift);
+  box-shadow: var(--shadow-dialog);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  padding-inline: 1.25rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+}
+.title {
+  min-width: 0;
+  font-size: var(--text-subheading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.content {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.preview {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ink-soft);
+}
+/* The only scroller of the dialog. It scrolls when the page is taller. */
+.viewport {
+  /* The pane clips its own outline, so focus is drawn inside its edge. */
+  --focus-offset: -2px;
+  min-height: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  padding-block-end: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+/*
+ * The preview is 893px wide. At 28rem it is drawn 2:1 on standard screens
+ * and 1:1 on high-density ones, so the page is never scaled up into a blur.
+ */
+.page {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-compact);
+  background: var(--surface);
+}
+.pageCount {
+  padding: 0.625rem 1rem 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.details {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  border-block-start: 1px solid var(--line);
+}
+.description {
+  max-width: 44ch;
+  color: var(--muted-bright);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: var(--muted);
+  font-size: var(--text-micro);
+  line-height: 1.5;
+}
+.file bdi {
+  color: var(--paper);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.625rem;
+  margin-block-start: 0.25rem;
+}
+.external {
+  transform: scaleX(var(--directional-icon-scale));
+}
+
+/*
+ * Side by side only from lg: below it the details column is too narrow for
+ * the German button labels, so the details stay under the preview.
+ */
+@media (min-width: 64rem) {
+  .content {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 30.5rem) minmax(0, 1fr);
+  }
+  .preview {
+    border-inline-end: 1px solid var(--line);
+  }
+  .details {
+    gap: 1rem;
+    padding: 1.75rem;
+    border-block-start: 0;
+  }
+  .actions {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block-start: 0.5rem;
+  }
+}
+
+@keyframes resume-dialog-scrim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes resume-dialog-panel {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: resume-dialog-scrim var(--duration-fast) var(--ease-out);
+  }
+  .dialog[open] .panel {
+    animation: resume-dialog-panel var(--duration-base) var(--ease-out);
+  }
+}
+@media (forced-colors: active) {
+  .dialog {
+    background: Canvas;
+  }
+  .panel {
+    border-color: CanvasText;
+  }
 }

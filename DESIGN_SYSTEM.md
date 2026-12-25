@@ -156,6 +156,32 @@ brightens to `--muted`, transparent track.
 `shell` (container), `section` (rhythm), `band` (the one tinted full-width band), `heading`, `lede`, `copy`, `label`
 (small mono label) and `tags`.
 
+### Case-study template (`src/components/projects/`)
+
+One template for every `/projects/<slug>` route: `case-study-model.ts` derives dates, anchors and neighbours,
+`case-study-article.tsx` renders them. Order: breadcrumb, h1 in `--text-title`, role line with the period as `<time>`,
+summary, ONE `status` badge with one muted sentence, public links as buttons (the first is the primary), a facts `<dl>`,
+the cover figure, impact, prose at 65ch with section h2 in `--text-subheading`, gallery, previous and next.
+
+- The in-page section list is plain anchors with `data-section-link`, so the shared section spy marks the section being
+  read. It is a horizontal strip below `lg` and a sticky rail beside the text from `lg`; the active mark is a 1px signal
+  line on the rail.
+- The title and the cover never animate in. Impact items, prose sections, gallery figures and the pager use
+  `data-reveal`.
+
+### 404 and error pages (`src/app/route-state.class-names.ts`)
+
+A start-aligned column: mono label, h1 in `--text-title`, one sentence, then the actions from `buttonVariants`. ONE
+primary action, back to the home page; the error page adds "Reconnect" as an outline button. Both render the skip link.
+
+### Résumé dialog (`src/components/ui/resume-dialog.tsx`)
+
+A native modal `<dialog>` driven by `useModalDialog` (focus trap, focus return, Escape, scroll lock). The element is
+its own scrim (`--ink` at 78%, `--paper` at 46% in the light theme); the panel is `--surface-lift` with the strong
+hairline, `--radius-card` and `--shadow-dialog`. The preview is the 893 by 1263 image of page 1, drawn at most 28rem
+wide and labelled "Page 1 of 2". One download button (`RESUME_DOWNLOAD_NAME`) and one outline button that opens the
+PDF. Preview and details sit side by side from `lg`.
+
 ## Home page composition
 
 `top` hero (asymmetric split) · proof strip (four facts) · `experience` (timeline) · `capabilities` (bento of exactly

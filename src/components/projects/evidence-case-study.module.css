@@ -95,10 +95,11 @@
   font-size: var(--text-small);
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-regular);
-  white-space: nowrap;
 }
+/* Beside the role the range stays whole; in a narrow facts column it wraps. */
 .role .period {
   color: var(--muted);
+  white-space: nowrap;
 }
 .lead {
   max-width: 58ch;

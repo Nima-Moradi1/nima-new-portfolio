@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { Download, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, Download, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, type MouseEvent, type SyntheticEvent } from "react";
+import type { MouseEvent, SyntheticEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { RESUME_DOWNLOAD_NAME } from "@/content/resume";
 import { usePortfolio } from "@/content/use-portfolio";
+import { useModalDialog } from "@/hooks/use-modal-dialog";
 import { cn } from "@/lib/cn";
-import { resumeDialogClassNames as styles } from "./resume-dialog.class-names";
-import backdrop from "./resume-dialog.module.css";
+import styles from "./resume-dialog.module.css";
 
 type ResumeDialogProps = {
   open: boolean;
@@ -15,35 +17,23 @@ type ResumeDialogProps = {
   onClose: () => void;
 };
 
+/** Pixel size of public/assets/nima-moradirad-resume-preview.webp (page 1). */
+const PREVIEW_WIDTH = 893;
+const PREVIEW_HEIGHT = 1263;
+
+/**
+ * A preview of the résumé with its two actions: download the PDF, or open it
+ * in a new tab. The preview shows page 1 of 2 and says so.
+ */
 export function ResumeDialog({ open, resumeUrl, onClose }: ResumeDialogProps) {
   const portfolio = usePortfolio();
   const t = useTranslations("ResumeDialog");
-  const dialog = useRef<HTMLDialogElement>(null);
+  const pages = useTranslations("Pages.resume");
+  const a11y = useTranslations("A11y");
+  const dialog = useModalDialog(open);
 
-  useEffect(() => {
-    const node = dialog.current;
-    if (!node) return;
-
-    if (open && !node.open) node.showModal();
-    if (!open && node.open) node.close();
-
-    if (!open) return;
-    const previousOverflow = document.body.style.overflow;
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      node.close();
-    };
-    document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", handleEscape, true);
-
-    return () => {
-      document.removeEventListener("keydown", handleEscape, true);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [open]);
-
-  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
+  // The dialog element is its own scrim, so a click on it is a click outside.
+  function handleScrimClick(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === event.currentTarget) event.currentTarget.close();
   }
 
@@ -55,67 +45,90 @@ export function ResumeDialog({ open, resumeUrl, onClose }: ResumeDialogProps) {
   return (
     <dialog
       ref={dialog}
-      className={cn(styles.root, backdrop.dialog)}
+      className={cn("resume-dialog", styles.dialog)}
       aria-labelledby="resume-dialog-title"
+      aria-describedby="resume-dialog-description"
       onCancel={handleCancel}
       onClose={onClose}
-      onClick={handleBackdropClick}
+      onClick={handleScrimClick}
     >
-      <article className={styles.paper}>
+      <div className={styles.panel}>
         <header className={styles.header}>
-          <div>
-            <span className={styles.label}>{t("label")}</span>
-            <h2 className={styles.title} id="resume-dialog-title">
-              {t("title")}
-            </h2>
-          </div>
-          <button
-            className={styles.close}
+          <h2 className={styles.title} id="resume-dialog-title">
+            {t("title")}
+          </h2>
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             aria-label={t("close")}
             onClick={() => dialog.current?.close()}
           >
-            <X aria-hidden="true" size={19} />
-          </button>
+            <X aria-hidden="true" className="size-5" />
+          </Button>
         </header>
 
-        <div
-          className={styles.viewport}
-          tabIndex={0}
-          lang="en"
-          dir="ltr"
-          data-artifact-language="en"
-        >
-          <Image
-            src={portfolio.identity.resumePreview}
-            alt={t("previewAlt")}
-            width={1191}
-            height={1684}
-            sizes="(max-width: 640px) 92vw, 46rem"
-            loading={open ? "eager" : "lazy"}
-            className={styles.preview}
-          />
-        </div>
-
-        <footer className={styles.footer}>
-          <p className={styles.description}>{t("description")}</p>
-          <div className={styles.actions}>
-            <a
-              className={styles.action}
-              href={resumeUrl}
-              target="_blank"
-              rel="noreferrer"
+        <div className={styles.content}>
+          <figure className={styles.preview}>
+            {/* The résumé is an English document on every locale's page. */}
+            <div
+              className={cn("resume-dialog__viewport", styles.viewport)}
+              tabIndex={0}
+              lang="en"
+              dir="ltr"
+              data-artifact-language="en"
             >
-              {t("open")}
-              <ExternalLink aria-hidden="true" size={15} />
-            </a>
-            <a className={styles.action} href={resumeUrl} download>
-              {t("download")}
-              <Download aria-hidden="true" size={15} />
-            </a>
+              <Image
+                src={portfolio.identity.resumePreview}
+                alt={t("previewAlt")}
+                width={PREVIEW_WIDTH}
+                height={PREVIEW_HEIGHT}
+                sizes="(max-width: 30rem) 92vw, 28rem"
+                loading={open ? "eager" : "lazy"}
+                className={styles.page}
+              />
+            </div>
+            <figcaption className={styles.pageCount}>
+              {pages("pageCount")}
+            </figcaption>
+          </figure>
+
+          <div className={styles.details}>
+            <p className={styles.description} id="resume-dialog-description">
+              {t("description")}
+            </p>
+            <p className={styles.file}>
+              <span className="sr-only">{pages("file")}: </span>
+              <bdi dir="ltr" translate="no">
+                {RESUME_DOWNLOAD_NAME}
+              </bdi>
+              <span>{pages("format")}</span>
+            </p>
+            <div className={styles.actions}>
+              <Button asChild>
+                <a href={resumeUrl} download={RESUME_DOWNLOAD_NAME}>
+                  <Download aria-hidden="true" />
+                  {t("download")}
+                </a>
+              </Button>
+              <Button asChild variant="outline">
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t("open")} (${a11y("externalSuffix")})`}
+                >
+                  {t("open")}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className={styles.external}
+                  />
+                </a>
+              </Button>
+            </div>
           </div>
-        </footer>
-      </article>
+        </div>
+      </div>
     </dialog>
   );
 }

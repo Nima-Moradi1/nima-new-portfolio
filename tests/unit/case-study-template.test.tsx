@@ -55,9 +55,9 @@ describe("case-study template", () => {
     (slug, locale) => {
       const { container, project } = renderCaseStudy(slug, locale);
 
-      expect(
-        screen.getByRole("heading", { level: 1 }).textContent,
-      ).toBe(project.caseStudy.title);
+      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+        project.caseStudy.title,
+      );
       const levels = [
         ...container.querySelectorAll("h1, h2, h3, h4, h5, h6"),
       ].map((heading) => Number(heading.tagName.slice(1)));
@@ -115,14 +115,12 @@ describe("case-study template", () => {
     const items = breadcrumb.querySelectorAll("ol > li");
 
     expect(items).toHaveLength(3);
-    expect(within(breadcrumb).getByRole("link", { name: labels.home })).toHaveAttribute(
-      "href",
-      "/",
-    );
-    expect(within(breadcrumb).getByRole("link", { name: labels.work })).toHaveAttribute(
-      "href",
-      "/#work",
-    );
+    expect(
+      within(breadcrumb).getByRole("link", { name: labels.home }),
+    ).toHaveAttribute("href", "/");
+    expect(
+      within(breadcrumb).getByRole("link", { name: labels.work }),
+    ).toHaveAttribute("href", "/#work");
     expect(items[2].querySelector("[aria-current='page']")?.textContent).toBe(
       "Hesabo",
     );
@@ -163,9 +161,7 @@ describe("case-study template", () => {
       const { container, project } = renderCaseStudy("boof", locale);
       const roleLine = container.querySelector("header h1 + p");
 
-      expect(roleLine?.textContent).toBe(
-        `${project.role} ${project.period}`,
-      );
+      expect(roleLine?.textContent).toBe(`${project.role} ${project.period}`);
       expect(roleLine?.querySelector("time")).toHaveAttribute(
         "datetime",
         "2026-12",

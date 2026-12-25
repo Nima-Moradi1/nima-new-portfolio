@@ -42,10 +42,10 @@ export function toDateTime(value: string): string | undefined {
   if (!match) return undefined;
   const [, month, year] = match;
   if (!month) return year;
-  const index = MONTHS.indexOf(
-    month.toLowerCase() as (typeof MONTHS)[number],
-  );
-  return index < 0 ? undefined : `${year}-${String(index + 1).padStart(2, "0")}`;
+  const index = MONTHS.indexOf(month.toLowerCase() as (typeof MONTHS)[number]);
+  return index < 0
+    ? undefined
+    : `${year}-${String(index + 1).padStart(2, "0")}`;
 }
 
 /**
