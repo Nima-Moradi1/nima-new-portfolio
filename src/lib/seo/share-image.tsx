@@ -156,7 +156,15 @@ function Card({
 }
 
 function render(props: CardProps) {
-  return new ImageResponse(<Card {...props} />, SHARE_IMAGE_SIZE);
+  return new ImageResponse(<Card {...props} />, {
+    ...SHARE_IMAGE_SIZE,
+    // The address of a card never changes, so it must not be cached as
+    // immutable (the default of ImageResponse): a day, refreshed in the
+    // background, like the other deploy-versioned files.
+    headers: {
+      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+    },
+  });
 }
 
 export function homeShareImage() {
