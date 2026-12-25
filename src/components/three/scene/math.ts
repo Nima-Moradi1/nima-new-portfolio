@@ -40,9 +40,17 @@ export function damp(
   return lerp(current, target, 1 - Math.exp(-lambda * deltaSeconds));
 }
 
-/** Positive modulo, so negative times still land inside one loop. */
+/**
+ * Positive modulo, so negative times still land inside one loop. A value
+ * already inside [0, length) comes back bit for bit: adding `length` and
+ * taking the remainder again would round it, and a strike sampled at its
+ * own timestamp would land a hair before itself.
+ */
 export function wrap(value: number, length: number): number {
-  return ((value % length) + length) % length;
+  const remainder = value % length;
+  if (remainder >= 0) return remainder;
+  const lifted = remainder + length;
+  return lifted >= length ? 0 : lifted;
 }
 
 /**
