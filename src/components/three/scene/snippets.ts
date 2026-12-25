@@ -1,11 +1,16 @@
 /**
  * The code the character types on the monitor.
  *
- * These are short, real TypeScript and React snippets in the owner's stack:
- * a typed real-time channel hook with reconnect and de-duplication, a guarded
- * API client, and a component that uses both. They are authored to fit the
- * monitor: no line is longer than MAX_COLUMNS, so nothing is ever clipped,
- * and the type is large enough to read at the real panel size.
+ * Three short files from one small real-time feature, in the owner's stack:
+ * a typed channel hook with jittered reconnect that drops replayed frames, an
+ * API client whose token refresh is single-flight, and the component that
+ * uses both. Each one names what the next one calls (`useChannel`, `api`).
+ *
+ * They are authored for the monitor, not for a 100-column editor: the screen
+ * is about 120 CSS pixels wide at the default view, so legibility is bought
+ * with few columns. No line is longer than MAX_COLUMNS, which lets the
+ * editor set its type about a fifth larger than a 42-column layout would,
+ * and nothing is ever clipped.
  */
 
 export type Snippet = {
@@ -18,66 +23,85 @@ export type Snippet = {
 };
 
 /** Hard authoring limit; the monitor lays out its type for this width. */
-export const MAX_COLUMNS = 42;
+export const MAX_COLUMNS = 36;
 
 /** Lines of code the monitor shows at once before it scrolls. */
-export const VISIBLE_LINES = 10;
+export const VISIBLE_LINES = 8;
 
-const USE_CHANNEL = `export function useChannel<T extends Msg>(
+const USE_CHANNEL = `const BASE = 400;
+const CAP = 30_000;
+
+// Full jitter: no reconnect storms.
+const delay = (tries: number) =>
+  Math.random() *
+  Math.min(CAP, BASE * 2 ** tries);
+
+export function useChannel<T>(
   url: string,
-  onMessage: (msg: T) => void,
+  emit: (data: T) => void,
 ) {
-  const seen = useRef(new Set<string>());
-
   useEffect(() => {
-    const socket = connect(url, {
-      retry: backoff({ max: 30_000 }),
+    let last = 0;
+    return connect<T>(url, {
+      retryIn: delay,
+      // Replays after a reconnect
+      // are dropped by sequence.
+      onFrame({ seq, data }) {
+        if (seq <= last) return;
+        last = seq;
+        emit(data);
+      },
     });
-    return socket.subscribe<T>((msg) => {
-      if (seen.current.has(msg.id)) {
-        return;
-      }
-      seen.current.add(msg.id);
-      onMessage(msg);
-    });
-  }, [url, onMessage]);
+  }, [url, emit]);
 }`;
 
-const API_CLIENT = `export async function api<T>(
+const API_CLIENT = `// One refresh for parallel 401s.
+function singleFlight<T>(
+  run: () => Promise<T>,
+) {
+  let task: Promise<T> | undefined;
+  return () =>
+    (task ??= run().finally(() => {
+      task = undefined;
+    }));
+}
+
+const renew = singleFlight(refresh);
+
+export async function api(
   path: string,
-  schema: ZodType<T>,
   init?: RequestInit,
-): Promise<Result<T>> {
-  const res = await fetch(base + path, {
-    ...init,
-    credentials: "include",
-    signal: AbortSignal.timeout(8_000),
-  });
-  if (!res.ok) return fail(res.status);
-
-  const body = schema.safeParse(
-    await res.json(),
-  );
-  return body.success
-    ? ok(body.data)
-    : fail(422);
+) {
+  const call = () =>
+    fetch(API + path, init);
+  const res = await call();
+  if (res.status === 401) {
+    await renew();
+    return call();
+  }
+  return res;
 }`;
 
-const MATCH_ROOM = `export function MatchRoom({ id }: Props) {
-  const [state, dispatch] = useReducer(
+const MATCH_ROOM = `export function MatchRoom({
+  id,
+}: Props) {
+  const [match, apply] = useReducer(
     reduce,
-    initialState,
+    initialMatch,
   );
-  useChannel<MatchEvent>(
-    \`/match/\${id}\`,
-    dispatch,
-  );
+  useChannel(\`/match/\${id}\`, apply);
+
+  const play = (cell: number) =>
+    api(\`/match/\${id}/moves\`, {
+      method: "POST",
+      body: JSON.stringify(cell),
+    });
 
   return (
     <Board
-      cells={state.cells}
-      turn={state.turn}
-      onPlay={(cell) => play(id, cell)}
+      cells={match.cells}
+      turn={match.turn}
+      onPlay={play}
     />
   );
 }`;
