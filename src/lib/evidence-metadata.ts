@@ -1,55 +1,60 @@
 import type { Metadata } from "next";
-import en from "@/messages/en/portfolio.json";
-import fa from "@/messages/fa/portfolio.json";
-import de from "@/messages/de/portfolio.json";
-import { findCaseStudy, type ProjectSlug } from "@/content/project-evidence";
 import {
-  localizedProjectPath,
-  projectLanguages,
-  projectOgLocales,
-} from "@/lib/project-paths";
+  findCaseStudy,
+  projectPath,
+  type ProjectSlug,
+} from "@/content/project-evidence";
+import { getLocalizedPath } from "@/i18n/paths";
 import type { AppLocale } from "@/i18n/routing";
-import type { PortfolioContent } from "@/types/portfolio";
+import { CONTENT_UPDATED } from "@/lib/site";
+import { getPortfolio } from "@/lib/seo/catalog";
+import {
+  clipDescription,
+  openGraphBase,
+  pageAlternates,
+} from "@/lib/seo/metadata";
+import { homeUrl } from "@/lib/seo/urls";
 
-const catalogs: Record<AppLocale, PortfolioContent> = {
-  en: en as PortfolioContent,
-  fa: fa as PortfolioContent,
-  de: de as PortfolioContent,
-};
-
-/** Page metadata of a case study. The cover image doubles as the share image. */
+/**
+ * What the catalog states about a case study, as page metadata: its title,
+ * its summary (cut to the description limit) and its cover as a share image.
+ * `caseStudyMetadata` in `@/lib/seo/metadata` adds the generated share card.
+ */
 export function evidenceMetadata(
   slug: ProjectSlug,
   locale: AppLocale,
 ): Metadata {
-  const project = findCaseStudy(catalogs[locale].projects, slug);
+  const project = findCaseStudy(getPortfolio(locale).projects, slug);
   const title = project.caseStudy.title;
-  const canonical = localizedProjectPath(locale, slug);
-  const images = [
-    {
-      url: project.image,
-      width: project.imageWidth,
-      height: project.imageHeight,
-      alt: project.imageAlt,
-    },
-  ];
+  const description = clipDescription(project.summary);
+  const pathname = projectPath(slug);
+  const cover = {
+    url: project.image,
+    width: project.imageWidth,
+    height: project.imageHeight,
+    alt: project.imageAlt,
+  };
+
   return {
     title,
-    description: project.summary,
-    alternates: { canonical, languages: projectLanguages(slug) },
+    description,
+    keywords: project.technologies,
+    alternates: pageAlternates(locale, pathname),
     openGraph: {
       type: "article",
       title,
-      description: project.summary,
-      url: canonical,
-      locale: projectOgLocales[locale],
-      images,
+      description,
+      url: getLocalizedPath(locale, pathname),
+      authors: [homeUrl(locale)],
+      modifiedTime: CONTENT_UPDATED,
+      images: [cover],
+      ...openGraphBase(locale),
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: project.summary,
-      images,
+      description,
+      images: [cover],
     },
   };
 }

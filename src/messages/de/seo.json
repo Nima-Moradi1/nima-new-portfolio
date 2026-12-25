@@ -1,1 +1,79 @@
-{}
+{
+  "siteName": "Nima Moradirad",
+  "home": {
+    "title": "Nima Moradirad | Softwareingenieur & App-Entwickler",
+    "description": "Nima Moradirad, Softwareingenieur und App-Entwickler in Teheran, entwickelt Fintech-, ERP- und Bildungsprodukte für Web, Android und iOS.",
+    "keywords": [
+      "Nima Moradirad",
+      "Softwareingenieur",
+      "App-Entwickler",
+      "Frontend-Architektur",
+      "React",
+      "Next.js",
+      "Flutter",
+      "Capacitor",
+      "KI-Agenten",
+      "Web-Sicherheit",
+      "Core Web Vitals"
+    ]
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "description": "Diese Seite existiert nicht. Zurück zum Portfolio von Nima Moradirad."
+  },
+  "breadcrumb": {
+    "home": "Startseite"
+  },
+  "resume": {
+    "title": "Lebenslauf von Nima Moradirad (PDF, zwei Seiten)"
+  },
+  "shareImage": {
+    "home": "Vorschaukarte: Nima Moradirad, Softwareingenieur & App-Entwickler",
+    "project": "Vorschaukarte der Fallstudie {title} von Nima Moradirad"
+  },
+  "manifest": {
+    "name": "Nima Moradirad Portfolio",
+    "shortName": "Nima Moradirad",
+    "description": "Portfolio von Nima Moradirad, Softwareingenieur und App-Entwickler: Fintech-, ERP- und Bildungsprodukte für Web, Android und iOS."
+  },
+  "faq": {
+    "title": "Häufige Fragen",
+    "items": [
+      {
+        "id": "who",
+        "question": "Wer ist Nima Moradirad?",
+        "answer": "Ich bin Nima Moradirad, Softwareingenieur und App-Entwickler aus Teheran mit über 5 Jahren Erfahrung in Fintech, B2G, Bildung und Handel. Ich bin Frontend Chapter Lead bei Hesabo, einem Fintech für Earned Wage Access, und Software Engineer bei Telsi."
+      },
+      {
+        "id": "builds",
+        "question": "Was entwickelt Nima Moradirad?",
+        "answer": "Ich entwerfe und liefere Fintech-, ERP- und Bildungsprodukte für Web, Android und iOS. Zu meinen aktuellen Arbeiten gehören die rollenbasierten Panels und die Mitarbeiter-App von Hesabo, der Web-Client eines KI-gestützten ERP mit 18 Geschäftsmodulen bei Telsi sowie Robook, ein persisches Produkt zum Verstehen von Sachbüchern im Web, als PWA und auf Android."
+      },
+      {
+        "id": "stack",
+        "question": "Mit welchem Tech-Stack arbeitet Nima Moradirad?",
+        "answer": "Mein Kern-Stack besteht aus React, Next.js und TypeScript, mit MobX und TanStack Query für State und Daten. Für Mobile nutze ich Flutter und Capacitor mit nativen Plugins in Java und Swift, serverseitig arbeite ich mit Next.js Route Handlern, REST-APIs, MySQL und Drizzle. Ich teste mit Vitest, Playwright und Cypress."
+      },
+      {
+        "id": "ai",
+        "question": "Wie setzt Nima Moradirad KI-Agenten in der Softwareentwicklung ein?",
+        "answer": "Ich entwerfe zuerst die Architektur und verankere sie in Leitplanken-Dateien (AGENTS.md und CLAUDE.md), Entscheidungsprotokollen, Übergabeprotokollen und MCP-Konnektoren. Projektspezifische Claude-Code- und Codex-Agenten bauen dann innerhalb dieser Regeln mit Token-optimiertem Kontext, und Typprüfungen, Tests und CI-Gates entscheiden, wann eine Änderung fertig ist. So liefere ich produktionsreife Arbeit bis zu 50-mal schneller aus."
+      },
+      {
+        "id": "mobile",
+        "question": "Hat Nima Moradirad Erfahrung mit mobilen Apps?",
+        "answer": "Ja. Ich habe die Android-App von Hesabo mit Capacitor ausgeliefert, einschließlich zweier nativer Android-Plugins in Java, und an der Flutter-App von Robook bei Google Play mitgearbeitet. Bei Telsi habe ich eine Next.js-Codebasis gebaut, die über Capacitor 9 als Web, PWA sowie als Android- und iOS-App ausgeliefert wird, mit einem eigenen Secure-Storage-Plugin in Swift und Java; diese App ist noch nicht veröffentlicht."
+      },
+      {
+        "id": "location",
+        "question": "Wo lebt Nima Moradirad, und ist er offen für neue Positionen?",
+        "answer": "Ich lebe in Teheran und bin offen für einen Umzug und für internationale Positionen in der Softwareentwicklung. Ich arbeite auf Persisch (Muttersprache) und Englisch (C1)."
+      },
+      {
+        "id": "contact",
+        "question": "Wie erreicht man Nima Moradirad?",
+        "answer": "Schreiben Sie an {email} oder kontaktieren Sie mich über LinkedIn oder GitHub; die Links stehen im Kontaktbereich dieser Website. Mein zweiseitiger Lebenslauf steht als PDF unter {resumeUrl} bereit."
+      }
+    ]
+  }
+}
