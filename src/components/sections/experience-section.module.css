@@ -50,11 +50,13 @@
   line-height: var(--leading-subheading);
   letter-spacing: var(--tracking-heading);
 }
+/* A 44px target that keeps the rhythm of the lines around it. */
 .companyLink {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  min-height: 1.75rem;
+  min-height: 2.75rem;
+  margin-block: -0.5rem;
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-decoration-thickness: 1px;

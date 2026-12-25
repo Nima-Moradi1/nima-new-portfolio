@@ -45,6 +45,11 @@
   color: var(--muted-bright);
   font-size: var(--text-small);
   line-height: 1.45;
+  overflow-wrap: break-word;
+}
+/* German compounds are wider than a 320px column: let them hyphenate. */
+:global(html[lang="de"]) .term {
+  hyphens: auto;
 }
 @media (min-width: 64rem) {
   .list {

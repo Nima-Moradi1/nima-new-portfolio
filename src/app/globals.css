@@ -351,6 +351,11 @@ html[lang="fa"] {
     unicode-bidi: plaintext;
   }
 
+  /* Persian words on an English or German page still get the Persian face. */
+  :lang(fa) {
+    font-family: var(--font-iran-yekan);
+  }
+
   :is(a[href^="mailto:"], a[href^="tel:"], a[href^="http"]) {
     unicode-bidi: isolate;
   }
@@ -655,6 +660,15 @@ html[lang="fa"] .font-mono {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* Paper has no scroll position: print everything, fully drawn. */
+@media print {
+  [data-reveal] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
