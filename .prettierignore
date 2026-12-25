@@ -4,3 +4,6 @@ coverage
 playwright-report
 test-results
 public/generated
+pnpm-lock.yaml
+pnpm-workspace.yaml
+package-lock.json
