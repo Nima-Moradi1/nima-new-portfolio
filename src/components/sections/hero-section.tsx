@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RESUME_DOWNLOAD_NAME } from "@/content/resume";
 import { usePortfolio } from "@/content/use-portfolio";
 import { HeroStudio } from "@/components/three/hero-studio";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,7 @@ export function HeroSection() {
               </a>
             </Button>
             <Button asChild variant="outline" className={styles.action}>
-              <a href={identity.resumeUrl} download="Nima-Moradirad-Resume.pdf">
+              <a href={identity.resumeUrl} download={RESUME_DOWNLOAD_NAME}>
                 {t("resume")}
               </a>
             </Button>

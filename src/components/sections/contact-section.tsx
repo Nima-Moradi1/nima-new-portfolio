@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
+import { RESUME_DOWNLOAD_NAME } from "@/content/resume";
 import { usePortfolio } from "@/content/use-portfolio";
 import styles from "./portfolio-layout.module.css";
+
 export function ContactSection() {
   const portfolio = usePortfolio();
   const t = useTranslations("Employer");
@@ -39,11 +41,11 @@ export function ContactSection() {
             </div>
           ))}
           <div className={styles.contactItem}>
-            <span>{t("resume")}</span>
+            <span>{t("resumeShort")}</span>
             <a
               className={styles.link}
               href={portfolio.identity.resumeUrl}
-              download="Nima-Moradirad-Resume.pdf"
+              download={RESUME_DOWNLOAD_NAME}
             >
               {t("resume")}
             </a>

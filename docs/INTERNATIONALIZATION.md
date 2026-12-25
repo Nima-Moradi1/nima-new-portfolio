@@ -35,7 +35,7 @@ src/messages/en/seo.json
 src/messages/en.ts
 ```
 
-`fa` and `de` mirror this structure. The merge module spreads `common.json` at the root and exposes structured content as `Portfolio`, `MoradiGallery`, `Scene` and `Seo`. All home-page and case-study content, including the eight case studies, lives in `portfolio.json`.
+`fa` and `de` mirror this structure. The merge module spreads `common.json` at the root and exposes structured content as `Portfolio`, `MoradiGallery`, `Scene` and `Seo`. `MoradiGallery` is a retired namespace: no component reads it, its three files hold `{}`, and it can be dropped from the merge modules. All home-page and case-study content, including the eight case studies, lives in `portfolio.json`.
 
 English is the schema source of truth. Every locale must preserve:
 

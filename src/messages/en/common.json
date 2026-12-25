@@ -50,7 +50,7 @@
   },
   "Preloader": {
     "ariaLabel": "Preparing portfolio: {progress}%",
-    "eyebrow": "Signal atelier · Initializing",
+    "eyebrow": "Signal Atelier · Initialising",
     "title": "Building the first frame.",
     "stages": {
       "assets": "Loading assets",
@@ -61,10 +61,10 @@
   "Experience": {
     "eyebrow": "Professional trajectory",
     "title": "A career, bound in chapters.",
-    "fallbackTitle": "A career path across five role chapters.",
+    "fallbackTitle": "A career path across six role chapters.",
     "fallbackDescription": "The 3D reader is replaced with a motion-safe edition on this device.",
     "desktopDescription": "Scroll to turn the pages. Use arrow keys when the reader is focused.",
-    "mobileDescription": "A touch-optimized edition of the experience book.",
+    "mobileDescription": "A touch-optimised edition of the experience book.",
     "regionLabel": "Scroll-controlled experience book",
     "selectedSignals": "Selected signals",
     "chapter": "Chapter {number}",
@@ -76,10 +76,10 @@
   "Capabilities": {
     "eyebrow": "Engineering capabilities",
     "title": "Web, Android and iOS",
-    "description": "Architecture, delivery, quality, and AI-assisted systems for production products.",
+    "description": "Architecture, delivery, quality and AI-assisted systems for products in production.",
     "regionLabel": "Horizontal engineering capabilities timeline",
     "chromeTitle": "Skills & experience",
-    "chromeDescription": "Explore the tools, systems, and product work behind each discipline.",
+    "chromeDescription": "Explore the tools, systems and product work behind each discipline.",
     "previous": "Previous capability group",
     "next": "Next capability group",
     "scrollableLabel": "Scrollable engineering capabilities",
@@ -92,7 +92,7 @@
   "ContactDialog": {
     "eyebrow": "Direct channels",
     "title": "Let’s connect.",
-    "description": "Choose whichever channel works best for you. I’m always open to meaningful products, ambitious teams, and thoughtful conversations.",
+    "description": "Choose whichever channel works best for you. I’m always open to meaningful products, ambitious teams and thoughtful conversations.",
     "linkedin": "LinkedIn",
     "resume": "Résumé",
     "resumeValue": "View or download PDF",
@@ -102,15 +102,6 @@
     "close": "Close contact options"
   },
   "ContactForm": {
-    "fields": {
-      "name": "Your name",
-      "namePlaceholder": "How should I address you?",
-      "email": "Email address",
-      "emailPlaceholder": "you@company.com",
-      "message": "What are you building?",
-      "messagePlaceholder": "A little context, the challenge, and where you need help…",
-      "company": "Company"
-    },
     "validation": {
       "nameMin": "Please enter at least 2 characters.",
       "nameMax": "Please keep your name under 80 characters.",
@@ -118,14 +109,7 @@
       "messageMin": "Please share at least 20 characters.",
       "messageMax": "Please keep your message under 2,000 characters.",
       "company": "Automated submission rejected."
-    },
-    "submitting": "Transmitting…",
-    "submit": "Send the signal",
-    "preferEmail": "Prefer email?",
-    "openEmail": "Open your email app.",
-    "fallbackError": "The message could not be sent. Please use email instead.",
-    "fallbackSuccess": "Message received. Thank you.",
-    "connectionError": "The connection failed. Please use the email link instead."
+    }
   },
   "ApiContact": {
     "tooLarge": "The message is too large.",
@@ -146,7 +130,6 @@
     "statement": "Designed as a signal system. Engineered for the real web.",
     "copyright": "© {year} {name}",
     "resume": "Résumé",
-    "phone": "Phone",
     "top": "Top ↑"
   },
   "Theme": {
@@ -156,7 +139,7 @@
   },
   "ResumeDialog": {
     "label": "Document · PDF",
-    "title": "Nima Moradirad - Résumé",
+    "title": "Résumé of Nima Moradirad",
     "close": "Close résumé preview",
     "previewAlt": "First page of the two-page résumé of Nima Moradirad, Software Engineer & App Developer",
     "description": "The two-page résumé: experience, projects, skills and education.",
@@ -168,14 +151,14 @@
     "coding": "React Coding",
     "drag": "Drag to rotate 360°",
     "pull": "Pull",
-    "fallbackAlt": "Stylized workstation with a developer, monitor, keyboard, résumé, and desk lamp"
+    "fallbackAlt": "Stylised workstation with a developer, monitor, keyboard, résumé and desk lamp"
   },
   "A11y": {
     "externalSuffix": "opens in a new tab"
   },
   "Employer": {
     "work": "Selected work",
-    "workIntro": "Products I lead or built: what each one is, my role in it, and the engineering decisions behind it.",
+    "workIntro": "Products I lead or have built: what each one is, my role in it, and the engineering decisions behind it.",
     "experience": "Professional experience",
     "skills": "Skills",
     "about": "About me",

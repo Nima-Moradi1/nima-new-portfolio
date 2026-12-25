@@ -9,7 +9,7 @@ Implemented the supplied employer-focused brief in the existing repository, pres
 - Hesabo remains the current role.
 - Basilica ended two months before the February 2025 Hesabo start: December 2024. Historical titles remain unchanged.
 - Institution: Tehran Azad University. Graduation year: 2026, as supplied in the brief.
-- The shop destination is **https://3d-shop-design.ir/**, a personal project built alongside professional work. The stable case-study route is `/projects/3d-online-shop`.
+- The shop was a personal project built alongside professional work, linked at its public address of that time. That domain no longer resolves and the current site carries no link to it. The stable case-study route is `/projects/3d-online-shop`.
 
 ## Evidence inspected
 
@@ -43,7 +43,7 @@ The shop repository was confirmed PRIVATE through GitHub CLI after the connector
 - Browser plugin was unavailable; the repository's Playwright tooling used installed Chrome. The bundled Playwright Chromium executable was absent. No browser dependency was installed.
 - Manual browser evidence: keyboard skip link focuses `main-content`; optional scene starts with zero canvases, creates one after Explore 3D, and returns to zero on close; unavailable WebGL keeps the still and core text; no application console errors in the normal standalone flow; PDF serves as `application/pdf`; share image serves as `image/png` from genuine JPEG imagery.
 - At 200% text sizing, navigation collapses based on available width and all header controls remain in the viewport. 320px reflow covers the CSS-width equivalent of 400% zoom on a 1280px display. This is not a physical browser zoom or device certification.
-- PDF verified as one tagged page with selectable text, corrected chronology, PostgreSQL, completed 2026 education, and professional English proficiency. The final rendered page was inspected visually. No private phone number is included.
+- PDF verified as one tagged page with selectable text, corrected chronology, PostgreSQL, completed 2026 education, and professional English proficiency. The final rendered page was inspected visually. That October PDF included no phone number; the December 2026 résumé that replaced it shows one by the owner's choice.
 - Desktop/mobile hero, selected work, experience, new case study, light theme, share image, and enlarged-text captures were inspected. Local evidence is saved under `/tmp/employer-*.png`, outside committed source.
 - Initial browser failures exposed mobile media overflow, remaining route loading shells, and unsupported WebP share rendering; these were corrected and rechecked. Theme audits wait for the controls' brief feedback transitions to finish.
 - Binding Next.js to the loopback IP triggered a known Next 16 rewrite/redirect issue during local checks. The production-style 0.0.0.0 binding serves English correctly. The original locale middleware was preserved; no experimental workaround or dependency upgrade shipped.

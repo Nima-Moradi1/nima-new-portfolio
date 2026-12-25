@@ -34,8 +34,12 @@ describe("MobileExperienceReader", () => {
         locale,
       });
 
+      // Highlights keep a number and its unit together with a no-break space,
+      // so the rendered text is compared as written, not whitespace-collapsed.
       for (const highlight of experiences[0].highlights) {
-        expect(screen.getByText(highlight)).toBeInTheDocument();
+        expect(
+          screen.getByText(highlight, { collapseWhitespace: false }),
+        ).toBeInTheDocument();
       }
     },
   );

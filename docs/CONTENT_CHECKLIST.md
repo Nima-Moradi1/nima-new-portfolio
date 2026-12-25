@@ -5,8 +5,9 @@
 - [x] Nine projects are present, eight with a case study. Confidential, internal and pre-release projects carry a status chip and no external links.
 - [x] LinkedIn and GitHub point to Nima Moradirad's supplied profiles.
 - [x] Education and language proficiency are included.
-- [x] A public-safe résumé PDF is linked from the hero and footer.
-- [x] The private phone number is omitted from the site and redacted from the downloadable PDF.
+- [x] The résumé PDF is linked from the header, the hero and the contact section.
+- [ ] Every résumé link saves the file as `Nima-Moradirad-Resume.pdf` (`RESUME_DOWNLOAD_NAME` in `src/content/resume.ts`).
+- [ ] The phone number appears only inside the résumé PDF, never in HTML, shipped JavaScript, JSON-LD, llms.txt, alt text or the preview image.
 - [x] Portrait and résumé provenance are recorded in `ASSET_LICENSES.md`.
 - [x] Experience chapters drive a scroll-controlled 3D book with button and keyboard alternatives.
 - [x] The 3D pull-chain lamp controls a persistent light/dark theme.

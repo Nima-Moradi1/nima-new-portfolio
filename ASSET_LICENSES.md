@@ -31,8 +31,8 @@ No third-party stock imagery is included. Personal résumé and portrait rights 
 ## Employer-focused revision (22 October 2026)
 
 - `public/assets/hero/desk-still.webp`: genuine browser capture of the existing portfolio workstation scene, with its decorative HTML labels hidden. Optimized locally to WebP; not a generated product screenshot.
-- `public/assets/projects/3d-online-shop/boutique.webp`: genuine capture of the owner-confirmed personal project at https://3d-shop-design.ir/, rendered on 22 October 2026. The project contains SAROCHI product/brand material; this portfolio capture documents that actual implementation and does not assert ownership of the retailer's brand or photographs.
-- `public/nima-moradirad-resume.pdf` and its preview: regenerated from the supplied, corrected portfolio content; selectable text, no private phone number.
+- `public/assets/projects/3d-online-shop/boutique.webp`: genuine capture of the owner-confirmed personal project, rendered on 22 October 2026 from its public address of that time (the domain no longer resolves and the site does not link it). The project contains SAROCHI product/brand material; this portfolio capture documents that actual implementation and does not assert ownership of the retailer's brand or photographs.
+- `public/nima-moradirad-resume.pdf` and its preview: regenerated from the supplied, corrected portfolio content; selectable text. That October file carried no phone number. It was replaced on 25 December 2026 by the two-page résumé built from `scripts/resume/`, which shows the phone number by the owner's choice. The phone number belongs in the PDF only; `docs/CONTENT_CHECKLIST.md` tracks the preview image.
 
 ## Project images (25 December 2026)
 

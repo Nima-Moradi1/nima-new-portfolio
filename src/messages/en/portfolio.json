@@ -46,7 +46,7 @@
       {
         "id": "agents",
         "title": "AI agents inside guardrails",
-        "text": "Agents work from guardrail files, MCP connectors and a small, precise context, so their output stays consistent and reviewable."
+        "text": "Agents work from written rules and a small, precise context, so their output stays consistent and reviewable."
       },
       {
         "id": "quality",
@@ -115,7 +115,7 @@
       "summary": "Telsi is an Iranian academy and knowledge institute: courses, events, publications, a café and a learning app.",
       "highlights": [
         "Engineer the web client of an **AI-powered ERP** inspired by Odoo: **18 business modules** on a shared Rust and PostgreSQL kernel, with AI assistants (chat, voice and an **MCP** connector) that propose actions and run them only after a person confirms, under role-, scope- and space-based access control.",
-        "Cut the ERP's initial JavaScript from **2.1 MB to 548 KB (-73%)** with route-level lazy loading across 158 screens, and unified actions and confirmations in its design system.",
+        "Cut the ERP's initial JavaScript from **2.1\u00a0MB to 548\u00a0KB (-73%)** with route-level lazy loading across 158 screens, and unified actions and confirmations in its design system.",
         "Built the entire frontend of **Telsi 2.0 (Tel30)** in **Next.js 16**: one codebase for server-rendered web, PWA, and **Android and iOS apps** through Capacitor 9, with a custom native secure-storage module written in Swift (Keychain) and Java (Android Keystore).",
         "Ran a full-stack security review across the Go API, PostgreSQL, Nginx, the web app and both mobile apps: fixed refresh-token replay and added rate limiting, a strict CSP and a least-privilege database role."
       ],
@@ -222,11 +222,11 @@
             "title": "Product context",
             "paragraphs": [
               "Hesabo is an Iranian earned-wage-access fintech. Employees of contracted companies withdraw salary they have already earned on any day, without waiting for the end of the month. Employers work in a web panel, and employees use an app that is available as an installable PWA and as an Android app.",
-              "I joined in Aug 2025 as Senior Frontend Developer and became **Frontend Chapter Lead** in Apr 2026. I work across two **React 19** and TypeScript codebases: the role-based panel and the employee app."
+              "I joined in August 2025 as Senior Frontend Developer and became **Frontend Chapter Lead** in April 2026. I work across two **React 19** and TypeScript codebases: the role-based panel and the employee app."
             ]
           },
           {
-            "title": "What I lead and built",
+            "title": "What I lead and what I built",
             "paragraphs": [
               "I lead frontend architecture, engineering standards, code review and mentorship. A major refactor of shared UI, business logic and the design system delivered a **17% smaller bundle** and a **9% faster initial load**. The panel serves five roles (admin, employer, finance, support and reporting) from one image, with the surface set by runtime configuration. Inside that contract I moved role-specific pages into shared, prop-driven modules.",
               "I built the real-time support chat on **SignalR** for both sides: the agent panel and the employee app. The connection reconnects automatically, rejoins the rooms it was in and sends a presence heartbeat. Agents can transfer a conversation, and employees rate it when it ends.",
@@ -314,7 +314,7 @@
             "title": "Product context",
             "paragraphs": [
               "Robook is a Persian product for understanding non-fiction books. Each book comes as chapter-by-chapter lessons, a two-host podcast version, a concept mind map, a comprehension quiz and an AI assistant. The catalogue holds **100 books** in **7 topics**.",
-              "It runs on three surfaces: the website at robook.co, the web app and PWA at robook.co/app, and a **Flutter** app for Android. Robook is part of the Telsi family, and I worked on all three surfaces in Dec 2026."
+              "It runs on three surfaces: the website at robook.co, the web app and PWA at robook.co/app, and a **Flutter** app for Android. Robook is part of the Telsi family, and I worked on all three surfaces in December 2026."
             ]
           },
           {
@@ -327,7 +327,7 @@
           {
             "title": "Web app and PWA",
             "paragraphs": [
-              "The web app is a second Next.js application: **59 routes** in **21 feature modules** on the same API as the mobile app. The browser talks only to a Next.js BFF, which keeps the session in an **AES-256-GCM** encrypted httpOnly cookie, so tokens never reach page JavaScript.",
+              "The web app is a second Next.js application: **59 routes** in **21 feature modules** on the same API as the mobile app. The browser talks only to a Next.js BFF, which keeps the session in an **AES-256-GCM** encrypted HttpOnly cookie, so tokens never reach page JavaScript.",
               "Production hardening covers a nonce-based CSP, HSTS, CSRF origin checks and rate limits keyed by device and by IP. A hand-written service worker keeps API calls network-only, caches static assets and serves an offline page.",
               "For navigation speed I replaced viewport prefetch with intent-based prefetch, which cut home prefetch requests from **86 to 18**. The gate for every change is **750+ unit tests** and e2e runs at five viewport widths."
             ]
@@ -406,7 +406,7 @@
           {
             "title": "Context",
             "paragraphs": [
-              "Boof is a dedicated fintech platform for calculations and processing for fixed-income funds on the Iranian capital market. It is designed around heavy yield and pricing calculations, market-watch views, a customer panel, a dedicated support desk and protected admin panels.",
+              "Boof is a dedicated fintech platform that handles calculations and processing for fixed-income funds on the Iranian capital market. It is designed around heavy yield and pricing calculations, market-watch views, a customer panel, a dedicated support desk and protected admin panels.",
               "The product is confidential and its public launch is planned for **April 2027**, so this page shows architecture and engineering decisions, not screens. I am the **Lead Frontend Engineer** and I designed the frontend from the first commit."
             ]
           },
@@ -421,9 +421,9 @@
           {
             "title": "Security by design",
             "paragraphs": [
-              "The admin console sits behind **MFA**: password, SMS code and an authenticator app, and every write goes through a review-then-confirm step. Access tokens live only in memory and refresh through a single-flight rotation, and each browser tab owns its session through Web Locks.",
+              "The admin console sits behind **MFA**: password, SMS code and an authenticator app. Every write goes through a review-then-confirm step. Access tokens live only in memory and refresh through a single-flight rotation, and each browser tab owns its session through Web Locks.",
               "The transport is a cookie-less bearer channel pinned to one origin, so CSRF does not apply. Server HTML is rendered through an allowlist and never injected raw, and return paths are checked against open redirects.",
-              "Against clickjacking, the admin console sends anti-framing headers: frame-ancestors 'none' and X-Frame-Options: DENY."
+              "Against clickjacking, the admin console sends anti-framing headers: frame-ancestors\u00a0'none' and X-Frame-Options:\u00a0DENY."
             ]
           },
           {
@@ -467,10 +467,10 @@
         "MCP"
       ],
       "impact": [
-        "Initial JavaScript cut from 2.1 MB to 548 KB (-73%).",
+        "Initial JavaScript cut from 2.1\u00a0MB to 548\u00a0KB (-73%).",
         "158 screens load on demand through route-level lazy loading.",
         "One action model with 25 intents and a two-step confirmation flow.",
-        "Digit font reduced from 111 KB to 12 KB with a subset."
+        "Digit font reduced from 111\u00a0KB to 12\u00a0KB with a subset."
       ],
       "links": [],
       "href": "/projects/telsi-erp",
@@ -485,7 +485,7 @@
             "title": "Product context",
             "paragraphs": [
               "Telsi ERP is an internal platform inspired by Odoo. **18 business modules** run on one shared **Rust and PostgreSQL** kernel, and every change is a named, permission-checked, idempotent command.",
-              "The platform is built with coding agents at scale. My role is engineering the web client, the design system and the guide that agents read. The Rust kernel is not my work: I read it and patch it where the web client needs a change."
+              "The platform is built with coding agents at scale. My role is engineering the web client, the design system and the guide that agents read. My scope ends at the kernel boundary: I read the Rust kernel and patch it only where the web client needs a change."
             ]
           },
           {
@@ -498,8 +498,8 @@
           {
             "title": "A faster web client",
             "paragraphs": [
-              "The web client used to load every screen up front. I introduced route-level lazy loading for **158 screens**, which cut the initial JavaScript from **2.1 MB to 548 KB (-73%)**.",
-              "Digits now render from a subset font of **12 KB** in place of the full 111 KB file."
+              "The web client used to load every screen up front. I introduced route-level lazy loading for **158 screens**, which cut the initial JavaScript from **2.1\u00a0MB to 548\u00a0KB (-73%)**.",
+              "Digits now render from a subset font of **12\u00a0KB** in place of the full 111\u00a0KB file."
             ]
           },
           {
@@ -646,7 +646,7 @@
             ]
           },
           {
-            "title": "A site the team edits themselves",
+            "title": "A site the team edits itself",
             "paragraphs": [
               "Staff manage products, categories, brands, the company profile, contact details and the FAQ from the admin panel, without a developer. The catalogue holds **83 products** in **29 categories** from **37 brands**.",
               "Content is written in Persian. On save, the empty English fields are filled by machine translation with a fallback provider and a domain glossary."
@@ -657,7 +657,7 @@
             "paragraphs": [
               "A purchase request becomes a ticket in the panel and is pushed to staff through a bot on the Bale messenger. Staff reply from the ticket view, the customer answers in the messenger, and each message shows its delivery status.",
               "For follow-up, the ticket has one-click WhatsApp and phone links.",
-              "The panel includes cookieless first-party analytics: visits, devices, top pages, requests per day and view and request counters for each product, with Excel export."
+              "The panel includes cookieless first-party analytics: visits, devices, top pages, requests per day, and per-product view and request counters, with Excel export."
             ]
           },
           {
@@ -671,7 +671,7 @@
             "title": "Security and performance",
             "paragraphs": [
               "Every one of the **38 API routes** passes one pipeline: origin check, CSRF, rate limiting, session authentication, **Zod** validation and an audit log.",
-              "Passwords are hashed with scrypt, sessions are stored hashed in the database, and two-factor sign-in with TOTP is optional. The panel has two admin roles, a hidden entrance and a nonce-based CSP. Uploads pass a magic-byte allow-list, images are re-encoded and PDFs are scanned.",
+              "Passwords are hashed with scrypt, sessions are stored hashed in the database, and two-factor sign-in with TOTP is optional. The panel has two admin roles, a hidden entrance and a nonce-based CSP. Uploads pass a magic-byte allowlist, images are re-encoded and PDFs are scanned.",
               "Public pages are served from the ISR cache, which keeps the site fast on a small container. **120+ unit tests** cover the security, media and SEO logic."
             ]
           }
@@ -961,7 +961,7 @@
     "steps": [
       {
         "id": "architecture",
-        "title": "Architecture first",
+        "title": "Design before code",
         "text": "I design the boundaries, the API contracts and the security decisions before an agent writes any code."
       },
       {

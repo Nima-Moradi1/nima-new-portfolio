@@ -284,4 +284,41 @@ describe("internationalization architecture", () => {
       ).toBe(true);
     }
   });
+
+  it.each(["en", "de"] as const)(
+    "keeps every number on one line with its unit in the %s catalog",
+    (locale) => {
+      // An ordinary space lets "%", "MB" or "KB" wrap onto the next line;
+      // the Latin catalogs join them to the figure with a no-break space.
+      const breakable = collectStrings(testMessages[locale]).filter((entry) =>
+        /\d (?:%|MB|KB)(?![A-Za-z])/u.test(entry),
+      );
+
+      expect(breakable).toEqual([]);
+    },
+  );
+
+  it("uses ordinary spaces in the Persian catalog", () => {
+    // IRANYekanX draws U+00A0 at a fifth of the width of a space, so a
+    // no-break space would glue a number to its unit on the Persian pages.
+    const narrow = collectStrings(testMessages.fa).filter((entry) =>
+      entry.includes("\u00a0"),
+    );
+
+    expect(narrow).toEqual([]);
+  });
+
+  it.each(Object.entries(testMessages) as Array<[AppLocale, Catalog]>)(
+    "keeps the phone number and messenger handle out of the %s catalog",
+    (_locale, catalog) => {
+      // The phone number is published inside the résumé PDF only, so the
+      // footer has no phone label and no string carries a number or handle.
+      const strings = collectStrings(catalog);
+
+      expect(
+        strings.filter((entry) => entry.startsWith("$.Footer.phone")),
+      ).toEqual([]);
+      expect(strings.join("\n")).not.toMatch(/\+\d{2}[\d ]{8,}|t\.me\//u);
+    },
+  );
 });
