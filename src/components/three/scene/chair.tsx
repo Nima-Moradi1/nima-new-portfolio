@@ -1,55 +1,52 @@
 "use client";
 
 /**
- * PLACEHOLDER: the ergonomic office chair (padded or mesh back with a
- * headrest, armrests, gas lift, five-star base with casters). Replace the
- * geometry; keep the export name, the props type and SEAT from layout.ts.
- * The seat cushion's top centre is SEAT.position and the chair faces -Z.
+ * The ergonomic task chair: upholstered seat, lumbar-curved back and
+ * headrest on hard shells, armrests, a tilt mechanism, a gas lift and a
+ * five-star base on casters. The geometry lives in chair-geometry.ts, merged
+ * into one mesh per material, so the whole chair costs four draw calls.
+ *
+ * The chair's own frame has its origin on the floor under the centre of the
+ * seat; the top of the cushion is SEAT.position and the chair faces -Z.
  */
 
-import { boxPart, cylinderPart, mergeParts, tubePart } from "./geometry";
+import { buildChair } from "./chair-geometry";
 import { SEAT } from "./layout";
 import { useStudio } from "./studio-context";
 import { useDisposable } from "./use-disposable";
 
 export type ChairProps = Record<string, never>;
 
-function buildPlaceholder() {
-  const [x, y, z] = SEAT.position;
-  const parts = [
-    boxPart([0.48, 0.07, 0.46], [x, y - 0.035, z]),
-    boxPart([0.44, 0.58, 0.05], [x, y + 0.36, z + 0.25], [0.12, 0, 0]),
-    boxPart([0.27, 0.13, 0.05], [x, y + 0.79, z + 0.3], [0.12, 0, 0]),
-    cylinderPart(0.03, 0.03, y - 0.15, [x, 0.08 + (y - 0.15) / 2, z], 12),
-  ];
-  for (const side of [-1, 1]) {
-    parts.push(
-      boxPart([0.06, 0.03, 0.26], [x + side * 0.28, y + 0.2, z + 0.04]),
-      tubePart([x + side * 0.28, y - 0.03, z + 0.08], [x + side * 0.28, y + 0.19, z + 0.08], 0.014, 8),
-    );
-  }
-  for (let spoke = 0; spoke < 5; spoke++) {
-    const angle = (spoke / 5) * Math.PI * 2 + 0.3;
-    const tipX = x + Math.sin(angle) * 0.31;
-    const tipZ = z + Math.cos(angle) * 0.31;
-    parts.push(
-      tubePart([x, 0.085, z], [tipX, 0.07, tipZ], 0.018, 8),
-      cylinderPart(0.03, 0.03, 0.05, [tipX, 0.03, tipZ], 10, [0, 0, Math.PI / 2]),
-    );
-  }
-  return mergeParts(parts);
-}
+const POSITION: [number, number, number] = [SEAT.position[0], 0, SEAT.position[2]];
+const ROTATION: [number, number, number] = [0, SEAT.yaw, 0];
 
 export function Chair() {
-  const { materials } = useStudio();
-  const geometry = useDisposable(buildPlaceholder);
+  const { materials, settings } = useStudio();
+  const detail = settings.detail;
+  const chair = useDisposable(() => buildChair(detail));
   return (
-    <mesh
-      name="chair-placeholder"
-      geometry={geometry}
-      material={materials.placeholder}
-      castShadow
-      receiveShadow
-    />
+    <group name="chair" position={POSITION} rotation={ROTATION}>
+      <mesh
+        name="chair-upholstery"
+        geometry={chair.fabric}
+        material={materials.fabric}
+        castShadow
+        receiveShadow
+      />
+      <mesh
+        name="chair-frame"
+        geometry={chair.plastic}
+        material={materials.plasticDark}
+        castShadow
+        receiveShadow
+      />
+      <mesh name="chair-lift" geometry={chair.metal} material={materials.metal} />
+      <mesh
+        name="chair-rubber"
+        geometry={chair.rubber}
+        material={materials.rubber}
+        receiveShadow
+      />
+    </group>
   );
 }

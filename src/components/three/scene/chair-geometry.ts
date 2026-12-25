@@ -12,6 +12,7 @@
 import {
   CatmullRomCurve3,
   CylinderGeometry,
+  SphereGeometry,
   TubeGeometry,
   Vector3,
   type BufferGeometry,
@@ -123,7 +124,11 @@ function shellFor(
   return shell;
 }
 
-/** A bar swept along a path in the X = `x` plane, widened across `axis`. */
+/**
+ * A bar swept along a path in the X = `x` plane, widened across `axis`.
+ * A tube has no end faces, and an open end shows as a hole from behind, so
+ * both ends are closed with a rounded cap.
+ */
 function sweptBar(
   points: readonly Vec3[],
   radius: number,
@@ -136,13 +141,19 @@ function sweptBar(
     false,
     "centripetal",
   );
-  const tube = new TubeGeometry(curve, segments, radius, 10, false);
+  const parts: BufferGeometry[] = [
+    new TubeGeometry(curve, segments, radius, 10, false),
+  ];
+  for (const end of [points[0]!, points[points.length - 1]!]) {
+    parts.push(place(new SphereGeometry(radius, 10, 6), end));
+  }
+  const bar = mergeParts(parts);
   const [x, , z] = points[points.length - 1]!;
   // Scale about the path so the bar widens in place instead of moving.
-  tube.translate(-x, 0, -z);
-  tube.scale(axis === "x" ? widen : 1, 1, axis === "z" ? widen : 1);
-  tube.translate(x, 0, z);
-  return tube;
+  bar.translate(-x, 0, -z);
+  bar.scale(axis === "x" ? widen : 1, 1, axis === "z" ? widen : 1);
+  bar.translate(x, 0, z);
+  return bar;
 }
 
 /** One arm of the base: a tapered, slightly flattened bar pointing at +X. */
