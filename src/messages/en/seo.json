@@ -1,1 +1,79 @@
-{}
+{
+  "siteName": "Nima Moradirad",
+  "home": {
+    "title": "Nima Moradirad | Software Engineer & App Developer",
+    "description": "Nima Moradirad is a software engineer and app developer in Tehran. He builds fintech, ERP and education products for web, Android and iOS.",
+    "keywords": [
+      "Nima Moradirad",
+      "Software engineer",
+      "App developer",
+      "Frontend architecture",
+      "React",
+      "Next.js",
+      "Flutter",
+      "Capacitor",
+      "AI agents",
+      "Web security",
+      "Core Web Vitals"
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist. Return to the portfolio of Nima Moradirad."
+  },
+  "breadcrumb": {
+    "home": "Home"
+  },
+  "resume": {
+    "title": "Résumé of Nima Moradirad (PDF, two pages)"
+  },
+  "shareImage": {
+    "home": "Share card: Nima Moradirad, Software Engineer & App Developer",
+    "project": "Share card of the case study {title} by Nima Moradirad"
+  },
+  "manifest": {
+    "name": "Nima Moradirad Portfolio",
+    "shortName": "Nima Moradirad",
+    "description": "Portfolio of Nima Moradirad, Software Engineer & App Developer: fintech, ERP and education products for web, Android and iOS."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "id": "who",
+        "question": "Who is Nima Moradirad?",
+        "answer": "I am Nima Moradirad, a software engineer and app developer based in Tehran with 5+ years of experience across fintech, B2G, education and commerce. I am Frontend Chapter Lead at Hesabo, an earned-wage-access fintech, and a Software Engineer at Telsi."
+      },
+      {
+        "id": "builds",
+        "question": "What does Nima Moradirad build?",
+        "answer": "I architect and ship fintech, ERP and education products for web, Android and iOS. Recent work includes the role-based panels and the employee app of Hesabo, the web client of an AI-powered ERP with 18 business modules at Telsi, and Robook, a Persian product for understanding non-fiction books on the web, as a PWA and on Android."
+      },
+      {
+        "id": "stack",
+        "question": "What is Nima Moradirad's tech stack?",
+        "answer": "My core stack is React, Next.js and TypeScript, with MobX and TanStack Query for state and data. For mobile I use Flutter and Capacitor with native plugins in Java and Swift, and on the server I work with Next.js route handlers, REST APIs, MySQL and Drizzle. I test with Vitest, Playwright and Cypress."
+      },
+      {
+        "id": "ai",
+        "question": "How does Nima Moradirad use AI agents in engineering?",
+        "answer": "I design the architecture first and encode it in guardrail files (AGENTS.md and CLAUDE.md), decision records, handoff protocols and MCP connectors. Project-specific Claude Code and Codex agents then build inside those rules with a token-optimized context, and type checks, tests and CI gates decide when a change is done. This is how I deliver production-grade work up to 50x faster."
+      },
+      {
+        "id": "mobile",
+        "question": "Does Nima Moradirad have mobile app experience?",
+        "answer": "Yes. I delivered the Hesabo Android app with Capacitor, including two native Android plugins written in Java, and I contributed to the Robook Flutter app on Google Play. At Telsi I built one Next.js codebase that ships as web, PWA, Android and iOS apps through Capacitor 9, with a custom secure-storage plugin in Swift and Java; that app is pre-release."
+      },
+      {
+        "id": "location",
+        "question": "Where is Nima Moradirad based, and is he open to new roles?",
+        "answer": "I am based in Tehran, Iran, and I am open to relocation and international software engineering roles. I work in Persian (native) and English (C1)."
+      },
+      {
+        "id": "contact",
+        "question": "How can I contact Nima Moradirad?",
+        "answer": "Email {email}, or reach me on LinkedIn or GitHub; the links are in the contact section of this site. My two-page résumé is available as a PDF at {resumeUrl}."
+      }
+    ]
+  }
+}
