@@ -1,7 +1,7 @@
 import { projectSlugs } from "@/content/project-evidence";
 import { buildCaseStudyMarkdown } from "@/lib/seo/llms";
 import { textResponse } from "@/lib/seo/text-response";
-import { markdownMirrorFiles } from "@/lib/seo/urls";
+import { caseStudyUrl, markdownMirrorFiles } from "@/lib/seo/urls";
 
 // Markdown copy of each case study at /projects/<slug>.md, linked from
 // /llms.txt. The proxy matcher skips every path with a dot, so these files
@@ -21,5 +21,9 @@ export async function GET(
   const { file } = await params;
   const slug = projectSlugs.find((candidate) => `${candidate}.md` === file);
   if (!slug) return new Response("Not found", { status: 404 });
-  return textResponse(buildCaseStudyMarkdown(slug), "text/markdown");
+  return textResponse(
+    buildCaseStudyMarkdown(slug),
+    "text/markdown",
+    caseStudyUrl("en", slug),
+  );
 }

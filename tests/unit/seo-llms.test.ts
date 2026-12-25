@@ -5,6 +5,9 @@ import {
   buildLlmsFullTxt,
   buildLlmsTxt,
 } from "@/lib/seo/llms";
+import { GET as getLlmsFull } from "@/app/llms-full.txt/route";
+import { GET as getLlms } from "@/app/llms.txt/route";
+import { GET as getMirror } from "@/app/projects/[file]/route";
 import { plainText } from "@/lib/seo/catalog";
 import { CONTENT_UPDATED, siteUrl } from "@/lib/site";
 import enPortfolio from "@/messages/en/portfolio.json";
@@ -160,5 +163,42 @@ describe("every generated file", () => {
       expect(file).not.toMatch(/\n{3,}/);
       expect(file).not.toContain("undefined");
     }
+  });
+});
+
+describe("route handlers", () => {
+  it("serve the generated text with its type and a bounded cache", async () => {
+    const index = getLlms();
+    expect(index.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    expect(index.headers.get("cache-control")).toMatch(/^public, max-age=\d+/);
+    expect(await index.text()).toBe(short);
+    // Assistants that read a search index must be able to find the files.
+    expect(index.headers.get("x-robots-tag")).toBeNull();
+
+    const everythingFile = getLlmsFull();
+    expect(await everythingFile.text()).toBe(full);
+    expect(everythingFile.headers.get("link")).toBe(
+      `<${siteUrl}/>; rel="canonical"`,
+    );
+  });
+
+  it("serve each Markdown mirror and name its page as canonical", async () => {
+    for (const { slug, text } of mirrors) {
+      const response = await getMirror(new Request(`${siteUrl}/x`), {
+        params: Promise.resolve({ file: `${slug}.md` }),
+      });
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-type")).toBe(
+        "text/markdown; charset=utf-8",
+      );
+      expect(response.headers.get("link")).toBe(
+        `<${siteUrl}/projects/${slug}>; rel="canonical"`,
+      );
+      expect(await response.text()).toBe(text);
+    }
+    const missing = await getMirror(new Request(`${siteUrl}/x`), {
+      params: Promise.resolve({ file: "xo-arena.md" }),
+    });
+    expect(missing.status).toBe(404);
   });
 });
