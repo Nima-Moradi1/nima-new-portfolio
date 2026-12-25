@@ -56,9 +56,7 @@ const permissionsPolicy = [
   .join(", ");
 
 const securityHeaders = [
-  // Report-only until the policy has been exercised against a production build
-  // with the 3D scene open; the browser logs violations and blocks nothing.
-  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   // No includeSubDomains and no preload: www.nimamoradirad.com has no valid
   // certificate and only redirects over plain HTTP, so forcing HTTPS on
   // subdomains would turn that redirect into a certificate error.
