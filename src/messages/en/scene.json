@@ -1,1 +1,8 @@
-{}
+{
+  "controls": "3D scene controls",
+  "lamp": "Desk lamp",
+  "lampOnHint": "Turn the lamp off and switch to the light theme",
+  "lampOffHint": "Turn the lamp on and switch to the dark theme",
+  "openResume": "Open résumé",
+  "hint": "Drag to look around. The lamp switches the theme, and the sheet on the desk opens my résumé."
+}
