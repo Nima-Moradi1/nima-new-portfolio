@@ -11,6 +11,7 @@
 import {
   FINGER_REST,
   KEYS,
+  LEFT,
   PINKY,
   THUMB,
   type Finger,
@@ -25,16 +26,30 @@ import {
   type TypingState,
 } from "../typing-script";
 
-/** Share of a key's offset from home that the whole hand travels. */
-const FOLLOW_X = 0.55;
-const FOLLOW_Z = 0.7;
+/**
+ * Share of a key's offset from home that the whole hand travels, per finger
+ * (thumb, index, middle, ring, little). The long fingers stretch for part
+ * of the way; the little finger is nearly straight on the home row already,
+ * so the hand carries it almost all the way to Enter, Shift or Backspace.
+ */
+const FOLLOW_X: readonly number[] = [0.5, 0.75, 0.6, 0.6, 0.92];
+const FOLLOW_Z: readonly number[] = [0.5, 0.9, 0.8, 0.8, 0.96];
 /** The hand starts to move this long before a strike and lingers after it. */
 const HAND_LEAD = 0.28;
+/** It has arrived this long before the strike, so easing cannot leave it short. */
+const HAND_EARLY = 0.07;
 const HAND_HOLD = 0.1;
 const HAND_RETURN = 0.3;
 /** The wrist rises a little on a long reach and gives on every press. */
-const REACH_LIFT = 0.14;
+const REACH_LIFT = 0.05;
 const PRESS_DIP = 0.0012;
+/**
+ * Thumbs rest on the near edge of the space bar, each under its own hand:
+ * further apart and closer to the palm than the key centres FINGER_REST
+ * gives, which would leave them stretched straight and almost touching.
+ */
+const THUMB_SPREAD = 0.012;
+const THUMB_NEAR = 0.005;
 
 /** Longest a fingertip takes to fly to its key, and to come back. */
 const FINGER_TRAVEL = 0.14;
@@ -67,6 +82,21 @@ export function createFingerGoal(): FingerGoal {
 
 const point: [number, number] = [0, 0];
 
+type Spot = readonly [number, number];
+
+const REST: readonly (readonly Spot[])[] = FINGER_REST.map((fingers, hand) =>
+  fingers.map((spot, finger): Spot =>
+    finger === THUMB
+      ? [spot[0] + (hand === LEFT ? -THUMB_SPREAD : THUMB_SPREAD), spot[1] + THUMB_NEAR]
+      : spot,
+  ),
+);
+
+/** Where a fingertip rests: [x, z] in keyboard-local metres. */
+export function restSpot(hand: Hand, finger: Finger): Spot {
+  return REST[hand]![finger]!;
+}
+
 /**
  * The spot on a key that a finger hits: its centre for a 1u key, the part
  * nearest to the finger's home column for a wide one (nobody reaches for
@@ -79,7 +109,7 @@ export function strikePoint(
   out: [number, number],
 ): [number, number] {
   const key = KEYS[keyIndex]!;
-  const rest = FINGER_REST[hand]![finger]!;
+  const rest = restSpot(hand, finger);
   const slack = Math.max(0, key.width / 2 - EDGE_INSET);
   out[0] = clamp(rest[0], key.x - slack, key.x + slack);
   out[1] = finger === THUMB ? rest[1] : key.z;
@@ -97,6 +127,13 @@ function approach(state: TypingState, travel: number): number {
   const gap = since + state.secondsToNext - ATTACK_SECONDS;
   const progress = gap <= 1e-4 ? 1 : smoothstep(0, 1, clamp01(since / gap));
   return Math.min(window, progress);
+}
+
+/** 0 at the last strike, 1 once the hand must be over the next key. */
+function departure(state: TypingState): number {
+  const since = state.secondsSinceLast;
+  const gap = since + state.secondsToNext - HAND_EARLY;
+  return gap <= 1e-4 ? 1 : smoothstep(0, 1, clamp01(since / gap));
 }
 
 const bump = (weight: number) => 4 * weight * (1 - weight);
@@ -117,30 +154,34 @@ export function handGoal(state: TypingState, hand: Hand, out: Float32Array, at: 
   if (isHeldBy(down, hand)) {
     const weight =
       1 - smoothstep(HAND_HOLD, HAND_HOLD + HAND_RETURN, state.secondsSinceLast);
-    const rest = FINGER_REST[hand]![down.finger]!;
+    const rest = restSpot(hand, down.finger);
     strikePoint(down.keyIndex, hand, down.finger, point);
-    x = (point[0] - rest[0]) * weight;
-    z = (point[1] - rest[1]) * weight;
+    x = (point[0] - rest[0]) * FOLLOW_X[down.finger]! * weight;
+    z = (point[1] - rest[1]) * FOLLOW_Z[down.finger]! * weight;
     press = down.envelope;
   }
   if (isHeldBy(rising, hand)) {
-    const weight = 1 - smoothstep(0.03, 0.03 + HAND_LEAD, state.secondsToNext);
-    const rest = FINGER_REST[hand]![rising.finger]!;
+    let weight =
+      1 - smoothstep(HAND_EARLY, HAND_EARLY + HAND_LEAD, state.secondsToNext);
+    // This hand is still on the key it has just struck: it may only leave
+    // as that strike recedes, or the pressing finger is dragged off its key.
+    if (isHeldBy(down, hand)) weight = Math.min(weight, departure(state));
+    const rest = restSpot(hand, rising.finger);
     strikePoint(rising.keyIndex, hand, rising.finger, point);
-    x = lerp(x, point[0] - rest[0], weight);
-    z = lerp(z, point[1] - rest[1], weight);
+    x = lerp(x, (point[0] - rest[0]) * FOLLOW_X[rising.finger]!, weight);
+    z = lerp(z, (point[1] - rest[1]) * FOLLOW_Z[rising.finger]!, weight);
     press = Math.max(press, rising.envelope);
   }
   if (isHeldBy(shift, hand)) {
     const weight = smoothstep(0, SHIFT_REACH, shift.envelope);
-    const rest = FINGER_REST[hand]![PINKY]!;
+    const rest = restSpot(hand, PINKY);
     strikePoint(shift.keyIndex, hand, PINKY, point);
-    x = lerp(x, point[0] - rest[0], weight);
-    z = lerp(z, point[1] - rest[1], weight);
+    x = lerp(x, (point[0] - rest[0]) * FOLLOW_X[PINKY]!, weight);
+    z = lerp(z, (point[1] - rest[1]) * FOLLOW_Z[PINKY]!, weight);
   }
-  out[at] = x * FOLLOW_X;
+  out[at] = x;
   out[at + 1] = Math.hypot(x, z) * REACH_LIFT - press * PRESS_DIP;
-  out[at + 2] = z * FOLLOW_Z;
+  out[at + 2] = z;
 }
 
 /**
@@ -156,7 +197,7 @@ export function fingerGoal(
   out: FingerGoal,
 ): FingerGoal {
   const { down, rising, shift } = state;
-  const rest = FINGER_REST[hand]![finger]!;
+  const rest = restSpot(hand, finger);
   let x = rest[0] + carryX * CARRY;
   let z = rest[1] + carryZ * CARRY;
   let lift = Math.min(HOVER_MAX, Math.hypot(carryX, carryZ) * HOVER_GAIN);
@@ -165,13 +206,18 @@ export function fingerGoal(
 
   if (isHeldBy(down, hand)) {
     if (down.finger === finger) {
-      const weight =
+      let weight =
         1 -
         smoothstep(
           RELEASE_SECONDS,
           RELEASE_SECONDS + FINGER_RETURN,
           state.secondsSinceLast,
         );
+      // When the same hand already leaves for its next key, the finger goes
+      // with it instead of staying behind, stretched towards the old key.
+      if (isHeldBy(rising, hand) && rising.finger !== finger) {
+        weight = Math.min(weight, 1 - departure(state));
+      }
       strikePoint(down.keyIndex, hand, finger, point);
       x = lerp(x, point[0], weight);
       z = lerp(z, point[1], weight);

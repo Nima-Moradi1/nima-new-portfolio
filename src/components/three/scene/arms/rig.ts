@@ -31,7 +31,7 @@ import {
 import { createFingerGoal, fingerGoal, handGoal } from "./pose";
 
 /** Easing speeds in 1/s: a hand is heavier than a finger. */
-const HAND_RATE = 16;
+const HAND_RATE = 30;
 const FINGER_RATE = 42;
 
 const HANDS = [LEFT, RIGHT] as const;

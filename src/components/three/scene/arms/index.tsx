@@ -1,83 +1,154 @@
 "use client";
 
 /**
- * PLACEHOLDER: both arms (upper arms, forearms, hands, five fingers of three
- * phalanges each). Replace the geometry and the motion; keep the export
- * name, the props type and the anchors from layout.ts (CHARACTER shoulders,
- * ARM bone lengths) and key-layout.ts (KEYS, FINGER_REST).
+ * Both arms: short sleeves, upper arms, forearms, palms and five fingers of
+ * three bones each, in two draw calls (skin capsules and sleeves).
  *
- * What this placeholder already proves: the arms read the shared typing
- * state in `useFrame` and never own a clock. Each frame `runtime.typing`
- * says which key is `rising` (about to be struck), which is `down` (just
- * struck) and with which hand and finger, plus a 0..1 envelope for each.
- * Here the whole hand block dips with the envelope; the real module moves
- * one fingertip onto that exact key and eases the hand towards its column.
+ * The arms own no clock. Every frame they read the shared typing state and
+ * solve where the wrists and fingertips must be (rig.ts): the finger named
+ * by the state lands on the key named by the state and follows that key's
+ * own travel, so what the screen shows, the cap that sinks and the pad that
+ * pushes it are one event.
  */
 
 import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
-import type { Mesh } from "three";
-import { boxPart, mergeParts, tubePart } from "../geometry";
-import { createTwoBoneResult, solveTwoBone } from "../ik";
-import { FINGER_REST, INDEX, LEFT, PINKY, RIGHT, type Hand } from "../key-layout";
-import { ARM, CHARACTER, KEYBOARD, keyboardToWorld, type Vec3 } from "../layout";
+import { useLayoutEffect, useRef, useState } from "react";
+import {
+  DynamicDrawUsage,
+  InstancedBufferAttribute,
+  type BufferGeometry,
+  type InstancedMesh,
+} from "three";
+import { LEFT, RIGHT } from "../key-layout";
+import type { StudioRuntime } from "../runtime";
 import { useStudio } from "../studio-context";
 import { useDisposable } from "../use-disposable";
+import {
+  buildCapsuleGeometry,
+  createCapsuleMaterials,
+  writeAligned,
+} from "./capsules";
+import { HAND_FRAMES, createRig, stepRig, type ArmRig } from "./rig";
+import { SKIN_INSTANCES, tintSkin, writeHandSkin } from "./skin";
+import { buildSleeveGeometry } from "./sleeve";
 
 export type ArmsProps = Record<string, never>;
 
-const HAND_SIZE: Vec3 = [0.085, 0.026, 0.11];
-const PRESS_DIP = 0.007;
+const HANDS = [LEFT, RIGHT] as const;
 
-/** Wrist position that lets the fingers of `hand` rest on the home row. */
-function restingWrist(hand: Hand): Vec3 {
-  const rest = FINGER_REST[hand]!;
-  const x = (rest[INDEX]![0] + rest[PINKY]![0]) / 2;
-  const z = rest[INDEX]![1] + ARM.palm;
-  return keyboardToWorld(x, KEYBOARD.keyTopY + 0.032, z);
+type ArmState = {
+  rig: ArmRig;
+  /** Per instance: end radius and length, both relative to the start radius. */
+  shape: Float32Array;
+  /** The meshes the buffers were last written to; they change on remount. */
+  skin: InstancedMesh | null;
+  sleeves: InstancedMesh | null;
+};
+
+function createArmState(): ArmState {
+  return {
+    rig: createRig(),
+    shape: new Float32Array(SKIN_INSTANCES * 2),
+    skin: null,
+    sleeves: null,
+  };
 }
 
-function buildArms() {
-  const solved = createTwoBoneResult();
-  const parts = [];
-  for (const hand of [LEFT, RIGHT] as const) {
-    const shoulder = hand === LEFT ? CHARACTER.shoulderLeft : CHARACTER.shoulderRight;
-    const outwards = hand === LEFT ? -1 : 1;
-    solveTwoBone(shoulder, restingWrist(hand), ARM.upper, ARM.forearm, [outwards, -0.9, 0.5], solved);
-    parts.push(
-      tubePart(shoulder, solved.elbow, 0.045, 10),
-      tubePart(solved.elbow, solved.wrist, 0.036, 10),
+function buildSkinGeometry(detail: number, shape: Float32Array): BufferGeometry {
+  const geometry = buildCapsuleGeometry(
+    Math.max(8, Math.round(14 * detail)),
+    Math.max(3, Math.round(5 * detail)),
+  );
+  const attribute = new InstancedBufferAttribute(shape, 2);
+  attribute.setUsage(DynamicDrawUsage);
+  geometry.setAttribute("aShape", attribute);
+  return geometry;
+}
+
+function prepare(skin: InstancedMesh, sleeves: InstancedMesh) {
+  skin.instanceMatrix.setUsage(DynamicDrawUsage);
+  sleeves.instanceMatrix.setUsage(DynamicDrawUsage);
+  tintSkin(skin);
+}
+
+/** Solve the arms for this frame and upload what moved. */
+function updateArms(
+  state: ArmState,
+  runtime: StudioRuntime,
+  skin: InstancedMesh,
+  sleeves: InstancedMesh,
+) {
+  if (state.skin !== skin || state.sleeves !== sleeves) {
+    state.skin = skin;
+    state.sleeves = sleeves;
+    state.rig.fresh = true;
+  }
+  if (!stepRig(state.rig, runtime.typing, runtime.delta)) return;
+  for (const hand of HANDS) {
+    const pose = state.rig.poses[hand];
+    const { shoulder } = HAND_FRAMES[hand];
+    writeHandSkin(skin, state.shape, hand, pose);
+    writeAligned(
+      sleeves,
+      hand,
+      shoulder[0],
+      shoulder[1],
+      shoulder[2],
+      pose.elbow[0],
+      pose.elbow[1],
+      pose.elbow[2],
     );
   }
-  return mergeParts(parts);
+  skin.instanceMatrix.needsUpdate = true;
+  skin.geometry.getAttribute("aShape").needsUpdate = true;
+  sleeves.instanceMatrix.needsUpdate = true;
 }
 
 export function Arms() {
-  const { materials, runtime } = useStudio();
-  const arms = useDisposable(buildArms);
-  const hand = useDisposable(() => boxPart(HAND_SIZE, [0, 0, -HAND_SIZE[2] / 2]));
-  const left = useRef<Mesh>(null);
-  const right = useRef<Mesh>(null);
-  const leftWrist = restingWrist(LEFT);
-  const rightWrist = restingWrist(RIGHT);
+  const { materials, runtime, settings } = useStudio();
+  const [state] = useState(createArmState);
+  const [detail] = useState(settings.detail);
+  const capsule = useDisposable(() => buildSkinGeometry(detail, state.shape));
+  const sleeve = useDisposable(() =>
+    buildSleeveGeometry(Math.max(12, Math.round(24 * detail))),
+  );
+  const skinMaterials = useDisposable(() => createCapsuleMaterials(materials.skin));
+  const skin = useRef<InstancedMesh>(null);
+  const sleeves = useRef<InstancedMesh>(null);
+  const applied = useRef(0);
+
+  useLayoutEffect(() => {
+    if (skin.current && sleeves.current) prepare(skin.current, sleeves.current);
+  }, []);
 
   useFrame(() => {
-    let leftDip = 0;
-    let rightDip = 0;
-    for (const press of runtime.typing.presses) {
-      if (press.keyIndex < 0) continue;
-      if (press.hand === LEFT) leftDip = Math.max(leftDip, press.envelope);
-      else rightDip = Math.max(rightDip, press.envelope);
+    if (!skin.current || !sleeves.current) return;
+    if (applied.current !== runtime.paletteVersion) {
+      applied.current = runtime.paletteVersion;
+      const tone = runtime.palette.colors.skin;
+      skinMaterials.material.color.setRGB(tone.r, tone.g, tone.b);
     }
-    if (left.current) left.current.position.y = leftWrist[1] - leftDip * PRESS_DIP;
-    if (right.current) right.current.position.y = rightWrist[1] - rightDip * PRESS_DIP;
+    updateArms(state, runtime, skin.current, sleeves.current);
   });
 
   return (
-    <group name="arms-placeholder">
-      <mesh geometry={arms} material={materials.placeholder} castShadow />
-      <mesh ref={left} geometry={hand} material={materials.placeholder} position={leftWrist} castShadow />
-      <mesh ref={right} geometry={hand} material={materials.placeholder} position={rightWrist} castShadow />
+    <group name="arms">
+      <instancedMesh
+        ref={skin}
+        args={[capsule, skinMaterials.material, SKIN_INSTANCES]}
+        customDepthMaterial={skinMaterials.depth}
+        // The bounds three derives ignore the shader's stretch.
+        frustumCulled={false}
+        castShadow
+        receiveShadow
+      />
+      <instancedMesh
+        ref={sleeves}
+        args={[sleeve, materials.shirt, 2]}
+        frustumCulled={false}
+        castShadow
+        receiveShadow
+      />
     </group>
   );
 }

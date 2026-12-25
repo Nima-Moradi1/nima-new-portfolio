@@ -19,13 +19,17 @@ export const FINGER_COUNT = 5;
  * the thumb side sits a little higher than the little finger.
  */
 export const HAND_YAW = 0.32;
-export const HAND_PITCH = 0.1;
+export const HAND_PITCH = 0.16;
 export const HAND_ROLL = 0.14;
 
 /** Wrist centre above the key tops: it hovers, it does not rest. */
-export const WRIST_HEIGHT = 0.033;
-/** Level distance from the middle knuckle to its fingertip on the home row. */
-export const MIDDLE_REACH = 0.036;
+export const WRIST_HEIGHT = 0.03;
+/**
+ * Level distance from the middle knuckle to its fingertip on the home row.
+ * It sets the curl of the whole hand: shorter and the fingers claw, longer
+ * and the index and the little finger have no reach left for other rows.
+ */
+export const MIDDLE_REACH = 0.042;
 
 /**
  * Where each finger starts: the knuckle for the four fingers, the saddle
@@ -33,7 +37,7 @@ export const MIDDLE_REACH = 0.036;
  */
 export const KNUCKLES: readonly Triple[] = [
   [0.024, -0.01, 0.02],
-  [0.027, 0, 0.091],
+  [0.027, 0, 0.094],
   [0.0085, 0.002, ARM.palm],
   [-0.0095, 0, 0.09],
   [-0.027, -0.004, 0.08],

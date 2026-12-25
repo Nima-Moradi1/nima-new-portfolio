@@ -5,7 +5,7 @@
  */
 
 import { Color, type InstancedMesh } from "three";
-import { THUMB, type Hand } from "../key-layout";
+import { INDEX, THUMB, type Hand } from "../key-layout";
 import { writeCapsule } from "./capsules";
 import { FINGER_STRIDE } from "./finger-ik";
 import {
@@ -24,7 +24,8 @@ import { HAND_FRAMES, type HandPose } from "./rig";
 const PHALANX = 0;
 const METACARPAL = FINGER_COUNT * 3;
 const PALM = METACARPAL + 4;
-const NAIL = PALM + 1;
+const THENAR = PALM + 1;
+const NAIL = THENAR + 1;
 const FOREARM = NAIL + FINGER_COUNT;
 const UPPER_ARM = FOREARM + 1;
 export const INSTANCES_PER_HAND = UPPER_ARM + 1;
@@ -33,6 +34,8 @@ export const SKIN_INSTANCES = INSTANCES_PER_HAND * 2;
 /** The bones of the palm start in a narrow row at the wrist. */
 const PALM_ROOT_SPREAD = 0.5;
 const PALM_ROOT_RADIUS = 0.0122;
+/** The ball of the thumb ends this far from the index knuckle towards the thumb. */
+const THENAR_TO_THUMB = 0.8;
 const NAIL_WIDTH = 0.74;
 const NAIL_THICKNESS = 0.3;
 /** How far a nail sits from the bone's axis, as a share of its radius. */
@@ -194,6 +197,28 @@ export function writeHandSkin(
     radial[2],
     1,
     0.36,
+  );
+  // The ball of the thumb: without it the thumb is a sixth finger growing
+  // out of the wrist, with a gap where the web of the hand should be.
+  const thumbAt = THUMB * FINGER_STRIDE;
+  const indexAt = INDEX * FINGER_STRIDE;
+  writeCapsule(
+    mesh,
+    shape,
+    base + THENAR,
+    wx + radial[0] * 0.011 + forward[0] * 0.014 - dorsal[0] * 0.005,
+    wy + radial[1] * 0.011 + forward[1] * 0.014 - dorsal[1] * 0.005,
+    wz + radial[2] * 0.011 + forward[2] * 0.014 - dorsal[2] * 0.005,
+    joints[thumbAt + 3]! * THENAR_TO_THUMB + joints[indexAt]! * (1 - THENAR_TO_THUMB),
+    joints[thumbAt + 4]! * THENAR_TO_THUMB + joints[indexAt + 1]! * (1 - THENAR_TO_THUMB),
+    joints[thumbAt + 5]! * THENAR_TO_THUMB + joints[indexAt + 2]! * (1 - THENAR_TO_THUMB),
+    0.0138,
+    0.0112,
+    radial[0],
+    radial[1],
+    radial[2],
+    1,
+    0.7,
   );
   writeCapsule(
     mesh,
