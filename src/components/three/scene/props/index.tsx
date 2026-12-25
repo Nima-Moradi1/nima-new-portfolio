@@ -1,26 +1,29 @@
 "use client";
 
 /**
- * PLACEHOLDER: the small objects of the room: the résumé sheet on its stand,
- * mug, phone, notebook and pen, headphones, plant, the wall shelf with
- * books, the two wall frames and the rug. Replace the geometry (split this
- * folder into one file per object); keep the export name, the props type and
- * the positions from layout.ts (RESUME, PROPS, SHELF, FRAMES).
+ * The objects that make the room his: the résumé on its easel, the framed
+ * portrait and the brand print, the shelf with his books, the mug, phone,
+ * notebook, headphones, the plant and the rug.
  *
- * What this placeholder already proves, and the final module must keep:
- * - The résumé sheet is textured at runtime from `resumePreview`
- *   (`identity.resumePreview`), so it always shows the current résumé, and a
- *   click on it calls `onOpenResume` through `useInteractive`.
+ * Draw calls: one vertex-coloured mesh for some forty static objects, one
+ * atlas-textured mesh for everything printed, the phone screen, the rug,
+ * the mug and its steam, the résumé sheet and the portrait photo.
+ * Interactive are the sheet (résumé dialog), the portrait (About section)
+ * and the mug (steam); each goes through `useInteractive`.
  */
 
-import type { Group } from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useRef } from "react";
+import type { CanvasTexture, MeshStandardMaterial } from "three";
 import { FLOOR_SURFACE } from "../contact-shadows";
-import { boxPart, cylinderPart, mergeParts, place, slabPart, tubePart } from "../geometry";
-import { FRAMES, PROPS, RESUME, ROOM, SHELF } from "../layout";
 import { useStudio } from "../studio-context";
 import { useDisposable } from "../use-disposable";
-import { useImageTexture } from "../use-image-texture";
-import { useInteractive } from "../use-interactive";
+import { CoffeeMug } from "./coffee-mug";
+import { Portrait } from "./portrait";
+import { PrintedProps } from "./printed-props";
+import { ResumeSheet } from "./resume-sheet";
+import { buildRug, createRugTexture } from "./rug";
+import { buildPaintedProps } from "./static-geometry";
 
 export type StudioPropsProps = {
   /** URL of the résumé preview image; read at runtime, never baked. */
@@ -32,107 +35,51 @@ export type StudioPropsProps = {
   onOpenAbout: () => void;
 };
 
-function buildPlaceholders() {
-  const { mug, phone, notebook, pen, headphones, plant } = PROPS;
-  const [shelfX, shelfY, shelfZ] = SHELF.center;
-  const parts = [
-    cylinderPart(0.04, 0.036, 0.095, [mug[0], mug[1] + 0.0475, mug[2]], 16),
-    boxPart([0.075, 0.009, 0.155], [phone[0], phone[1] + 0.0045, phone[2]], [0, 0.3, 0]),
-    boxPart([0.15, 0.014, 0.21], [notebook[0], notebook[1] + 0.007, notebook[2]], [0, -0.12, 0]),
-    tubePart(
-      [pen[0] - 0.01, pen[1] + 0.006, pen[2] - 0.07],
-      [pen[0] + 0.01, pen[1] + 0.006, pen[2] + 0.07],
-      0.005,
-      8,
-    ),
-    // Headphones: two cups on a hook at the end of the desk.
-    cylinderPart(0.042, 0.042, 0.035, [headphones[0], headphones[1], headphones[2] - 0.08], 14, [0, 0, Math.PI / 2]),
-    cylinderPart(0.042, 0.042, 0.035, [headphones[0], headphones[1], headphones[2] + 0.08], 14, [0, 0, Math.PI / 2]),
-    // Floor plant: pot and a cone of foliage.
-    cylinderPart(0.15, 0.11, 0.28, [plant[0], plant[1] + 0.14, plant[2]], 16),
-    cylinderPart(0.02, 0.26, 0.72, [plant[0], plant[1] + 0.64, plant[2]], 12),
-    boxPart([SHELF.depth, SHELF.thickness, SHELF.length], SHELF.center),
-    // Document stand behind the résumé sheet.
-    boxPart([0.06, 0.012, 0.2], [RESUME.position[0] + 0.07, RESUME.position[1] - 0.09, RESUME.position[2] + 0.01]),
-  ];
-  for (let book = 0; book < 6; book++) {
-    const height = 0.17 + (book % 3) * 0.025;
-    parts.push(
-      boxPart(
-        [0.14, height, 0.034],
-        [
-          shelfX,
-          shelfY + SHELF.thickness / 2 + height / 2,
-          shelfZ - SHELF.length / 2 + 0.05 + book * 0.042,
-        ],
-      ),
-    );
-  }
-  const portrait = FRAMES.portrait;
-  parts.push(
-    boxPart(
-      [0.022, portrait.size[1], portrait.size[0]],
-      [ROOM.sideWallX - 0.011, portrait.center[1], portrait.center[2]],
-    ),
-  );
-  const print = FRAMES.print;
-  parts.push(
-    boxPart(
-      [print.size[0], print.size[1], 0.022],
-      [print.center[0], print.center[1], ROOM.rearWallZ - 0.011],
-    ),
-  );
-  return mergeParts(parts);
+/** The shared rug material with the weave on it; retinted by the caller. */
+function createRugMaterial(base: MeshStandardMaterial, weave: CanvasTexture) {
+  const material = base.clone();
+  material.name = "props-rug";
+  material.map = weave;
+  return material;
 }
 
-function buildRug() {
-  const [width, depth] = PROPS.rugSize;
-  return place(slabPart(width, depth, 0.008, 0.06, 0.002), PROPS.rug);
-}
+function Rug() {
+  const { materials, runtime } = useStudio();
+  const maxAnisotropy = useThree((state) => state.gl.capabilities.getMaxAnisotropy());
+  const geometry = useDisposable(buildRug);
+  const weave = useDisposable(() => createRugTexture(Math.min(8, maxAnisotropy)));
+  const material = useDisposable(() => createRugMaterial(materials.rug, weave));
+  const applied = useRef(-1);
 
-function ResumeSheet({ preview, onOpen }: { preview: string; onOpen: () => void }) {
-  const { materials } = useStudio();
-  const texture = useImageTexture(preview);
-  const { target, handlers } = useInteractive<Group>({
-    onActivate: onOpen,
-    lift: 0.05,
+  useFrame(() => {
+    if (applied.current === runtime.paletteVersion) return;
+    applied.current = runtime.paletteVersion;
+    const { r, g, b } = runtime.palette.colors.rug;
+    material.color.setRGB(r, g, b);
   });
-  const [width, height] = RESUME.size;
+
+  // Tagged so the contact shadows land on the rug instead of under it.
   return (
-    <group position={RESUME.position as [number, number, number]} rotation-y={RESUME.yaw}>
-      <group ref={target} rotation-x={RESUME.lean} {...handlers}>
-        <mesh castShadow>
-          <planeGeometry args={[width, height]} />
-          {texture ? (
-            <meshStandardMaterial key="loaded" map={texture} roughness={0.9} />
-          ) : (
-            <primitive object={materials.paper} attach="material" />
-          )}
-        </mesh>
-        {/* Backing board, so the sheet has a finished back and a real stand. */}
-        <mesh position={[0, -0.004, -0.006]} material={materials.placeholder} castShadow>
-          <boxGeometry args={[width + 0.016, height + 0.02, 0.008]} />
-        </mesh>
-      </group>
-    </group>
+    <mesh geometry={geometry} material={material} userData={FLOOR_SURFACE} receiveShadow />
   );
 }
 
-export function StudioProps({ resumePreview, onOpenResume }: StudioPropsProps) {
+export function StudioProps({
+  resumePreview,
+  portrait,
+  onOpenResume,
+  onOpenAbout,
+}: StudioPropsProps) {
   const { materials } = useStudio();
-  const geometry = useDisposable(buildPlaceholders);
-  const rug = useDisposable(buildRug);
+  const painted = useDisposable(buildPaintedProps);
   return (
-    <group name="props-placeholder">
-      <mesh geometry={geometry} material={materials.placeholder} castShadow receiveShadow />
-      {/* The rug is tagged so contact shadows land on it (see contact-shadows.tsx). */}
-      <mesh
-        geometry={rug}
-        material={materials.rug}
-        userData={FLOOR_SURFACE}
-        receiveShadow
-      />
+    <group name="props">
+      <mesh geometry={painted} material={materials.painted} castShadow receiveShadow />
+      <PrintedProps />
+      <Rug />
+      <CoffeeMug />
       <ResumeSheet preview={resumePreview} onOpen={onOpenResume} />
+      <Portrait url={portrait} onOpen={onOpenAbout} />
     </group>
   );
 }

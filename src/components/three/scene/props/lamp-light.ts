@@ -72,11 +72,12 @@ export const HOVER_GLOW = 0.2;
 
 /**
  * Filament warm-up: nothing for the first instant of the switch, then a
- * quick rise. Turning off runs the same curve backwards, an afterglow.
+ * quick rise that is complete before the room has finished changing, so
+ * the bulb visibly leads the light it throws. Turning off runs the same
+ * curve backwards: the pool fades first and the bulb keeps an afterglow.
  */
 export function filament(level: number): number {
-  const eased = smoothstep(0.08, 0.92, clamp01(level));
-  return eased * eased;
+  return smoothstep(0.04, 0.72, clamp01(level));
 }
 
 /** The light on the desk follows the filament a touch later. */

@@ -17,7 +17,7 @@ import {
   Vector2,
   Vector3,
 } from "three";
-import { mergeParts, place } from "../geometry";
+import { mergeParts, paint, place } from "../geometry";
 import type { Vec3 } from "../layout";
 import { clamp01, lerp } from "../math";
 
@@ -122,4 +122,34 @@ export function pinUv<T extends BufferGeometry>(geometry: T, u: number, v: numbe
   for (let i = 0; i < uv.count; i++) uv.setXY(i, u, v);
   uv.needsUpdate = true;
   return geometry;
+}
+
+/** Squeeze a geometry's 0..1 UVs into a box of a texture atlas. */
+export function mapUv<T extends BufferGeometry>(
+  geometry: T,
+  [u0, v0, u1, v1]: readonly [number, number, number, number],
+): T {
+  const uv = geometry.getAttribute("uv");
+  for (let i = 0; i < uv.count; i++) {
+    uv.setXY(i, lerp(u0, u1, uv.getX(i)), lerp(v0, v1, uv.getY(i)));
+  }
+  uv.needsUpdate = true;
+  return geometry;
+}
+
+/** Paint several parts one colour; returns them for spreading into a list. */
+export function tint(parts: BufferGeometry[], hex: string, shade = 1) {
+  return parts.map((part) => paint(part, hex, shade));
+}
+
+/**
+ * A sphere squashed into an ellipsoid around the origin: pebbles, cushions,
+ * the leaves of a succulent. `radii` are the half extents along X, Y and Z.
+ */
+export function ellipsoidPart(radii: Vec3, segments = 12) {
+  return new SphereGeometry(1, segments, Math.max(6, Math.round(segments * 0.66))).scale(
+    radii[0],
+    radii[1],
+    radii[2],
+  );
 }
