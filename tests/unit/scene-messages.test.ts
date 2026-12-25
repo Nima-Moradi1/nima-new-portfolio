@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HERO_STILLS, HERO_STILL_SIZE } from "@/components/three/stills";
@@ -59,5 +59,14 @@ describe("hero stills", () => {
     const read = (src: string) =>
       readFileSync(resolve(process.cwd(), "public", src.slice(1)));
     expect(read(HERO_STILLS.dark.src).equals(read(HERO_STILLS.light.src))).toBe(false);
+  });
+
+  it("no longer ships the painting of the old scene", () => {
+    // The rebuilt room hangs his portrait and a brand print instead.
+    expect(
+      existsSync(
+        resolve(process.cwd(), "public/assets/hero/senior-engineer-systems-painting.webp"),
+      ),
+    ).toBe(false);
   });
 });
