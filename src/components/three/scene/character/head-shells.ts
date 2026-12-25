@@ -72,8 +72,10 @@ function buildScalp(detail: number): BufferGeometry {
       hairAt(point.x, point.y, point.f, sample);
       grow(out, point, sample);
       // Comb marks on the top; a fade lets the scalp show through the sides.
-      shade(out, 1 + 0.4 * sample.strand);
-      tint(out, TONE.skin, TONE.hair, 0.42 * (1 - sample.density));
+      // Both stay subtle: under the warm lamp stronger marks read as blond
+      // streaks, and his hair is plainly dark, short sides included.
+      shade(out, 1 + 0.2 * sample.strand);
+      tint(out, TONE.skin, TONE.hair, 0.3 * (1 - sample.density));
     },
   );
 }
