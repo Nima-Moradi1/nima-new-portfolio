@@ -64,7 +64,7 @@ export const hairline = createCurve(
 export const beardLine = createCurve(
   angles([0, 12, 20, 30, 45, 60, 70, 78, 95, 104, 120]),
   [
-    -0.0545, -0.055, -0.06, -0.064, -0.056, -0.044, -0.034, -0.028, -0.028,
+    -0.0545, -0.055, -0.061, -0.067, -0.063, -0.053, -0.042, -0.031, -0.028,
     -0.075, -0.2,
   ],
 );
@@ -81,12 +81,16 @@ export function hairAt(
   // short and only reach full length above the parietal ridge.
   const front = 1 - smoothstep(0.75, 1.1, side);
   const top = Math.max(front, smoothstep(0.04, 0.085, y));
-  const sideLength = 0.001 + 0.005 * smoothstep(-0.035, 0.055, y);
-  const topLength = 0.012 + 0.011 * smoothstep(-0.03, 0.075, f);
-  const strand = top * Math.sin(x * 560 + 1.6 * Math.sin(f * 70 + y * 40));
+  const sideLength = 0.0028 + 0.0062 * smoothstep(-0.035, 0.055, y);
+  const topLength = 0.013 + 0.015 * smoothstep(-0.03, 0.075, f);
+  // Two comb frequencies that drift against each other: never a regular rib.
+  const strand =
+    top *
+    (0.62 * Math.sin(x * 560 + 1.6 * Math.sin(f * 70 + y * 40)) +
+      0.38 * Math.sin(x * 910 + 2.3 * Math.sin(f * 43 - y * 61) + 1.7));
   const edge = smoothstep(-0.0015, lerp(0.014, 0.009, front), margin);
   out.length =
-    lerp(sideLength, topLength, top) * edge * (1 + 0.09 * strand) - SUNK;
+    lerp(sideLength, topLength, top) * edge * (1 + 0.06 * strand) - SUNK;
   out.strand = strand;
   out.lift = front * smoothstep(0.045, 0.075, y);
   const fade = lerp(0.3 + 0.7 * smoothstep(-0.03, 0.045, y), 1, front);
@@ -94,14 +98,21 @@ export function hairAt(
   return out;
 }
 
-/** 1 on the lips (no beard there), 0 around them. */
+/**
+ * 1 on the lips (no beard there), 0 around them. The zone is a lens that
+ * narrows to the corners of the mouth like the lips do; a rectangle here
+ * reads as a letterbox cut into the beard.
+ */
 function lipZone(x: number, y: number): number {
   const ax = Math.abs(x);
   const dy = y - mouthLine(ax);
+  const taper = Math.min(1, ax / MOUTH.halfWidth);
+  const top = 0.005 * (1 - 0.58 * taper);
+  const bottom = 0.0088 * (1 - 0.48 * taper);
   return (
-    (1 - smoothstep(MOUTH.halfWidth, MOUTH.halfWidth + 0.003, ax)) *
-    smoothstep(-0.0128, -0.0108, dy) *
-    (1 - smoothstep(0.0052, 0.0072, dy))
+    (1 - smoothstep(MOUTH.halfWidth - 0.002, MOUTH.halfWidth + 0.001, ax)) *
+    smoothstep(-bottom - 0.0012, -bottom + 0.0004, dy) *
+    (1 - smoothstep(top - 0.0004, top + 0.0012, dy))
   );
 }
 
@@ -130,7 +141,7 @@ export function beardAt(
   out.lift = 0;
   out.density =
     (0.8 + 0.14 * chin) *
-    smoothstep(-0.004, 0.004, margin) *
+    smoothstep(-0.004, 0.009, margin) *
     (1 - 0.8 * lips) *
     thin;
   return out;
@@ -155,7 +166,7 @@ export const BROW = { inner: 0.0095, outer: 0.055 } as const;
 export function browCover(x: number, y: number): number {
   const ax = Math.abs(x);
   const s = clamp01((ax - BROW.inner) / (BROW.outer - BROW.inner));
-  const centre = 0.0075 + 0.003 * s - 0.0045 * s * s * s;
+  const centre = 0.0068 + 0.003 * s - 0.0045 * s * s * s;
   const halfHeight = 0.0042 * (1 - 0.5 * Math.pow(s, 1.5));
   const along =
     smoothstep(BROW.inner - 0.0015, BROW.inner + 0.0035, ax) *

@@ -1,62 +1,239 @@
 "use client";
 
 /**
- * PLACEHOLDER: the seated character (head, hair, face, torso, legs; no arms,
- * those live in ../arms). Replace the geometry; keep the export name, the
- * props type and the anchors from layout.ts (CHARACTER, SEAT).
+ * The seated character: head, hair and beard, eyes that blink and look
+ * around, T-shirt, trousers and shoes. The arms are a separate module that
+ * attaches at the shoulder anchors of layout.ts.
  *
- * The final module reads `useStudio().runtime` in `useFrame` for blinking
- * (`elapsed`), small head movements and glances at `pointer`. It must stay
- * still when `reducedMotion` is true or `runtime.running` is false.
+ * This is a stylised likeness of the owner, sculpted by hand from his
+ * portrait (hair line, brows, beard, proportions of the face), not a scan
+ * of him. The framed photo on the wall is the real thing.
+ *
+ * Seven draw calls: head skin, hair, lids, irises (one instanced mesh),
+ * shirt, trousers, shoes. Nothing here uses React state for motion: the
+ * pose is recomputed from the runtime store on every rendered frame, so it
+ * holds still whenever the scene is paused and under reduced motion.
  */
 
-import { BoxGeometry, SphereGeometry } from "three";
-import { boxPart, cylinderPart, mergeParts, place, tubePart } from "../geometry";
+import { useFrame } from "@react-three/fiber";
+import { useRef } from "react";
+import {
+  Euler,
+  Matrix4,
+  Quaternion,
+  Vector3,
+  type Group,
+  type InstancedMesh,
+  type Mesh,
+} from "three";
 import { CHARACTER } from "../layout";
+import type { StudioRuntime } from "../runtime";
 import { useStudio } from "../studio-context";
 import { useDisposable } from "../use-disposable";
+import { buildCharacter } from "./build";
+import { EYE } from "./head-features";
+import { createCharacterMaterials } from "./materials";
+import {
+  createMotionState,
+  stepMotion,
+  viewerAngles,
+  type HeadPose,
+  type MotionFrame,
+  type ViewerAngles,
+} from "./motion";
 
 // The character takes everything from the studio context today. The type is
 // exported so the integration point stays stable if that ever changes.
 export type CharacterProps = Record<string, never>;
 
-function buildPlaceholder() {
-  const { pelvis, neckBase, headCenter, headRadius } = CHARACTER;
-  const [x] = pelvis;
-  const headPose = [CHARACTER.restHeadPitch, CHARACTER.restHeadYaw, 0] as const;
-  const parts = [
-    boxPart([0.34, 0.16, 0.26], pelvis),
-    boxPart(
-      [0.38, neckBase[1] - pelvis[1] - 0.06, 0.22],
-      [x, (pelvis[1] + neckBase[1]) / 2 + 0.03, (pelvis[2] + neckBase[2]) / 2],
-    ),
-    cylinderPart(0.05, 0.055, 0.09, [x, neckBase[1] + 0.035, neckBase[2]], 12),
-    place(new SphereGeometry(headRadius, 20, 14).scale(0.92, 1.12, 1), headCenter, headPose),
-    // A nose, only so the placeholder shows which way the head faces (-Z).
-    place(new BoxGeometry(0.03, 0.035, 0.05).translate(0, -0.01, -headRadius), headCenter, headPose),
-  ];
-  for (const side of [-1, 1]) {
-    const hipX = x + side * 0.09;
-    const kneeX = x + side * 0.1;
-    parts.push(
-      tubePart([hipX, 0.53, pelvis[2] - 0.02], [kneeX, 0.5, 0.2], 0.075, 10),
-      tubePart([kneeX, 0.5, 0.2], [kneeX, 0.09, 0.24], 0.055, 10),
-      boxPart([0.095, 0.07, 0.25], [kneeX, 0.035, 0.17]),
-    );
+const PELVIS: [number, number, number] = [...CHARACTER.pelvis];
+const NECK_BASE: [number, number, number] = [...CHARACTER.neckBase];
+/** The head meshes are modelled around the head centre; the pivot is lower. */
+const HEAD_OFFSET: [number, number, number] = [
+  CHARACTER.headCenter[0] - CHARACTER.neckBase[0],
+  CHARACTER.headCenter[1] - CHARACTER.neckBase[1],
+  CHARACTER.headCenter[2] - CHARACTER.neckBase[2],
+];
+/** One breath: the chest rises and swells, and the head rides on it. */
+const BREATH = { rise: 0.0035, swell: 0.012, head: 0.002 } as const;
+const EYES = [-EYE.x, EYE.x] as const;
+
+type Rig = {
+  neck: Group;
+  head: Group;
+  torso: Mesh;
+  lids: Mesh;
+  irises: InstancedMesh;
+};
+
+// Scratch objects: nothing is allocated per frame.
+const matrix = new Matrix4();
+const gaze = new Quaternion();
+const euler = new Euler(0, 0, 0, "YXZ");
+const eyeCentre = new Vector3();
+const unitScale = new Vector3(1, 1, 1);
+const viewer: ViewerAngles = { yaw: 0, pitch: 0 };
+
+function createFrame(): MotionFrame {
+  return {
+    elapsed: 0,
+    delta: 0,
+    fixingTypo: false,
+    resting: true,
+    viewerYaw: 0,
+    viewerPitch: 0,
+    pointerX: 0,
+    pointerY: 0,
+    pointerInside: false,
+    still: false,
+  };
+}
+
+function readFrame(
+  frame: MotionFrame,
+  runtime: StudioRuntime,
+  camera: Vector3,
+  still: boolean,
+): MotionFrame {
+  viewerAngles(camera.x, camera.y, camera.z, viewer);
+  frame.elapsed = runtime.elapsed;
+  frame.delta = runtime.delta;
+  frame.fixingTypo = runtime.typing.typo !== "";
+  frame.resting = runtime.typing.resting;
+  frame.viewerYaw = viewer.yaw;
+  frame.viewerPitch = viewer.pitch;
+  frame.pointerX = runtime.pointer.x;
+  frame.pointerY = runtime.pointer.y;
+  frame.pointerInside = runtime.pointer.inside;
+  frame.still = still;
+  return frame;
+}
+
+function applyPose(rig: Rig, pose: HeadPose): void {
+  // Yaw on the outer group, pitch and roll on the inner one (layout.ts).
+  rig.neck.rotation.y = CHARACTER.restHeadYaw + pose.yaw;
+  rig.neck.position.y = CHARACTER.neckBase[1] + BREATH.head * pose.breath;
+  rig.head.rotation.x = CHARACTER.restHeadPitch + pose.pitch;
+  rig.head.rotation.z = pose.roll;
+  rig.torso.scale.set(
+    1,
+    1 + BREATH.rise * pose.breath,
+    1 + BREATH.swell * pose.breath,
+  );
+  if (rig.lids.morphTargetInfluences) {
+    rig.lids.morphTargetInfluences[0] = pose.blink;
   }
-  return mergeParts(parts);
+  // Each iris turns about the centre of its own eye.
+  gaze.setFromEuler(euler.set(pose.eyePitch, pose.eyeYaw, 0));
+  for (let eye = 0; eye < EYES.length; eye++) {
+    eyeCentre.set(EYES[eye]!, EYE.y, -EYE.f);
+    rig.irises.setMatrixAt(eye, matrix.compose(eyeCentre, gaze, unitScale));
+  }
+  rig.irises.instanceMatrix.needsUpdate = true;
 }
 
 export function Character() {
-  const { materials } = useStudio();
-  const geometry = useDisposable(buildPlaceholder);
+  const { materials, settings, reducedMotion, runtime } = useStudio();
+  const detail = settings.detail;
+  const parts = useDisposable(() => buildCharacter(detail));
+  const tinted = useDisposable(() => createCharacterMaterials(materials));
+  const still = reducedMotion || !settings.ambientMotion;
+
+  const neck = useRef<Group>(null);
+  const head = useRef<Group>(null);
+  const torso = useRef<Mesh>(null);
+  const lids = useRef<Mesh>(null);
+  const irises = useRef<InstancedMesh>(null);
+  const motion = useRef(createMotionState());
+  const frame = useRef(createFrame());
+  const paletteVersion = useRef(0);
+
+  useFrame((state) => {
+    if (paletteVersion.current !== runtime.paletteVersion) {
+      paletteVersion.current = runtime.paletteVersion;
+      tinted.sync();
+    }
+    if (
+      !neck.current ||
+      !head.current ||
+      !torso.current ||
+      !lids.current ||
+      !irises.current
+    ) {
+      return;
+    }
+    const pose = stepMotion(
+      motion.current,
+      readFrame(frame.current, runtime, state.camera.position, still),
+    );
+    applyPose(
+      {
+        neck: neck.current,
+        head: head.current,
+        torso: torso.current,
+        lids: lids.current,
+        irises: irises.current,
+      },
+      pose,
+    );
+  });
+
   return (
-    <mesh
-      name="character-placeholder"
-      geometry={geometry}
-      material={materials.placeholder}
-      castShadow
-      receiveShadow
-    />
+    <group name="character">
+      <mesh
+        ref={torso}
+        name="character-shirt"
+        geometry={parts.shirt}
+        material={tinted.shirt}
+        position={PELVIS}
+        castShadow
+        receiveShadow
+      />
+      <mesh
+        name="character-trousers"
+        geometry={parts.trousers}
+        material={materials.trousers}
+        castShadow
+        receiveShadow
+      />
+      <mesh
+        name="character-shoes"
+        geometry={parts.shoes}
+        material={tinted.shoe}
+        receiveShadow
+      />
+      <group ref={neck} position={NECK_BASE}>
+        <group ref={head}>
+          <group position={HEAD_OFFSET}>
+            <mesh
+              name="character-head"
+              geometry={parts.skin}
+              material={tinted.skin}
+              castShadow
+              receiveShadow
+            />
+            <mesh
+              name="character-hair"
+              geometry={parts.hair}
+              material={tinted.hair}
+              receiveShadow
+            />
+            {/* Geometry through args: three sets up morph targets in the
+                constructor, and the blink is morph target 0. */}
+            <mesh
+              ref={lids}
+              name="character-lids"
+              args={[parts.lids, tinted.skin]}
+            />
+            <instancedMesh
+              ref={irises}
+              name="character-eyes"
+              args={[parts.iris, tinted.eye, 2]}
+              frustumCulled={false}
+            />
+          </group>
+        </group>
+      </group>
+    </group>
   );
 }
