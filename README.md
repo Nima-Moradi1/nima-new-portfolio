@@ -47,7 +47,7 @@ To update the résumé, run `node scripts/generate-resume.mjs <original.pdf>` to
 
 Pushing `main` runs `.github/workflows/deploy-liara.yml`: lint, types, unit tests, one Linux production build, container smoke checks, deployment, and exact-release verification. Required secret: `LIARA_API_TOKEN`. Configure `NEXT_PUBLIC_SITE_URL=https://nimamoradirad.com` in production. Deployment scripts live under `deploy/`; the Linux standalone runtime is the deployment artifact.
 
-The optional contact API is preserved. Without configured Resend credentials it provides an honest email fallback. Direct email, LinkedIn, GitHub, and the résumé are available without opening a form. No analytics or trackers are installed. No portfolio service worker is registered.
+The site has no contact form and no contact API: contact is direct email, LinkedIn and GitHub, and the résumé is a PDF download. The only API route is `/api/health`, which the deploy verifier reads. If the upload to Liara stalls, `deploy/release.mjs` stops the Liara CLI and fails with the reason (limits: `LIARA_STALL_SECONDS`, `LIARA_DEPLOY_LIMIT_SECONDS`). `/llms.txt`, `/llms-full.txt` and `/projects/<slug>.md` are generated from the English catalog at build time. No analytics or trackers are installed. No portfolio service worker is registered.
 
 ## Evidence and boundaries
 

@@ -13,7 +13,7 @@
 - [x] The 3D pull-chain lamp controls a persistent light/dark theme.
 - [x] Reduced-motion and unsupported-WebGL users receive complete semantic fallbacks.
 - [ ] Replace `NEXT_PUBLIC_SITE_URL` with the production domain.
-- [ ] Configure Resend or confirm that the mailto-only contact flow is intentional.
+- [x] Contact is mailto and profile links only; the contact API and its Resend integration were removed.
 - [ ] Run browser QA, axe, and Lighthouse on the deployed production URL.
 - [ ] Review mobile, tablet, desktop, and ultrawide layouts in target browsers.
 - [ ] Re-run the public-data and PDF privacy review after every résumé update.

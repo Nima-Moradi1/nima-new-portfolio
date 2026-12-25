@@ -51,7 +51,7 @@ Use stable IDs as React keys. Do not derive structure from translated punctuatio
 
 ## RTL, fonts, and bidirectional content
 
-Persian uses `dir="rtl"` and Vazirmatn; English and German use Geist, with Geist Mono retained for code and technical labels. The locale layout loads all three font variables. The generated Open Graph image also embeds the local Vazirmatn font so Persian text renders reliably.
+Persian uses `dir="rtl"` and IRANYekanX; English and German use Geist, with Geist Mono retained for code and technical labels. The locale layout loads all three font variables: IRANYekanX through `next/font/local` (so Persian words on English and German pages get the Persian face too), preloaded on Persian pages only (`src/lib/seo/font-preload.ts`). Share cards (`/og/<card>.png`) are set in Latin from the English catalog in every locale, because the image renderer cannot shape Persian.
 
 Global styling favors logical properties such as `margin-inline`, `padding-inline`, `inset-inline-*`, and `border-inline-*`. Direction variables in `globals.css` mirror directional decoration and icons. Persian-specific rules remove Latin uppercase/letter-spacing treatments and adjust line height and wrapping.
 
