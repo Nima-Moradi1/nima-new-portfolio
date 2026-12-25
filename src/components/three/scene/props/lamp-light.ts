@@ -67,8 +67,6 @@ export const SPOT_CANDELA = 10;
 export const SPOT_ANGLE = 0.74;
 /** The soft bounce that warms the wall, the shelf and his shoulder. */
 export const FILL_CANDELA = 0.75;
-/** The head dips this far (radians) half-way through a switch. */
-export const MAX_NOD = 0.07;
 /** A hovered lamp that is off glows this much, as an invitation. */
 export const HOVER_GLOW = 0.2;
 
@@ -90,14 +88,6 @@ export function spotLevel(level: number): number {
 export function beamLevel(level: number): number {
   const eased = smoothstep(0.35, 1, clamp01(level));
   return eased * eased;
-}
-
-/**
- * The press on the head: it dips while the level travels and is back at rest
- * at both ends, so the resting pose is identical in both themes.
- */
-export function nod(level: number): number {
-  return Math.sin(Math.PI * clamp01(level)) * MAX_NOD;
 }
 
 /** Brightness of the bulb and the inside of the shade, hover included. */
