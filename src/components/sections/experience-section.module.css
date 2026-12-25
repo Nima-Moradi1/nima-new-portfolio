@@ -1,0 +1,152 @@
+/*
+ * Used by: src/components/sections/experience-section.tsx
+ * Reason: A timeline rail with nodes and a sticky meta column. The rail is a
+ * logical border, so it moves to the right-hand side in Persian by itself.
+ */
+.timeline {
+  display: grid;
+}
+/*
+ * Mobile: the rail runs down the whole role, node at its first line.
+ * The node states a fact: filled means the role is still held.
+ */
+.role {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-block-end: clamp(2.25rem, 5vw, 3.5rem);
+  padding-inline-start: 1.5rem;
+  border-inline-start: 1px solid var(--line);
+}
+.role::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-start: -0.3125rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+}
+.role[data-current="true"]::before {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+.timeline > li:last-child .role {
+  padding-block-end: 0;
+}
+.meta {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.company {
+  margin-block-start: 0.25rem;
+  font-size: var(--text-subheading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+}
+.companyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-out);
+}
+.companyLink:hover {
+  text-decoration-color: currentColor;
+}
+.companyLink svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted);
+  transform: scaleX(var(--directional-icon-scale));
+}
+.roleTitle {
+  color: var(--paper);
+  font-size: var(--text-body);
+  line-height: 1.45;
+}
+.location {
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.45;
+}
+.current {
+  margin-block-start: 0.5rem;
+}
+.body {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.highlights {
+  display: grid;
+  gap: 0.625rem;
+  padding-inline-start: 1.125rem;
+  list-style: disc;
+}
+.highlights li::marker {
+  color: var(--muted);
+}
+/* Earlier roles step back: smaller company name, muted highlights. */
+.role[data-current="false"] .company {
+  font-size: var(--text-lead);
+}
+.role[data-current="false"] .highlights {
+  color: var(--muted);
+}
+.role[data-current="false"] .highlights strong {
+  color: var(--muted-bright);
+}
+
+@media (min-width: 64rem) {
+  /* Desktop: meta column on the side, the rail moves to the work column. */
+  .role {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: 0 3rem;
+    padding: 0;
+    border-inline-start: 0;
+  }
+  .role::before {
+    content: none;
+  }
+  .meta {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 1.5rem);
+    padding-block-end: 2rem;
+  }
+  .body {
+    position: relative;
+    padding-block-end: clamp(2.5rem, 4vw, 3.5rem);
+    padding-inline-start: 2.5rem;
+    border-inline-start: 1px solid var(--line);
+  }
+  .body::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: -0.3125rem;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+  }
+  .role[data-current="true"] .body::before {
+    border-color: var(--signal);
+    background: var(--signal);
+  }
+  .timeline > li:last-child .body {
+    padding-block-end: 0;
+  }
+}

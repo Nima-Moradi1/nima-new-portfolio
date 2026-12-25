@@ -1,56 +1,59 @@
+import { ArrowUpRight, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { RESUME_DOWNLOAD_NAME } from "@/content/resume";
+import { Button } from "@/components/ui/button";
 import { usePortfolio } from "@/content/use-portfolio";
-import styles from "./portfolio-layout.module.css";
+import { reveal } from "@/lib/reveal-props";
+import styles from "./contact-section.module.css";
+import shared from "./section.module.css";
 
+/**
+ * Contact: one closing sentence, the email as the primary action, then the
+ * two profiles. There is no form; the address opens the visitor's mail app.
+ */
 export function ContactSection() {
-  const portfolio = usePortfolio();
+  const { identity, socialLinks } = usePortfolio();
   const t = useTranslations("Employer");
+  const a11y = useTranslations("A11y");
+
   return (
     <section
-      className={`${styles.section} ${styles.contact}`}
+      className={`${shared.section} ${styles.contact}`}
       id="contact"
       aria-labelledby="contact-title"
     >
-      <div className={styles.shell}>
-        <h2 className={styles.heading} id="contact-title">
+      <div className={shared.shell} {...reveal()}>
+        <h2 className={shared.heading} id="contact-title">
           {t("contact")}
         </h2>
-        <p className={styles.description}>{t("contactCopy")}</p>
-        <div className={styles.contactLinks}>
-          <div className={styles.contactItem}>
-            <span>{t("email")}</span>
+        <p className={`${shared.lede} ${styles.statement}`}>
+          {t("contactCopy")}
+        </p>
+        <address className={styles.actions}>
+          <Button asChild>
             <a
-              className={styles.link}
-              href={`mailto:${portfolio.identity.email}`}
+              href={`mailto:${identity.email}`}
+              aria-label={`${t("email")}: ${identity.email}`}
             >
-              <bdi dir="ltr">{portfolio.identity.email}</bdi>
+              <Mail aria-hidden="true" />
+              <bdi dir="ltr" translate="no">
+                {identity.email}
+              </bdi>
             </a>
-          </div>
-          {portfolio.socialLinks.map((link) => (
-            <div className={styles.contactItem} key={link.id}>
-              <span>{link.label}</span>
+          </Button>
+          {socialLinks.map((link) => (
+            <Button asChild variant="outline" key={link.id}>
               <a
-                className={styles.link}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`${link.label} (${a11y("externalSuffix")})`}
               >
-                {link.label}
+                <span translate="no">{link.label}</span>
+                <ArrowUpRight aria-hidden="true" className="rtl:-scale-x-100" />
               </a>
-            </div>
+            </Button>
           ))}
-          <div className={styles.contactItem}>
-            <span>{t("resumeShort")}</span>
-            <a
-              className={styles.link}
-              href={portfolio.identity.resumeUrl}
-              download={RESUME_DOWNLOAD_NAME}
-            >
-              {t("resume")}
-            </a>
-          </div>
-        </div>
+        </address>
       </div>
     </section>
   );

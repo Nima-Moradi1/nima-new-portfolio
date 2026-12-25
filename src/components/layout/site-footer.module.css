@@ -1,0 +1,50 @@
+/*
+ * Used by: src/components/layout/site-footer.tsx
+ * Reason: Every footer link is a 44px target, and the row respects the home
+ * indicator on phones.
+ */
+.footer {
+  padding-block: 1rem max(1rem, env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--line);
+  color: var(--muted-bright);
+  font-size: var(--text-small);
+}
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+}
+.copyright {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 2.75rem;
+  line-height: 1.4;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.links a:hover {
+  color: var(--paper);
+}
+.links svg {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--muted);
+}
+.links a[target="_blank"] svg {
+  transform: scaleX(var(--directional-icon-scale));
+}

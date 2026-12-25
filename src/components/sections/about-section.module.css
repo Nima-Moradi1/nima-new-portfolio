@@ -1,0 +1,86 @@
+/*
+ * Used by: src/components/sections/about-section.tsx
+ * Reason: A two-column composition whose narrow column (portrait and facts)
+ * sticks beside the longer text on desktop.
+ */
+.grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.aside {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.portrait {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  object-fit: cover;
+}
+.facts {
+  display: grid;
+  gap: 1.125rem;
+}
+.facts dd {
+  color: var(--paper);
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+.main {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  min-width: 0;
+}
+.paragraph {
+  max-width: 65ch;
+  margin-block-start: 1rem;
+}
+.principles {
+  padding-block-start: clamp(1.5rem, 3vw, 2rem);
+  border-block-start: 1px solid var(--line);
+}
+.principlesTitle {
+  margin-block-end: 1.25rem;
+  font-size: var(--text-subheading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+}
+.principleList {
+  display: grid;
+  gap: 1.25rem;
+}
+.principle {
+  display: grid;
+  gap: 0.25rem 2rem;
+  min-width: 0;
+}
+.principleTitle {
+  color: var(--paper);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  line-height: 1.45;
+}
+
+@media (min-width: 48rem) {
+  .principle {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+}
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .aside {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 1.5rem);
+  }
+}

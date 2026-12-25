@@ -1,1 +1,38 @@
-{}
+{
+  "proof": {
+    "label": "Auf einen Blick",
+    "years": {
+      "value": "5+",
+      "label": "Jahre Softwareentwicklung für den Produktivbetrieb"
+    },
+    "platforms": {
+      "value": "3",
+      "label": "Plattformen: Web, Android und iOS"
+    },
+    "bundle": {
+      "value": "73 %",
+      "label": "kleineres initiales Bundle bei einem ERP-Client"
+    },
+    "delivery": {
+      "prefix": "bis zu",
+      "value": "50-mal",
+      "label": "schnellere Auslieferung mit KI-Agenten"
+    }
+  },
+  "experience": {
+    "current": "Aktuell"
+  },
+  "capabilities": {
+    "bundleBefore": "2,1 MB",
+    "bundleAfter": "548 KB",
+    "bundleCaption": "Initiales JavaScript eines ERP-Clients, vor und nach Lazy Loading auf Routenebene."
+  },
+  "about": {
+    "portraitAlt": "Porträt von Nima Moradirad",
+    "facts": "Fakten",
+    "location": "Standort"
+  },
+  "footer": {
+    "links": "Links in der Fußzeile"
+  }
+}

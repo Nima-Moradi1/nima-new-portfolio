@@ -1,0 +1,145 @@
+/*
+ * Used by: src/components/sections/capabilities-section.tsx
+ * Reason: A bento grid places eight cells by name on a six-column track,
+ * which utilities cannot express without one class list per cell.
+ *
+ * Desktop rows:  architecture 4 | ai 2 (two rows tall)
+ *                mobile 2 | full-stack 2 | (ai)
+ *                security 3 | realtime 3
+ *                performance 4 (chart beside the copy) | quality 2
+ */
+.bento {
+  display: grid;
+  gap: clamp(0.875rem, 1.6vw, 1.25rem);
+}
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--ink-soft);
+}
+/* The lead cell is the one tinted surface of the grid. */
+.cell[data-cell="architecture"] {
+  background: var(--surface);
+}
+.title {
+  font-size: var(--text-subheading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+}
+.cell[data-cell="architecture"] .title {
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+}
+/* Tags and the case-study link settle at the bottom of a stretched cell. */
+.skills {
+  margin-block-start: auto;
+  padding-block-start: 0.25rem;
+}
+.cell :global(.text-link) {
+  align-self: flex-start;
+  justify-self: start;
+}
+
+.code {
+  margin: 0;
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--muted-bright);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: var(--text-micro);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.chart {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--ink);
+}
+.bars {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.625rem 0.75rem;
+}
+.barLabel {
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bar {
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+}
+.bar[data-after] {
+  background: var(--signal);
+}
+
+@media (min-width: 48rem) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cell[data-cell="architecture"],
+  .cell[data-cell="performance"] {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  .bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cell {
+    grid-column: span 2;
+  }
+  .cell[data-cell="architecture"] {
+    grid-column: span 4;
+  }
+  .cell[data-cell="ai"] {
+    grid-row: span 2;
+  }
+  .cell[data-cell="security"],
+  .cell[data-cell="realtime"] {
+    grid-column: span 3;
+  }
+  /* The tall cell lets its code fragment take the spare height. */
+  .cell[data-cell="ai"] .code {
+    flex: 1;
+  }
+  /* The chart cell is wide: copy in one column, the chart beside it. */
+  .cell[data-cell="performance"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    grid-column: span 4;
+  }
+  .cell[data-cell="performance"] > * {
+    grid-column: 1;
+  }
+  .cell[data-cell="performance"] > .chart {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+  }
+  .cell[data-cell="performance"] > .skills {
+    align-self: end;
+  }
+  .cell[data-cell="quality"] {
+    grid-column: span 2;
+  }
+}

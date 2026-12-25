@@ -3,6 +3,7 @@ import { CapabilitiesSection } from "@/components/sections/capabilities-section"
 import { ExperienceSection } from "@/components/sections/experience-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
+import { ProofStrip } from "@/components/sections/proof-strip";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AboutSection } from "@/components/sections/about-section";
@@ -32,6 +33,7 @@ export default async function HomePage({
       <SiteHeader />
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
+        <ProofStrip />
         <ExperienceSection />
         <CapabilitiesSection />
         <AiEngineeringSection />

@@ -1,0 +1,74 @@
+/*
+ * Used by: src/components/sections/hero-section.tsx
+ * Reason: An asymmetric split whose type scales with the viewport so the two
+ * actions stay above the fold at 1440x900 and at 390x844.
+ */
+.hero {
+  padding-block: calc(var(--header-height) + clamp(1.75rem, 6vh, 4.5rem))
+    clamp(2.5rem, 6vh, 4.5rem);
+}
+.grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+.copy {
+  min-width: 0;
+}
+.availability {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 44ch;
+  margin-block-end: 1.25rem;
+  color: var(--muted-bright);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+.availability svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-block-start: 0.2em;
+  color: var(--signal-soft);
+}
+.title {
+  display: grid;
+  gap: 0.625rem;
+}
+.name {
+  font-size: var(--text-display);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+.role {
+  color: var(--muted-bright);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+.lead {
+  max-width: 46ch;
+  margin-block-start: 1.5rem;
+  color: var(--muted-bright);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+}
+.art {
+  min-width: 0;
+}
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}

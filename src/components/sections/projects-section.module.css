@@ -1,0 +1,190 @@
+/*
+ * Used by: src/components/sections/projects-section.tsx
+ * Reason: One card component in four layouts on a twelve-column grid, a
+ * stretched title link and hover motion that stays inside the image frame.
+ */
+.grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.card {
+  position: relative;
+  display: grid;
+  /* Cover, then copy that fills the card so every foot lines up in a row. */
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--ink-soft);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+.card:has(.titleLink):hover {
+  border-color: var(--line-strong);
+}
+/*
+ * The frame takes its ratio from the width and height in the markup, so a
+ * cover is never cropped and nothing shifts while it loads.
+ */
+.media {
+  overflow: hidden;
+  border-block-end: 1px solid var(--line);
+  background: var(--surface);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+.card:has(.titleLink):hover .image {
+  transform: scale(1.02);
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.title {
+  font-size: var(--text-subheading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+}
+/* The stretched hit area. Focus draws the outline around the whole card. */
+.titleLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.titleLink:focus-visible {
+  outline: none;
+}
+.titleLink:focus-visible::after {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+  border-radius: var(--radius-card);
+}
+.role {
+  color: var(--paper);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+.period {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin-block-start: auto;
+  padding-block-start: 0.25rem;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  color: var(--signal-soft);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+}
+.cta svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  transform: scaleX(var(--directional-icon-scale));
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.card:hover .cta svg {
+  transform: translateX(var(--inline-nudge))
+    scaleX(var(--directional-icon-scale));
+}
+/* Real controls sit above the stretched title link. */
+.site {
+  z-index: 1;
+}
+
+.moreTitle {
+  margin-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+  font-size: var(--text-subheading);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-heading);
+}
+.rows {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .card {
+    grid-column: 1 / -1;
+  }
+  .card[data-span="7"] {
+    grid-column: span 7;
+  }
+  .card[data-span="5"] {
+    grid-column: span 5;
+  }
+  /* Cover beside the copy: the lead project, the closing card and the rows. */
+  .card[data-layout="feature"],
+  .card[data-layout="wide"],
+  .card[data-layout="row"] {
+    grid-template-rows: auto;
+    align-items: stretch;
+  }
+  .card[data-layout="feature"] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .card[data-layout="wide"] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .card[data-layout="wide"] .media {
+    order: 2;
+  }
+  .card[data-layout="row"] {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  }
+  .card[data-layout="feature"] .media,
+  .card[data-layout="row"] .media {
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--line);
+  }
+  .card[data-layout="wide"] .media {
+    border-block-end: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+  /* Beside the copy the frame is as tall as the card, so the image covers. */
+  .card:is([data-layout="feature"], [data-layout="wide"], [data-layout="row"])
+    .image {
+    height: 100%;
+    object-fit: cover;
+  }
+  .card[data-layout="feature"] .copy {
+    justify-content: center;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .card[data-layout="feature"] .foot {
+    margin-block-start: 0;
+  }
+  .card[data-layout="feature"] .title {
+    font-size: var(--text-heading);
+    line-height: var(--leading-heading);
+  }
+}

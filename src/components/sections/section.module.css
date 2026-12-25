@@ -1,0 +1,59 @@
+/*
+ * Used by: every home page section and the footer.
+ * Reason: The page container, the section rhythm, the heading and the copy
+ * recipes are shared, so they live in one module instead of eight copies.
+ */
+.shell {
+  width: min(100% - 2 * var(--gutter), var(--content-width));
+  margin-inline: auto;
+}
+.section {
+  padding-block: var(--section-space);
+}
+/* A tinted full-width band. Used once, for the AI engineering section. */
+.band {
+  border-block: 1px solid var(--line);
+  background: var(--ink-soft);
+}
+.head {
+  margin-block-end: clamp(2rem, 4vw, 3.5rem);
+}
+.heading {
+  font-size: var(--text-heading);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+.lede {
+  max-width: 62ch;
+  margin-block-start: 1rem;
+  color: var(--muted-bright);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+.copy {
+  color: var(--muted-bright);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+/* Highlighted words: weight and paper colour only. Never a fill or a hue. */
+.lede strong,
+.copy strong {
+  color: var(--paper);
+  font-weight: var(--weight-semibold);
+}
+/* Small mono label: dates, categories, captions. */
+.label {
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
