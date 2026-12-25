@@ -34,6 +34,8 @@ const DEGREES = Math.PI / 180;
 const AXIS_F = -0.008;
 /** Shells start this far under the skin so their edge is a clean line. */
 const SUNK = 0.0006;
+/** How far the scalp hair stands off the skin at the hairline itself. */
+const HAIRLINE_LIP = 0.0012;
 
 /** 0 on the centre line of the face, PI/2 at the ear, PI at the nape. */
 export function sideAngle(x: number, f: number): number {
@@ -89,8 +91,11 @@ export function hairAt(
     (0.62 * Math.sin(x * 560 + 1.6 * Math.sin(f * 70 + y * 40)) +
       0.38 * Math.sin(x * 910 + 2.3 * Math.sin(f * 43 - y * 61) + 1.7));
   const edge = smoothstep(-0.0015, lerp(0.014, 0.009, front), margin);
+  // A hair's breadth of standoff right at the border: without it the shell
+  // leaves the skin at a grazing angle and the hairline comes out stepped.
+  const lip = HAIRLINE_LIP * smoothstep(-0.0015, 0.001, margin);
   out.length =
-    lerp(sideLength, topLength, top) * edge * (1 + 0.06 * strand) - SUNK;
+    lerp(sideLength, topLength, top) * edge * (1 + 0.06 * strand) + lip - SUNK;
   out.strand = strand;
   out.lift = front * smoothstep(0.045, 0.075, y);
   const fade = lerp(0.3 + 0.7 * smoothstep(-0.03, 0.045, y), 1, front);

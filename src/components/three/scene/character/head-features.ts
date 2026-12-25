@@ -36,7 +36,7 @@ export const EYE = {
   /** Half of the opening, as an angle around the vertical axis. */
   halfAngle: 1.12,
   /** Opening above and below the eye centre, as angles of elevation. */
-  up: 0.33,
+  up: 0.365,
   down: 0.27,
   /** The outer corner sits a little higher than the inner one. */
   tilt: 0.06,

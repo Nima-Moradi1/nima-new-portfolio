@@ -60,7 +60,7 @@ const SPECS = {
   terracotta: { color: "terracotta", roughness: 0.86 },
   skin: { color: "skin", roughness: 0.62 },
   skinShade: { color: "skinShade", roughness: 0.66 },
-  hair: { color: "hair", roughness: 0.52 },
+  hair: { color: "hair", roughness: 0.64 },
   shirt: { color: "shirt", roughness: 0.92 },
   trousers: { color: "trousers", roughness: 0.86 },
   shoe: { color: "shoe", roughness: 0.6 },

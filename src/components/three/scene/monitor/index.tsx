@@ -31,8 +31,11 @@ const [SCREEN_WIDTH, SCREEN_HEIGHT] = MONITOR.screenSize;
 /** A touch under full white, lifted on hover to say "this is clickable". */
 const SCREEN_LEVEL = 0.93;
 const HOVER_GAIN = 0.07;
-/** Share of the palette's glow level that reaches his face and hands. */
-const GLOW_GAIN = 0.55;
+/**
+ * Share of the palette's glow level that reaches his face and hands. High
+ * enough that the screen, not the lamp behind him, models his face at night.
+ */
+const GLOW_GAIN = 0.85;
 
 export function Monitor({ onCycle }: MonitorProps) {
   const { materials, runtime, lampOn } = useStudio();
