@@ -30,6 +30,10 @@ function cssToken(block: string, name: string) {
 const kebab = (key: string) =>
   key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
+// Syntax colours of the code on the monitor (and one desk toy) are scene-only:
+// the site's interface keeps a single accent, so these have no CSS token.
+const SCENE_ONLY = new Set(["coral", "warning"]);
+
 describe("scene palette", () => {
   it("mirrors the design tokens in globals.css for both themes", () => {
     const blocks = {
@@ -38,6 +42,7 @@ describe("scene palette", () => {
     };
     for (const theme of ["dark", "light"] as const) {
       for (const [key, value] of Object.entries(TOKENS[theme])) {
+        if (SCENE_ONLY.has(key)) continue;
         expect(cssToken(blocks[theme], kebab(key)), `${theme} --${kebab(key)}`).toBe(
           value,
         );
