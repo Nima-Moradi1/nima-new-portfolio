@@ -127,8 +127,10 @@ function personNode(locale: AppLocale): JsonLdNode {
       },
       skills: skills.join(", "),
     },
+    // The ProfilePage names this node as its `mainEntity`; the reverse link
+    // is left out so the graph of a case study never points at a node that
+    // only the home page defines.
     subjectOf: ref(schemaIds.resume),
-    mainEntityOfPage: ref(schemaIds.profilePage(locale)),
   };
 }
 

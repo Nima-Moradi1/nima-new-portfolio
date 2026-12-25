@@ -9,6 +9,7 @@ import {
   type ProjectSlug,
 } from "@/content/project-evidence";
 import { evidenceMetadata } from "@/lib/evidence-metadata";
+import { clipDescription } from "@/lib/seo/metadata";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 import type { PortfolioContent } from "@/types/portfolio";
@@ -83,7 +84,7 @@ describe("case-study routes", () => {
   });
 
   it.each(projectSlugs)(
-    "derives the share image of %s from its cover",
+    "derives the metadata of %s from the catalog and keeps its cover as a share image",
     (slug: ProjectSlug) => {
       const project = findCaseStudy(
         (testMessages.en.Portfolio as PortfolioContent).projects,
@@ -91,7 +92,7 @@ describe("case-study routes", () => {
       );
       const metadata = evidenceMetadata(slug, "en");
       expect(metadata.title).toBe(project.caseStudy.title);
-      expect(metadata.description).toBe(project.summary);
+      expect(metadata.description).toBe(clipDescription(project.summary));
       expect(metadata.alternates?.canonical).toBe(projectPath(slug));
       expect(metadata.openGraph?.images).toEqual([
         {

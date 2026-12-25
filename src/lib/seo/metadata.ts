@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import {
-  findCaseStudy,
-  projectPath,
-  type ProjectSlug,
-} from "@/content/project-evidence";
+import { findCaseStudy, type ProjectSlug } from "@/content/project-evidence";
 import { getLanguagePaths, getLocalizedPath } from "@/i18n/paths";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { evidenceMetadata } from "@/lib/evidence-metadata";
 import { site, siteUrl } from "@/lib/site";
+import { themeColors } from "@/lib/theme-colors";
 import {
   fillTemplate,
   getPortfolio,
@@ -40,7 +37,7 @@ export function clipDescription(
 export function shareImage(locale: AppLocale, slug?: ProjectSlug) {
   const { shareImage: alt } = getSeoMessages(locale);
   return {
-    url: shareImagePath(locale, slug),
+    url: shareImagePath(slug),
     ...SHARE_IMAGE_SIZE,
     type: SHARE_IMAGE_TYPE,
     alt: slug
@@ -114,9 +111,11 @@ export function siteMetadata(locale: AppLocale): Metadata {
       images: [image],
     },
     manifest: getLocalizedPath(locale, "/manifest.webmanifest"),
-    // `src/app/favicon.ico` is added by its file convention.
+    // The .ico answers the request browsers make without being asked; the
+    // SVG is what modern browsers pick.
     icons: {
       icon: [
+        { url: "/favicon.ico", sizes: "32x32" },
         { url: "/favicon.svg", type: "image/svg+xml" },
         { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
       ],
@@ -170,26 +169,16 @@ export function notFoundMetadata(locale: AppLocale): Metadata {
 }
 
 /**
- * Both `theme-color` entries carry the colour of the default theme, because a
- * first visit renders that theme in either OS colour scheme. The theme-colour
- * sync in `@/components/seo/theme-color-sync` follows the reader's choice.
+ * One `theme-color` per OS colour scheme. Both carry the colour of the
+ * default theme, because a first visit renders that theme in either scheme;
+ * the theme provider rewrites them when the reader switches the theme.
  */
 export const siteViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "dark light",
-  themeColor: [
-    {
-      media: "(prefers-color-scheme: dark)",
-      color: site.themeColors[site.defaultTheme],
-    },
-    {
-      media: "(prefers-color-scheme: light)",
-      color: site.themeColors[site.defaultTheme],
-    },
-  ],
+  themeColor: (["dark", "light"] as const).map((scheme) => ({
+    media: `(prefers-color-scheme: ${scheme})`,
+    color: themeColors[site.defaultTheme],
+  })),
 };
-
-export function caseStudyPathname(slug: ProjectSlug): string {
-  return projectPath(slug);
-}

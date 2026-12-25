@@ -4,10 +4,12 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { themeColors } from "@/lib/theme-colors";
 
 export type Theme = "dark" | "light";
 
@@ -35,9 +37,22 @@ function getServerThemeSnapshot(): Theme {
   return "dark";
 }
 
+/**
+ * The browser chrome follows the page, not the OS: both `theme-color`
+ * entries (one per colour scheme) take the colour of the active theme.
+ */
+function syncThemeColor(theme: Theme) {
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((meta) => {
+      meta.content = themeColors[theme];
+    });
+}
+
 function commitTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
+  syncThemeColor(theme);
   try {
     window.localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -75,6 +90,10 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     getThemeSnapshot,
     getServerThemeSnapshot,
   );
+
+  // A stored light theme is applied by the inline script before the metadata
+  // exists, so the entries are aligned once the page has hydrated.
+  useEffect(() => syncThemeColor(theme), [theme]);
 
   const setTheme = useCallback((nextTheme: Theme) => {
     applyTheme(nextTheme);

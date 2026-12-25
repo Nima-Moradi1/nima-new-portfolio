@@ -1,4 +1,5 @@
 import { routing, type AppLocale } from "@/i18n/routing";
+import { defaultTheme, themeColors } from "@/lib/theme-colors";
 
 const deploymentHost =
   process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
@@ -39,19 +40,23 @@ export const site = {
   location: { locality: "Tehran", countryCode: "IR" },
   /** Square portrait used for the Person entity. */
   portrait: { path: "/assets/nima-moradirad-portrait.webp", size: 640 },
+  /** Page background of each theme and the theme of a first visit. */
+  themeColors,
+  defaultTheme,
   /**
-   * Page background of each theme, mirrored from `--ink` in globals.css.
-   * `defaultTheme` is what a first visit renders in either OS colour scheme.
+   * Brand tokens for generated images (share cards, icons), mirrored from
+   * globals.css. The two line colours are the translucent `--line` and
+   * `--line-strong` flattened onto `--ink`, because the image renderer draws
+   * on an opaque canvas.
    */
-  themeColors: { dark: "#090b0a", light: "#f2f4ef" },
-  defaultTheme: "dark",
-  /** Brand tokens for generated images (share cards, icons). */
   brand: {
     ink: "#090b0a",
-    surface: "#151a17",
+    surface: "#151915",
     paper: "#f1f4ec",
-    muted: "#a9b0a5",
-    line: "#2a302c",
+    muted: "#9ba399",
+    mutedBright: "#c9cec6",
+    line: "#292c2a",
+    lineStrong: "#454846",
     signal: "#b8ff45",
   },
 } as const satisfies {
@@ -59,5 +64,3 @@ export const site = {
   spokenLanguages: readonly AppLocale[];
   [key: string]: unknown;
 };
-
-export type SiteTheme = keyof typeof site.themeColors;

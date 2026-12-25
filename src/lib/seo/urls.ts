@@ -31,15 +31,19 @@ export function absoluteLanguageUrls(pathname = "/"): Record<string, string> {
 }
 
 /**
- * Path of a generated share card. The image routes sit under the `[locale]`
- * segment and the proxy does not rewrite them, so the default locale needs
- * its prefix here even though pages do not carry it.
+ * Path of a generated share card. The cards are set in Latin from the English
+ * catalog, so every locale of a page shares one file; the `.png` suffix keeps
+ * the path out of the locale router.
  */
-export function shareImagePath(locale: AppLocale, slug?: ProjectSlug): string {
-  return slug
-    ? `/${locale}${projectPath(slug)}/opengraph-image`
-    : `/${locale}/opengraph-image`;
+export const HOME_SHARE_CARD = "home";
+
+export function shareImagePath(slug?: ProjectSlug): string {
+  return `/og/${slug ?? HOME_SHARE_CARD}.png`;
 }
+
+export const shareImageFiles = [HOME_SHARE_CARD, ...projectSlugs].map(
+  (card) => `${card}.png`,
+);
 
 /** Markdown mirror of a case study, for assistants: `/projects/<slug>.md`. */
 export function markdownMirrorPath(slug: ProjectSlug): string {

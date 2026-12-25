@@ -1,8 +1,5 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { findCaseStudy, type ProjectSlug } from "@/content/project-evidence";
-import { routing } from "@/i18n/routing";
 import { site } from "@/lib/site";
 import { getPortfolio, getProjectStatusLabel, plainText } from "./catalog";
 import { getSiteFacts } from "./facts";
@@ -10,34 +7,14 @@ import { SHARE_IMAGE_SIZE } from "./metadata";
 
 /**
  * Share cards (Open Graph and Twitter), 1200x630. The renderer cannot shape
- * Persian, so every card is set in Latin from the English catalog, whatever
- * the locale of the page that links to it.
+ * Persian, so every card is set in Latin from the English catalog and all
+ * locales of a page share one file. The typeface is the Geist Regular that
+ * `next/og` bundles, so no font file is added to the repository; hierarchy
+ * comes from size and colour, not from weight.
  */
 
 const CARD_LOCALE = "en";
 const { brand } = site;
-
-const fontFiles = [
-  { file: "Geist-Regular.woff", name: "Geist", weight: 400 },
-  { file: "Geist-SemiBold.woff", name: "Geist", weight: 600 },
-  { file: "GeistMono-Medium.woff", name: "Geist Mono", weight: 500 },
-] as const;
-
-async function loadFonts() {
-  return Promise.all(
-    fontFiles.map(async ({ file, name, weight }) => ({
-      name,
-      weight,
-      style: "normal" as const,
-      data: await readFile(join(process.cwd(), "src/assets/fonts/og", file)),
-    })),
-  );
-}
-
-/** The image routes are prerendered once per locale at build time. */
-export function shareImageStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
-}
 
 /** Plain text for the card: no emphasis markers, no en dashes. */
 const cardText = (value: string) => plainText(value).replaceAll("–", "-");
@@ -72,7 +49,6 @@ function Card({
         padding: 72,
         background: brand.ink,
         color: brand.paper,
-        fontFamily: "Geist",
       }}
     >
       <div
@@ -90,9 +66,8 @@ function Card({
           </svg>
           <div
             style={{
-              fontFamily: "Geist Mono",
               fontSize: 22,
-              letterSpacing: 2,
+              letterSpacing: 3,
               textTransform: "uppercase",
               color: brand.mutedBright,
             }}
@@ -130,7 +105,6 @@ function Card({
         <div
           style={{
             fontSize: titleSize,
-            fontWeight: 600,
             lineHeight: 1.04,
             letterSpacing: -titleSize * 0.035,
           }}
@@ -169,8 +143,8 @@ function Card({
           justifyContent: "space-between",
           paddingTop: 28,
           borderTop: `2px solid ${brand.line}`,
-          fontFamily: "Geist Mono",
           fontSize: 22,
+          letterSpacing: 1,
           color: brand.mutedBright,
         }}
       >
@@ -181,11 +155,8 @@ function Card({
   );
 }
 
-async function render(props: CardProps) {
-  return new ImageResponse(<Card {...props} />, {
-    ...SHARE_IMAGE_SIZE,
-    fonts: await loadFonts(),
-  });
+function render(props: CardProps) {
+  return new ImageResponse(<Card {...props} />, SHARE_IMAGE_SIZE);
 }
 
 export function homeShareImage() {
@@ -204,7 +175,7 @@ export function homeShareImage() {
 export function caseStudyShareImage(slug: ProjectSlug) {
   const facts = getSiteFacts(CARD_LOCALE);
   const project = findCaseStudy(getPortfolio(CARD_LOCALE).projects, slug);
-  const roleLine = [project.role, project.period].filter(Boolean).join(" · ");
+  const roleLine = [project.role, project.period].filter(Boolean).join(", ");
   return render({
     label: "Case study",
     title: project.title,
@@ -212,6 +183,6 @@ export function caseStudyShareImage(slug: ProjectSlug) {
     subtitle: cardText(roleLine || project.category),
     detail: roleLine ? cardText(project.category) : undefined,
     badge: getProjectStatusLabel(CARD_LOCALE, project),
-    footer: `${facts.name} · ${facts.role}`,
+    footer: `${facts.name}, ${facts.role}`,
   });
 }
