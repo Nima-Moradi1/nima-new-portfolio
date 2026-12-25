@@ -1,1 +1,25 @@
-{}
+{
+  "caseStudy": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "work": "Work",
+    "facts": "Project facts",
+    "role": "Role",
+    "period": "Period",
+    "category": "Category",
+    "onThisPage": "On this page",
+    "pager": "More case studies",
+    "previous": "Previous project",
+    "next": "Next project",
+    "withheld": {
+      "confidential": "Screenshots are withheld while this product is confidential, so the cover is an architecture diagram.",
+      "internal": "Screenshots are withheld because this platform is internal, so the cover is an architecture diagram.",
+      "pre-release": "Screenshots are withheld until the product is released, so the cover is a diagram."
+    }
+  },
+  "resume": {
+    "pageCount": "Page 1 of 2",
+    "file": "File name",
+    "format": "PDF, 2 pages"
+  }
+}

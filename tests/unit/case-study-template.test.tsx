@@ -88,10 +88,18 @@ describe("case-study template", () => {
       expect(targets.length).toBeGreaterThanOrEqual(model.sections.length);
       for (const target of targets) {
         expect(target).toMatch(/^#[a-z0-9-]+$/);
+        // The anchor is the whole section, so the section spy can tell which
+        // one is being read; its heading is the first thing in it.
         expect(
-          container.querySelector(`h2[id="${target.slice(1)}"]`),
+          container.querySelector(`section[id="${target.slice(1)}"] > h2`),
           `${slug} ${target}`,
         ).not.toBeNull();
+      }
+      // Every link opts in to the shared section spy with its own target.
+      for (const link of within(contents).getAllByRole("link")) {
+        expect(link.getAttribute("href")).toBe(
+          `#${link.getAttribute("data-section-link")}`,
+        );
       }
       const ids = [...container.querySelectorAll("[id]")].map(({ id }) => id);
       expect(new Set(ids).size).toBe(ids.length);
@@ -146,8 +154,24 @@ describe("case-study template", () => {
     const { container } = renderCaseStudy("moradi-gallery");
 
     expect(container.querySelectorAll("dl dt")).toHaveLength(2);
-    expect(container.querySelector("dl time")).toBeNull();
+    expect(container.querySelector("time")).toBeNull();
   });
+
+  it.each(locales)(
+    "puts the role and a dated period under the title in %s",
+    (locale) => {
+      const { container, project } = renderCaseStudy("boof", locale);
+      const roleLine = container.querySelector("header h1 + p");
+
+      expect(roleLine?.textContent).toBe(
+        `${project.role} ${project.period}`,
+      );
+      expect(roleLine?.querySelector("time")).toHaveAttribute(
+        "datetime",
+        "2026-12",
+      );
+    },
+  );
 
   it.each(locales)(
     "marks restricted work in %s with one neutral badge and one sentence",
@@ -256,7 +280,6 @@ describe("inner-page styles", () => {
   const root = resolve(__dirname, "../..");
   const sources = [
     "src/components/projects/evidence-case-study.module.css",
-    "src/components/projects/project-badge.module.css",
     "src/components/projects/project-status.module.css",
     "src/components/ui/resume-dialog.module.css",
     "src/app/route-state.class-names.ts",

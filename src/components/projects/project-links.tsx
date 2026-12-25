@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { ProjectItem } from "@/types/portfolio";
 
@@ -7,6 +8,12 @@ type ProjectLinksProps = {
   project: Pick<ProjectItem, "title" | "href" | "links">;
   /** Cards also link to the case study; the case study itself does not. */
   includeCaseStudy?: boolean;
+  /**
+   * `links` (default) renders text links styled by the caller. `buttons`
+   * renders the case-study actions: the first destination as the one primary
+   * button of the page, the others as outline buttons.
+   */
+  appearance?: "links" | "buttons";
   className?: string;
   linkClassName?: string;
 };
@@ -19,6 +26,7 @@ type ProjectLinksProps = {
 export function ProjectLinks({
   project,
   includeCaseStudy = false,
+  appearance = "links",
   className,
   linkClassName,
 }: ProjectLinksProps) {
@@ -26,6 +34,7 @@ export function ProjectLinks({
   const a11y = useTranslations("A11y");
   const caseStudyHref = includeCaseStudy ? project.href : undefined;
   if (!caseStudyHref && project.links.length === 0) return null;
+  const asButtons = appearance === "buttons";
 
   return (
     <ul className={className} aria-label={`${t("links")}: ${project.title}`}>
@@ -40,10 +49,10 @@ export function ProjectLinks({
           </Link>
         </li>
       ) : null}
-      {project.links.map((link) => (
-        <li key={link.id}>
+      {project.links.map((link, index) => {
+        const anchor = (
           <a
-            className={linkClassName}
+            className={asButtons ? undefined : linkClassName}
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -56,8 +65,23 @@ export function ProjectLinks({
               className="rtl:-scale-x-100"
             />
           </a>
-        </li>
-      ))}
+        );
+        return (
+          <li key={link.id}>
+            {asButtons ? (
+              <Button
+                asChild
+                variant={index === 0 ? "default" : "outline"}
+                className={linkClassName}
+              >
+                {anchor}
+              </Button>
+            ) : (
+              anchor
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
