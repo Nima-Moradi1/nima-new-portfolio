@@ -134,6 +134,8 @@ html[dir="rtl"] {
 html[lang="fa"] {
   --font-body: var(--font-iran-yekan);
   --font-label: var(--font-iran-yekan);
+  /* Persian letterforms need one more pixel at the smallest step. */
+  --text-micro: 0.8125rem;
   --weight-display: 700;
   --leading-display: 1.32;
   --leading-heading: 1.42;
@@ -261,7 +263,7 @@ html[lang="fa"] {
     /* The single gradient of the site: a faint glow behind the hero. */
     background:
       radial-gradient(
-        circle at 82% 8%,
+        circle at 82% 9rem,
         color-mix(in srgb, var(--signal) 8%, transparent),
         transparent 29rem
       ),
@@ -277,7 +279,7 @@ html[lang="fa"] {
   html[dir="rtl"] body {
     background:
       radial-gradient(
-        circle at 18% 8%,
+        circle at 18% 9rem,
         color-mix(in srgb, var(--signal) 8%, transparent),
         transparent 29rem
       ),
@@ -460,6 +462,63 @@ html[lang="fa"] .font-mono {
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/*
+ * Inline action link ("Read case study: Hesabo"). Links are the only coloured
+ * inline text on the site. At rest a hairline marks the link; on hover a
+ * signal line draws over it from the inline-start edge and the arrow nudges
+ * along the reading direction. Both mirror in RTL through the tokens.
+ */
+@layer components {
+  .text-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    color: var(--signal-soft);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    line-height: 1.35;
+  }
+
+  .text-link::before,
+  .text-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0.5625rem;
+    height: 1px;
+  }
+
+  .text-link::before {
+    background: var(--line-strong);
+  }
+
+  .text-link::after {
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: var(--inline-start) center;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .text-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .text-link > svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    transform: scaleX(var(--directional-icon-scale));
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .text-link:hover > svg {
+    transform: translateX(var(--inline-nudge))
+      scaleX(var(--directional-icon-scale));
   }
 }
 
