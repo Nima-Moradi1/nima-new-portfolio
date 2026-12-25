@@ -191,7 +191,7 @@ export function buildGlowGeometry(): BufferGeometry {
       halfWidth: CASE_WIDTH / 2 + HALO_MARGIN,
       halfDepth: CASE_DEPTH / 2 + HALO_MARGIN,
       uv: [0, 0, 1, 1],
-      level: 0.3,
+      level: 0.45,
     },
     positions,
     uvs,

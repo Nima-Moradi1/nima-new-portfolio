@@ -131,8 +131,9 @@ export function createCapMaterials(base: MeshStandardMaterial, legend: Texture):
   };
   const material = base.clone();
   material.name = "studio-keycaps";
-  // Matte PBT: a soft sheen at grazing angles, no gloss.
-  material.roughness = 0.58;
+  // Matte PBT. Rougher than it sounds: the lamp sits opposite the camera,
+  // and anything glossier turns the dark caps into copper mirrors at night.
+  material.roughness = 0.84;
   material.onBeforeCompile = (shader) => patchCaps(shader, uniforms);
   material.customProgramCacheKey = () => "studio-keycaps";
   const depth = new MeshDepthMaterial({ depthPacking: RGBADepthPacking });
@@ -210,7 +211,7 @@ export function createGlowMaterial(): GlowMaterial {
 }
 
 /** Light that leaks between the caps, relative to a lit legend. */
-const GLOW_LEVEL = 0.42;
+const GLOW_LEVEL = 0.16;
 
 /** Retint the keyboard from the blended palette; returns the backlight. */
 export function applyKeyboardPalette(
