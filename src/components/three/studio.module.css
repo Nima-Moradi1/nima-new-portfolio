@@ -1,0 +1,91 @@
+/*
+ * Used by: src/components/three/hero-studio.tsx,
+ *          src/components/three/interactive-studio.tsx
+ * Reason: Styles elements Tailwind classes cannot reach or express: the
+ * wrapper divs and the canvas that React Three Fiber generates, the inline
+ * `touch-action` that OrbitControls writes, the two theme-specific stills
+ * that are swapped by the `data-theme` attribute on <html>, and the
+ * still-to-canvas hand-over that depends on parent state.
+ * Third-party dependency: @react-three/fiber, @react-three/drei
+ */
+
+/*
+ * The panel is square at every size: the studio (monitor, typist, chair,
+ * from the floor to the lamp) is about as wide as it is tall, so a square
+ * shows it largest. The stills are square too, and the scene camera keeps a
+ * fixed field of view, so the still and the live canvas always line up.
+ */
+.viewport {
+  aspect-ratio: 1 / 1;
+  background: var(--ink-soft);
+}
+
+/* next/image `fill` needs a positioned parent. */
+.stillFrame {
+  position: absolute;
+  inset: 0;
+}
+
+.still {
+  object-fit: cover;
+  object-position: center;
+}
+
+/*
+ * Only the still of the active theme is displayed, so the other one is
+ * never requested (both are lazy). The dark still is the default because
+ * the server renders the dark theme.
+ */
+.stillLight {
+  display: none;
+}
+
+:global(html[data-theme="light"]) .stillDark {
+  display: none;
+}
+
+:global(html[data-theme="light"]) .stillLight {
+  display: block;
+}
+
+.interactive {
+  position: absolute;
+  inset: 0;
+}
+
+/*
+ * The canvas fades in over the still, and the still is taken out of
+ * painting only after that, so the background never shows through during
+ * the hand-over and nothing is painted under the live canvas afterwards.
+ */
+.interactive canvas {
+  direction: ltr;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.viewport[data-live="true"] .interactive canvas {
+  opacity: 1;
+}
+
+.viewport[data-live="true"] .still {
+  visibility: hidden;
+  transition: visibility 0s linear 260ms;
+}
+
+/*
+ * OrbitControls sets `touch-action: none` inline on the element it listens
+ * on, which would trap vertical page scrolling on phones. The scene only
+ * rotates horizontally by touch, so vertical pans stay with the page.
+ */
+.interactive div,
+.interactive canvas {
+  touch-action: pan-y !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive canvas,
+  .viewport[data-live="true"] .still {
+    transition: none;
+  }
+}

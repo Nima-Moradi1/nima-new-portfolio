@@ -1,1 +1,8 @@
-{}
+{
+  "controls": "Steuerung der 3D-Szene",
+  "lamp": "Schreibtischlampe",
+  "lampOnHint": "Lampe ausschalten und zum hellen Design wechseln",
+  "lampOffHint": "Lampe einschalten und zum dunklen Design wechseln",
+  "openResume": "Lebenslauf öffnen",
+  "hint": "Zum Umsehen ziehen. Die Lampe wechselt das Design, und das Blatt auf dem Schreibtisch öffnet meinen Lebenslauf."
+}

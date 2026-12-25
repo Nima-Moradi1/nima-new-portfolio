@@ -1,79 +1,94 @@
 "use client";
 
+/**
+ * The live part of the hero studio: the WebGL canvas plus its DOM controls.
+ * HeroStudio loads this module (and with it three.js) only after the visitor
+ * presses "Explore 3D".
+ */
+
 import { useInView, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { useTranslations } from "next-intl";
-import { DeskScene } from "./desk-scene";
-import { useWebGLSupport } from "@/hooks/use-webgl-support";
 import { useTheme } from "@/components/theme/theme-provider";
-import { usePortfolio } from "@/content/use-portfolio";
 import { ResumeDialog } from "@/components/ui/resume-dialog";
-import styles from "./optional-studio.module.css";
+import { usePortfolio } from "@/content/use-portfolio";
+import { useWebGLSupport } from "@/hooks/use-webgl-support";
+import { StudioCanvas } from "./scene/studio-canvas";
+import { StudioControls } from "./studio-controls";
+import styles from "./studio.module.css";
+
+/** The owner's portrait, shown in the wall frame. */
+const PORTRAIT_URL = "/assets/nima-moradirad.jpg";
+
+type InteractiveStudioProps = {
+  /** The first complete frame is on screen. */
+  onReady: () => void;
+  /** WebGL is not available on this device. */
+  onUnavailable: () => void;
+};
 
 export function InteractiveStudio({
   onReady,
   onUnavailable,
-}: {
-  onReady: () => void;
-  onUnavailable: () => void;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const active = useInView(ref);
+}: InteractiveStudioProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const active = useInView(root);
   const supported = useWebGLSupport();
   const reducedMotion = useReducedMotion() ?? false;
   const { theme, toggleTheme } = useTheme();
-  const portfolio = usePortfolio();
-  const t = useTranslations("Employer");
-  const studio = useTranslations("Studio");
+  const { identity } = usePortfolio();
+  const [live, setLive] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [rotation, setRotation] = useState(0);
-  const openResume = useCallback(() => setResumeOpen(true), []);
+
   useEffect(() => {
     if (supported === false) onUnavailable();
   }, [supported, onUnavailable]);
+
+  const handleReady = useCallback(() => {
+    setLive(true);
+    onReady();
+  }, [onReady]);
+  const openResume = useCallback(() => setResumeOpen(true), []);
+  const closeResume = useCallback(() => setResumeOpen(false), []);
+  const rotate = useCallback(
+    (direction: -1 | 1) => setRotation((value) => value + direction),
+    [],
+  );
+  const openAbout = useCallback(() => {
+    document.getElementById("about")?.scrollIntoView({
+      behavior: reducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }, [reducedMotion]);
+
+  if (!supported) return null;
+
   return (
-    <div ref={ref} className={styles.interactive}>
-      {supported === true ? (
-        <DeskScene
-          active={active}
-          theme={theme}
-          reducedMotion={reducedMotion}
-          pullLabel={studio("pull")}
-          onToggleTheme={toggleTheme}
+    <div ref={root} className={styles.interactive}>
+      <StudioCanvas
+        theme={theme}
+        reducedMotion={reducedMotion}
+        active={active}
+        rotation={rotation}
+        resumePreview={identity.resumePreview}
+        portrait={PORTRAIT_URL}
+        onReady={handleReady}
+        onToggleTheme={toggleTheme}
+        onOpenResume={openResume}
+        onOpenAbout={openAbout}
+      />
+      {live ? (
+        <StudioControls
+          lampOn={theme === "dark"}
+          onRotate={rotate}
+          onToggleLamp={toggleTheme}
           onOpenResume={openResume}
-          onReady={onReady}
-          rotation={rotation}
         />
-      ) : supported === false ? (
-        <p className={styles.error} role="status">
-          {t("sceneUnavailable")}
-        </p>
-      ) : null}
-      {supported ? (
-        <div className={styles.rotation}>
-          <Button
-            size="icon"
-            variant="outline"
-            aria-label={t("rotateLeft")}
-            onClick={() => setRotation((r) => r - 1)}
-          >
-            ↶
-          </Button>
-          <Button
-            size="icon"
-            variant="outline"
-            aria-label={t("rotateRight")}
-            onClick={() => setRotation((r) => r + 1)}
-          >
-            ↷
-          </Button>
-        </div>
       ) : null}
       <ResumeDialog
         open={resumeOpen}
-        onClose={() => setResumeOpen(false)}
-        resumeUrl={portfolio.identity.resumeUrl}
+        resumeUrl={identity.resumeUrl}
+        onClose={closeResume}
       />
     </div>
   );
