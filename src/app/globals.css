@@ -1,29 +1,5 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "IRANYekanX";
-  src: url("/fonts/iran-yekan/IRANYekanX-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IRANYekanX";
-  src: url("/fonts/iran-yekan/IRANYekanX-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IRANYekanX";
-  src: url("/fonts/iran-yekan/IRANYekanX-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 /*
  * THE DESIGN TOKENS. DESIGN_SYSTEM.md documents every name in this block.
  * Components read these names only: no literal colour, radius, shadow,
@@ -108,7 +84,11 @@
   --font-body:
     var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-label: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
-  --font-iran-yekan: "IRANYekanX", Tahoma, Arial, sans-serif;
+  /*
+   * --font-iran-yekan (IRANYekanX and its metric-adjusted fallback) is set on
+   * <html> by next/font in src/app/[locale]/layout.tsx. It must not be
+   * declared here: :root and the font class have the same specificity.
+   */
   /* Older class maps still read this alias for the Persian family. */
   --font-vazirmatn: var(--font-iran-yekan);
 }

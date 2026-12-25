@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { getLocaleDirection, routing } from "@/i18n/routing";
+import { fontPreloadUrls } from "@/lib/seo/font-preload";
 import { siteMetadata, siteViewport } from "@/lib/seo/metadata";
 import { site } from "@/lib/site";
 
@@ -18,6 +20,43 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+});
+
+/*
+ * IRANYekanX, the Persian face. next/font writes the three @font-face rules
+ * and a fallback face whose metrics are adjusted to match, so the swap from
+ * the fallback does not move the layout. The stylesheet reads the family
+ * through --font-iran-yekan in every locale (Persian words also appear on the
+ * English and German pages), so the class is always set.
+ *
+ * preload is off on purpose: next/font decides preloading per layout file,
+ * not per locale, so turning it on would make the English and German pages
+ * download Persian font files they barely use. The Persian pages get their
+ * own preload links from `fontPreloadUrls` below.
+ */
+const iranYekan = localFont({
+  src: [
+    {
+      path: "../../assets/fonts/iran-yekan/IRANYekanX-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../assets/fonts/iran-yekan/IRANYekanX-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../assets/fonts/iran-yekan/IRANYekanX-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-iran-yekan",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: "Arial",
+  fallback: ["Tahoma", "Arial", "sans-serif"],
 });
 
 const themeInitScript = `(() => {
@@ -80,10 +119,22 @@ export default async function LocaleLayout({
       // root element opts in with this attribute.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${iranYekan.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {fontPreloadUrls(locale).map((href) => (
+          <link
+            key={href}
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href={href}
+            // Font requests are anonymous CORS requests even on the same
+            // origin; without this the preloaded file is fetched twice.
+            crossOrigin="anonymous"
+          />
+        ))}
       </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
