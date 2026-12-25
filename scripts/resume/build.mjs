@@ -86,6 +86,12 @@ const page = await browser.newPage();
 await page.goto(pathToFileURL(join(here, "resume.html")).href);
 await page.evaluate(() => document.fonts.ready);
 
+// The preview image is shown on the website, where the phone number must not
+// appear. RESUME_PREVIEW=1 prints the same document without the phone link.
+if (process.env.RESUME_PREVIEW === "1") {
+  await page.addStyleTag({ content: '.contact a[href^="tel:"] { display: none; }' });
+}
+
 // A line that breaks after a hard hyphen ("cross-" / "platform") is extracted by
 // PDF text tools as one word ("crossplatform"), which is what an applicant
 // tracking system then indexes. Keep every hyphenated compound on one line.

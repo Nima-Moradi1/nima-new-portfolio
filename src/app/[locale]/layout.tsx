@@ -8,7 +8,6 @@ import {
 } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { ContactDialogProvider } from "@/components/contact/contact-dialog";
 import { materializePortfolio } from "@/content/portfolio";
 import { getLocaleDirection, routing } from "@/i18n/routing";
 import { getLanguagePaths, getLocalizedPath } from "@/i18n/paths";
@@ -162,7 +161,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider>
-            <ContactDialogProvider>{children}</ContactDialogProvider>
+            {children}
           </ThemeProvider>
         </NextIntlClientProvider>
         <script

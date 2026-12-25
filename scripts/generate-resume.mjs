@@ -18,15 +18,21 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const pdf = join(root, "public/nima-moradirad-resume.pdf");
 const preview = join(root, "public/assets/nima-moradirad-resume-preview.webp");
-const run = (command, args) => execFileSync(command, args, { cwd: root, stdio: "inherit" });
+const run = (command, args, env = {}) =>
+  execFileSync(command, args, { cwd: root, stdio: "inherit", env: { ...process.env, ...env } });
+const build = join(root, "scripts/resume/build.mjs");
 
-run(process.execPath, [join(root, "scripts/resume/build.mjs"), pdf]);
+run(process.execPath, [build, pdf]);
 
 // Page 1 at 108 dpi is 893 x 1263 px, the size the dialog and the scene expect.
+// The preview is rendered from a second print without the phone number: the
+// number belongs in the downloadable PDF only, never in an image on the site.
 const scratch = mkdtempSync(join(tmpdir(), "resume-preview-"));
 try {
   const page = join(scratch, "page");
-  run("pdftoppm", ["-f", "1", "-l", "1", "-r", "108", "-png", "-singlefile", pdf, page]);
+  const withoutPhone = join(scratch, "preview.pdf");
+  run(process.execPath, [build, withoutPhone], { RESUME_PREVIEW: "1" });
+  run("pdftoppm", ["-f", "1", "-l", "1", "-r", "108", "-png", "-singlefile", withoutPhone, page]);
   run("cwebp", ["-quiet", "-q", "82", "-m", "6", `${page}.png`, "-o", preview]);
 } finally {
   rmSync(scratch, { recursive: true, force: true });
