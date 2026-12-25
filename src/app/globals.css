@@ -25,144 +25,12 @@
 }
 
 /*
- * Used by: src/components/theme/theme-provider.tsx and every semantic color
- * consumer through the tokens in this file.
- * Reason: Registering the room palette lets the browser interpolate the
- * document-wide dark/light theme transition instead of snapping colors.
+ * THE DESIGN TOKENS. DESIGN_SYSTEM.md documents every name in this block.
+ * Components read these names only: no literal colour, radius, shadow,
+ * duration or z-index anywhere else.
  */
-@property --ink {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #090b0a;
-}
-
-@property --ink-soft {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #111411;
-}
-
-@property --surface {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #151915;
-}
-
-@property --surface-lift {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #1b201b;
-}
-
-@property --paper {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #f1f4ec;
-}
-
-@property --muted {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #9ba399;
-}
-
-@property --muted-bright {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #c9cec6;
-}
-
-@property --line {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(241, 244, 236, 0.14);
-}
-
-@property --line-strong {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(241, 244, 236, 0.26);
-}
-
-@property --signal {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #b8ff45;
-}
-
-@property --signal-soft {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #ddff9f;
-}
-
-@property --book-grid {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(241, 244, 236, 0.035);
-}
-
-@property --book-glow {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(184, 255, 69, 0.09);
-}
-
-@property --floating-surface {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(17, 20, 17, 0.82);
-}
-
-@property --header-glass {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(9, 11, 10, 0.78);
-}
-
-@property --mobile-nav-bg {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(9, 11, 10, 0.98);
-}
-
-@property --signal-wash {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(184, 255, 69, 0.09);
-}
-
-@property --book-paper {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #e7e8dc;
-}
-
-@property --book-ink {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #171b14;
-}
-
-@property --book-muted {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #555d50;
-}
-
-@property --book-rule {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: rgba(23, 27, 20, 0.2);
-}
-
-@property --book-accent {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #477512;
-}
-
 :root {
+  /* Colour: ink surfaces, paper text and ONE accent family (signal). */
   --ink: #090b0a;
   --ink-soft: #111411;
   --surface: #151915;
@@ -174,71 +42,105 @@
   --line-strong: rgba(241, 244, 236, 0.26);
   --signal: #b8ff45;
   --signal-soft: #ddff9f;
-  --violet: #a98cff;
-  --coral: #ff7e67;
-  --error: #ff9b8b;
-  --warning: #efc785;
-  --success: #b8ff45;
-  --header-glass: rgba(9, 11, 10, 0.7);
-  --mobile-nav-bg: rgba(9, 11, 10, 0.97);
-  --floating-surface: rgba(17, 20, 17, 0.82);
   --signal-wash: rgba(184, 255, 69, 0.09);
-  --book-grid: rgba(241, 244, 236, 0.035);
-  --book-glow: rgba(184, 255, 69, 0.09);
-  --book-paper: #e7e8dc;
-  --book-ink: #171b14;
-  --book-muted: #555d50;
-  --book-rule: rgba(23, 27, 20, 0.2);
-  --book-accent: #477512;
-  --radius-compact: 0.6rem;
-  --radius-control: 1rem;
-  --radius-card: 1.6rem;
-  --radius-sm: var(--radius-compact);
-  --radius-md: var(--radius-control);
-  --radius-lg: var(--radius-card);
+  --error: #ff9b8b;
+  --header-glass: rgba(9, 11, 10, 0.78);
+  --floating-surface: rgba(17, 20, 17, 0.96);
+
+  /* Radius: three steps plus the pill. */
+  --radius-compact: 0.5rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
   --radius-pill: 999px;
-  --shadow-elevation: 0 24px 80px rgba(0, 0, 0, 0.22);
-  --shadow-soft: var(--shadow-elevation);
-  --duration-fast: 180ms;
-  --duration-base: 420ms;
+
+  /* Elevation: two shadows, both tinted to the ink hue. */
+  --shadow-menu: 0 0.75rem 2rem rgba(4, 7, 5, 0.34);
+  --shadow-dialog: 0 1.5rem 5rem rgba(4, 7, 5, 0.42);
+  --shadow-elevation: var(--shadow-dialog);
+
+  /* Type scale. Nothing on the site is smaller than --text-micro (12px). */
+  --text-display: clamp(2.5rem, 1.55rem + 3.9vw, 4.5rem);
+  --text-title: clamp(2rem, 1.45rem + 2.5vw, 3.25rem);
+  --text-heading: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-subheading: clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-micro: 0.75rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-display: 640;
+  --leading-display: 1.04;
+  --leading-heading: 1.16;
+  --leading-subheading: 1.3;
+  --leading-body: 1.6;
+  --tracking-display: -0.045em;
+  --tracking-heading: -0.03em;
+
+  /* Motion: three durations, one easing. */
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --header-height: 4.5rem;
-  --content-width: 92rem;
-  --gutter: clamp(1.25rem, 3vw, 3rem);
-  --theme-duration: 200ms;
+  --reveal-distance: 1.25rem;
+
+  /* Layers, lowest first. The progress bar lives inside the header. */
+  --z-progress: 1;
+  --z-header: 40;
+  --z-sheet: 50;
+  --z-menu: 160;
+  --z-dialog: 200;
+  --z-skip-link: 1000;
+
+  /* Layout. One page container and one gutter. */
+  --header-height: 3.75rem;
+  --content-width: 75rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-space: clamp(3.5rem, 7vw, 6.5rem);
+
+  /* Direction. RTL flips these so transforms mirror without overrides. */
   --directional-icon-scale: 1;
-  --inline-nudge: 0.16rem;
-  --signal-scan-start: -180%;
-  --signal-scan-end: 15%;
-  --underline-rest-origin: right;
-  --underline-active-origin: left;
-  --book-copy-shift: -50%;
-  --center-from-inline-start: -50%;
-  --skeleton-scan-end: -220%;
+  --inline-nudge: 0.2rem;
+  --inline-start: left;
+  --inline-end: right;
+
   --font-body:
     var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-label: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
   --font-iran-yekan: "IRANYekanX", Tahoma, Arial, sans-serif;
-  /* Keep existing localized component utilities on the same Persian family. */
+  /* Older class maps still read this alias for the Persian family. */
   --font-vazirmatn: var(--font-iran-yekan);
+}
+
+/* Named breakpoints: sm 40rem, md 48rem, lg 64rem, xl 80rem (mobile first). */
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 4rem;
+  }
 }
 
 html[dir="rtl"] {
   --directional-icon-scale: -1;
-  --inline-nudge: -0.16rem;
-  --signal-scan-start: 180%;
-  --signal-scan-end: -15%;
-  --underline-rest-origin: left;
-  --underline-active-origin: right;
-  --book-copy-shift: 50%;
-  --center-from-inline-start: 50%;
-  --skeleton-scan-end: 220%;
+  --inline-nudge: -0.2rem;
+  --inline-start: right;
+  --inline-end: left;
 }
 
+/*
+ * Persian sets its own rhythm through the same tokens, so every component
+ * that reads them gets the looser leading and loses the Latin tracking.
+ */
 html[lang="fa"] {
   --font-body: var(--font-iran-yekan);
   --font-label: var(--font-iran-yekan);
+  --weight-display: 700;
+  --leading-display: 1.32;
+  --leading-heading: 1.42;
+  --leading-subheading: 1.5;
+  --leading-body: 1.86;
+  --tracking-display: 0em;
+  --tracking-heading: 0em;
 }
 
 [data-theme="light"] {
@@ -253,27 +155,34 @@ html[lang="fa"] {
   --line-strong: rgba(23, 26, 21, 0.28);
   --signal: #3b650c;
   --signal-soft: #315b08;
-  --violet: #6948c8;
-  --coral: #bd4f3e;
+  --signal-wash: rgba(59, 101, 12, 0.09);
   --error: #a43c2b;
-  --warning: #805014;
-  --success: #477512;
-  --header-glass: rgba(214, 218, 195, 0.66);
-  --mobile-nav-bg: rgba(224, 225, 207, 0.94);
-  --floating-surface: rgba(250, 247, 238, 0.84);
-  --signal-wash: rgba(77, 122, 18, 0.09);
-  --book-grid: rgba(23, 26, 21, 0.045);
-  --book-glow: rgba(216, 151, 68, 0.15);
-  --book-paper: #fffdf2;
-  --book-ink: #1c2018;
-  --book-muted: #5a6053;
-  --book-rule: rgba(28, 32, 24, 0.2);
-  --book-accent: #477512;
-  --shadow-elevation: 0 24px 80px rgba(46, 38, 24, 0.14);
+  --header-glass: rgba(242, 244, 239, 0.8);
+  --floating-surface: rgba(250, 251, 248, 0.97);
+  --shadow-menu: 0 0.75rem 2rem rgba(38, 46, 32, 0.14);
+  --shadow-dialog: 0 1.5rem 5rem rgba(38, 46, 32, 0.18);
+}
+
+/*
+ * More contrast is asked for per theme. A single :root override would hand
+ * the light theme the dark values and erase its text and borders.
+ */
+@media (prefers-contrast: more) {
+  :root {
+    --muted: #c8cec4;
+    --line: rgba(241, 244, 236, 0.34);
+    --line-strong: rgba(241, 244, 236, 0.6);
+  }
+
+  [data-theme="light"] {
+    --muted: #3a4136;
+    --line: rgba(23, 26, 21, 0.4);
+    --line-strong: rgba(23, 26, 21, 0.68);
+  }
 }
 
 @theme inline {
-  /* shadcn/ui semantics resolve through the live room palette. */
+  /* shadcn/ui semantics resolve through the live palette. */
   --color-background: var(--ink);
   --color-foreground: var(--paper);
   --color-card: var(--surface);
@@ -290,108 +199,100 @@ html[lang="fa"] {
   --color-accent-foreground: var(--signal);
   --color-destructive: var(--error);
   --color-destructive-foreground: var(--ink);
-  --color-success: var(--success);
-  --color-success-foreground: var(--ink);
   --color-border: var(--line);
   --color-input: var(--line-strong);
   --color-ring: var(--signal);
 
-  /* Product semantics retain the atelier visual language without literals. */
   --color-background-soft: var(--ink-soft);
   --color-surface: var(--surface);
   --color-surface-lift: var(--surface-lift);
   --color-signal: var(--signal);
   --color-signal-soft: var(--signal-soft);
   --color-line-strong: var(--line-strong);
-  --color-brand-violet: var(--violet);
-  --color-brand-coral: var(--coral);
-  --color-header-glass: var(--header-glass);
-  --color-mobile-nav: var(--mobile-nav-bg);
+  --color-muted-bright: var(--muted-bright);
   --color-floating-surface: var(--floating-surface);
-  --color-book-paper: var(--book-paper);
-  --color-book-ink: var(--book-ink);
-  --color-book-muted: var(--book-muted);
-  --color-book-rule: var(--book-rule);
-  --color-book-accent: var(--book-accent);
 
+  /* Every Tailwind radius step lands on one of the three tokens. */
+  --radius-xs: var(--radius-compact);
   --radius-sm: var(--radius-compact);
   --radius-md: var(--radius-control);
   --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-card);
+  --radius-2xl: var(--radius-card);
+  --radius-3xl: var(--radius-card);
+  --radius-4xl: var(--radius-card);
   --radius-full: var(--radius-pill);
   --shadow-soft: var(--shadow-elevation);
   --ease-expressive: var(--ease-out);
   --container-content: var(--content-width);
-  --breakpoint-phone: 38rem;
-  --breakpoint-reader: 44rem;
-  --breakpoint-tablet: 54rem;
-  --breakpoint-desktop: 72rem;
-  --breakpoint-canvas: 87.5rem;
   --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
 
 /*
- * Used by: src/app/layout.tsx and all routes.
- * Reason: These are document-level theme, typography, selection, focus, and
- * bidirectional defaults; component-local utilities cannot own the root page.
+ * Document defaults. They sit in the base layer so a utility or a CSS Module
+ * can always override an element default.
  */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--ink);
-  color-scheme: dark;
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 1rem);
-}
-
-html[data-theme="light"] {
-  color-scheme: light;
-}
-
-body {
-  min-width: 20rem;
-  margin: 0;
-  overflow-x: clip;
-  background:
-    radial-gradient(
-      circle at 82% 8%,
-      color-mix(in srgb, var(--signal) 8%, transparent),
-      transparent 29rem
-    ),
-    var(--ink);
-  color: var(--paper);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.5;
-  text-rendering: optimizeLegibility;
-}
-
-html[dir="rtl"] body {
-  background:
-    radial-gradient(
-      circle at 18% 8%,
-      color-mix(in srgb, var(--signal) 8%, transparent),
-      transparent 29rem
-    ),
-    var(--ink);
-}
-
-html[data-theme="light"] body,
-html[dir="rtl"][data-theme="light"] body {
-  background: var(--ink);
-}
-
-body::selection,
-body *::selection {
-  background: var(--signal);
-  color: var(--ink);
-}
-
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* The ONE anchor offset: sections add no scroll margin of their own. */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body {
+    min-width: 20rem;
+    margin: 0;
+    overflow-x: clip;
+    /* The single gradient of the site: a faint glow behind the hero. */
+    background:
+      radial-gradient(
+        circle at 82% 8%,
+        color-mix(in srgb, var(--signal) 8%, transparent),
+        transparent 29rem
+      ),
+      var(--ink);
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: var(--leading-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[dir="rtl"] body {
+    background:
+      radial-gradient(
+        circle at 18% 8%,
+        color-mix(in srgb, var(--signal) 8%, transparent),
+        transparent 29rem
+      ),
+      var(--ink);
+  }
+
+  html[data-theme="light"] body {
+    background: var(--ink);
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--ink);
+  }
+
   a {
     color: inherit;
     text-decoration: none;
@@ -405,37 +306,46 @@ body *::selection {
   }
 
   button,
-  a {
+  a,
+  summary {
     -webkit-tap-highlight-color: transparent;
-  }
-
-  :is(button, a, input, textarea, summary):focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 4px;
+    touch-action: manipulation;
   }
 
   h1,
   h2,
   h3,
-  p {
-    margin-block: 0;
+  h4,
+  p,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
   }
 
   ul,
   ol {
     margin-block: 0;
     padding: 0;
+    list-style: none;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  strong {
+    font-weight: var(--weight-semibold);
   }
 
   [dir="auto"] {
-    unicode-bidi: plaintext;
-  }
-
-  input[type="email"],
-  input[type="url"],
-  input[type="tel"] {
-    direction: ltr;
-    text-align: left;
     unicode-bidi: plaintext;
   }
 
@@ -443,85 +353,58 @@ body *::selection {
     unicode-bidi: isolate;
   }
 
-  /*
-   * Used by: all localized text rendered beneath src/app/[locale]/layout.tsx.
-   * Reason: Language inheritance belongs to the document boundary. Component
-   * display sizing stays colocated in Tailwind class maps; this block only
-   * supplies Persian script defaults and German word-breaking behavior.
-   */
-  html[lang="fa"] body {
-    font-family: var(--font-body);
-    line-height: 1.72;
-    word-break: normal;
-  }
-
-  html[lang="fa"]
-    :where(
-      h1,
-      h2,
-      h3,
-      p,
-      a,
-      button,
-      label,
-      input,
-      textarea,
-      li,
-      span,
-      small,
-      strong,
-      figcaption
-    ):not([dir="ltr"]) {
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  html[lang="fa"]
-    :where(
-      h1,
-      h2,
-      h3,
-      p,
-      a,
-      button,
-      label,
-      input,
-      textarea,
-      li,
-      span,
-      small,
-      strong,
-      figcaption
-    ):not(:is(code, pre, kbd, samp, [dir="ltr"])) {
-    font-family: var(--font-iran-yekan);
-  }
-
-  html[lang="de"] :where(h1, h2, h3) {
+  html[lang="de"] :where(h1, h2, h3, h4) {
     hyphens: auto;
     overflow-wrap: break-word;
   }
 }
 
 /*
- * Persian needs a calmer text rhythm than the condensed Latin display system.
- * These overrides also cover utility-based technical labels and controls.
+ * Persian text. These stay outside the layers on purpose: they must win over
+ * a CSS Module that sets a Latin line-height or tracking on a heading.
  */
-html[lang="fa"] :is(h1, h2, h3) {
+html[lang="fa"]
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    a,
+    button,
+    label,
+    li,
+    span,
+    small,
+    strong,
+    dt,
+    dd,
+    summary,
+    figcaption
+  ):not(:is(code, pre, kbd, samp, [dir="ltr"])) {
   font-family: var(--font-iran-yekan);
-  font-weight: 700;
   letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang="fa"] :is(h1, h2, h3, h4) {
+  font-weight: 700;
 }
 
 html[lang="fa"] h1 {
-  line-height: 1.28;
+  line-height: var(--leading-display);
 }
 
 html[lang="fa"] h2 {
-  line-height: 1.34;
+  line-height: var(--leading-heading);
 }
 
-html[lang="fa"] h3 {
-  line-height: 1.42;
+html[lang="fa"] :is(h3, h4) {
+  line-height: var(--leading-subheading);
+}
+
+html[lang="fa"] :is(p, li, dd) {
+  line-height: var(--leading-body);
 }
 
 html[lang="fa"] .font-mono {
@@ -531,121 +414,169 @@ html[lang="fa"] .font-mono {
   text-transform: none;
 }
 
-html[lang="fa"] p {
-  line-height: 1.86;
+/*
+ * THE focus style: one 2px signal outline with an offset, on everything that
+ * takes keyboard focus. It is unlayered so no `outline-none` utility can
+ * remove it. A control clipped by its parent sets --focus-offset to a
+ * negative value instead of dropping the outline.
+ */
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: var(--focus-offset, 3px);
 }
 
-html[lang="fa"] .hero__actions {
-  margin-top: 1.15rem;
-  gap: 0.9rem;
-}
-
-html[lang="fa"] .magnetic-link {
-  min-height: 3.15rem;
-  padding-block: 0.72rem;
-  padding-inline: 1.2rem;
+/* Programmatic focus targets (skip-link target, dialogs) show no ring. */
+:is(main, [role="dialog"], [role="menu"]):focus-visible {
+  outline: none;
 }
 
 /*
- * Used by: src/components/motion/depth-scroll-controller.tsx and the Hero,
- * About, Experience, Projects, Capabilities, and Contact section components.
- * Reason: The controller writes shared runtime custom properties to ancestor
- * data attributes, so this cross-component transition cannot be expressed by
- * a single component's static utility list.
+ * Thin scrollbars from the tokens, on the page and on every inner scroller.
+ * Chromium and Safari take the pseudo-elements (6px pill thumb that brightens
+ * on hover); the standard properties are set only where those do not exist,
+ * because Chromium ignores the pseudo-elements once they are present.
  */
-[data-depth-section] {
-  --depth-opacity: 1;
-  --depth-scale: 1;
-  --depth-z: 0px;
-  --depth-y: 0px;
-  --depth-rotate-x: 0deg;
-  --depth-blur: 0px;
-  overflow-x: clip;
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-[data-depth-plane] {
-  transform-origin: 50% 50svh;
-  backface-visibility: hidden;
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
-[data-depth-section][data-depth-phase="entering"] [data-depth-plane],
-[data-depth-section][data-depth-phase="exiting"] [data-depth-plane] {
-  transform: perspective(72rem) translate3d(0, var(--depth-y), var(--depth-z))
-    rotateX(var(--depth-rotate-x)) scale(var(--depth-scale));
-  opacity: var(--depth-opacity);
-  filter: blur(var(--depth-blur));
-  will-change: transform, opacity, filter;
+::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
 }
 
-[data-depth-section][data-depth-phase="settled"] [data-depth-plane],
-[data-depth-section][data-depth-phase="dormant"] [data-depth-plane] {
-  transform: none;
-  opacity: 1;
-  filter: none;
-  will-change: auto;
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--muted);
 }
 
-.depth-portal {
-  --depth-portal-strength: 0;
-  position: fixed;
-  z-index: 24;
-  inset: 0;
-  transform: scale(calc(1.08 - var(--depth-portal-strength) * 0.08));
-  background:
-    repeating-radial-gradient(
-      ellipse at center,
-      transparent 0 8%,
-      color-mix(in srgb, var(--signal) 7%, transparent) 8.3% 8.65%,
-      transparent 9% 15%
-    ),
-    radial-gradient(
-      ellipse at center,
-      transparent 34%,
-      color-mix(in srgb, var(--ink) 76%, transparent) 100%
-    );
-  opacity: calc(var(--depth-portal-strength) * 0.62);
-  mask-image: radial-gradient(ellipse at center, black, transparent 78%);
-  pointer-events: none;
-  transition: opacity 80ms linear;
-}
-
-/*
- * Used by: src/app/route-state.class-names.ts,
- * src/components/sections/hero-section.class-names.ts and
- * src/components/three/hero-studio.class-names.ts.
- * Reason: This is one intentionally shared status-signal motion primitive.
- */
-@keyframes status-pulse {
-  0% {
-    transform: scale(0.7);
-    opacity: 0.8;
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
   }
+}
 
-  75%,
-  100% {
-    transform: scale(1.8);
+/*
+ * Used by: src/components/ui/sheet.tsx.
+ * Reason: Radix waits for an exit animation before it unmounts a sheet, and
+ * utilities cannot declare keyframes. A side sets --sheet-x or --sheet-y.
+ */
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--sheet-x, 0), var(--sheet-y, 0));
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translate(var(--sheet-x, 0), var(--sheet-y, 0));
+  }
+}
+
+@keyframes overlay-in {
+  from {
     opacity: 0;
   }
 }
 
-@media (max-width: 54rem) {
-  :root {
-    --header-height: 4.5rem;
+@keyframes overlay-out {
+  to {
+    opacity: 0;
   }
 }
 
-@media (prefers-contrast: more) {
-  :root {
-    --muted: #c8cec4;
-    --line: rgba(255, 255, 255, 0.34);
-    --line-strong: rgba(255, 255, 255, 0.6);
+/* The one skip link. Every page renders <a class="skip-link">. */
+.skip-link {
+  position: fixed;
+  z-index: var(--z-skip-link);
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border-radius: var(--radius-pill);
+  background: var(--signal);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/*
+ * SCROLL REVEALS. Put data-reveal on an element (and --reveal-index on it for
+ * a stagger). Without JavaScript and under reduced motion nothing here
+ * applies, so the content is simply visible.
+ *
+ * Browsers with view timelines run the reveal from CSS alone. The others get
+ * the same motion from one IntersectionObserver (src/lib/reveal.ts), which
+ * sets data-reveal-io on <html> only after it has marked what is already on
+ * screen, so nothing visible ever flashes away.
+ */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      --reveal-offset: calc(var(--reveal-index, 0) * 1.25rem);
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry var(--reveal-offset)
+        entry calc(7rem + var(--reveal-offset));
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    html[data-reveal-io] [data-reveal] {
+      opacity: 0;
+      transform: translateY(var(--reveal-distance));
+      transition:
+        opacity var(--duration-slow) var(--ease-out),
+        transform var(--duration-slow) var(--ease-out);
+      transition-delay: calc(var(--reveal-index, 0) * 70ms);
+    }
+
+    html[data-reveal-io] [data-reveal][data-revealed] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Theme switch: the browser cross-fades two snapshots of the page. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--duration-base);
+    animation-timing-function: var(--ease-out);
   }
 }
 
 /*
- * Used by: all animated components and the depth-scroll controller.
- * Reason: Reduced-motion is a document-level accessibility contract and must
- * also cover future animations that do not yet have a local utility override.
+ * Reduced motion is a document-level contract. It also covers animations a
+ * component adds later without a local override.
  */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -661,37 +592,16 @@ html[lang="fa"] .magnetic-link {
     transition-duration: 0.01ms !important;
   }
 
-  [data-depth-plane] {
-    transform: none !important;
-    opacity: 1 !important;
-    filter: none !important;
-  }
-
-  .depth-portal {
-    display: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
-/* Native anchor navigation and focus remain visible below the compact header. */
-:target {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
-}
-.skip-link {
-  position: fixed;
-  z-index: 1000;
-  top: 0.75rem;
-  inset-inline-start: 0.75rem;
-  transform: translateY(-180%);
-  background: var(--signal);
-  color: var(--ink);
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-}
-.skip-link:focus {
-  transform: translateY(0);
-}
-@media (max-width: 40rem) {
-  :root {
-    --header-height: 7rem;
+/* Forced colours: the system palette replaces ours, focus stays visible. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
   }
 }
