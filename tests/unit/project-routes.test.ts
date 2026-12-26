@@ -32,13 +32,14 @@ function verifyList(name: string): string[] {
 const removedSlugs = verifyList("removedSlugs");
 
 describe("case-study routes", () => {
-  it("lists the eight case studies in display order", () => {
+  it("lists the nine case studies in display order", () => {
     expect([...projectSlugs]).toEqual([
       "hesabo",
       "robook",
       "boof",
       "telsi-erp",
       "telsi-app",
+      "zino",
       "pts-guard",
       "3d-online-shop",
       "moradi-gallery",

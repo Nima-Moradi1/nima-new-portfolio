@@ -45,6 +45,9 @@ const covers = [
   { name: "robook/cover", page: "robook-cover.html" },
   { name: "robook/app", page: "robook-app.html" },
   { name: "robook/mobile", page: "robook-mobile.html" },
+  { name: "zino/cover", capture: "zino-home-desktop.webp" },
+  { name: "zino/studio", capture: "zino-3d-desktop.webp" },
+  { name: "zino/mobile", page: "zino-mobile.html" },
   { name: "pts-guard/cover", capture: "pts-home-fa-dark-desktop.webp" },
   {
     name: "pts-guard/catalogue",

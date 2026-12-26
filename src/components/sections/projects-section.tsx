@@ -18,7 +18,7 @@ const MAX_ROW_TECHNOLOGIES = 3;
 /**
  * - feature: the lead project, full width, cover beside the copy;
  * - card:    cover above the copy, in the asymmetric grid;
- * - wide:    closes the grid at full width, copy first;
+ * - wide:    a full-width card, copy first; two of them close the grid;
  * - row:     a compact row for the projects outside the featured set.
  */
 type CardLayout = "feature" | "card" | "wide" | "row";
@@ -29,6 +29,7 @@ const GRID_LAYOUTS: ReadonlyArray<{ layout: CardLayout; span: number }> = [
   { layout: "card", span: 5 },
   { layout: "card", span: 5 },
   { layout: "card", span: 7 },
+  { layout: "wide", span: 12 },
   { layout: "wide", span: 12 },
 ];
 

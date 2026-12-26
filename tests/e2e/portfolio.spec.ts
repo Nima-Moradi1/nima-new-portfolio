@@ -7,6 +7,7 @@ const caseStudySlugs = [
   "boof",
   "telsi-erp",
   "telsi-app",
+  "zino",
   "pts-guard",
   "3d-online-shop",
   "moradi-gallery",
@@ -182,7 +183,7 @@ test("keeps a readable static page when optional scripts are unavailable", async
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator("#work h3")).toHaveCount(9);
+  await expect(page.locator("#work h3")).toHaveCount(10);
   await expect(page.locator("#experience article")).toHaveCount(6);
   await expect(page.locator("#ai-engineering ol > li")).toHaveCount(4);
   await expect(page.locator("#contact a[href^='mailto:']")).toBeVisible();

@@ -191,9 +191,22 @@ b {
   flex-direction: column;
   gap: 5.2mm;
 }
+/* Page 2 carries four projects, so its leading and gaps are a step tighter. */
 .sheet-2 {
-  padding-top: 5.2mm;
-  gap: 4.6mm;
+  padding-top: 4.6mm;
+  gap: 3.8mm;
+}
+.sheet-2 :is(.about, .job li, .skills dd) {
+  line-height: 14px;
+}
+.sheet-2 .job + .job {
+  margin-top: 2.6mm;
+}
+.sheet-2 .job ul {
+  row-gap: 2px;
+}
+.sheet-2 h2 {
+  margin-bottom: 1.6mm;
 }
 .strip {
   display: flex;
@@ -326,11 +339,6 @@ h2::after {
 }
 
 /* ── Jobs and projects ───────────────────────────────────────────────────── */
-.standfirst {
-  margin: -0.6mm 0 2.2mm;
-  color: var(--muted);
-  line-height: 15px;
-}
 .job + .job {
   margin-top: 3.1mm;
 }
@@ -405,6 +413,17 @@ time {
   border: 1px solid var(--chip-line);
   border-radius: 5mm;
   background: var(--chip);
+  color: var(--accent-deep);
+}
+/* A single link sits beside the title and saves the row of chips. */
+.site {
+  padding: 0.55mm 1.9mm 0.6mm;
+  border: 1px solid var(--chip-line);
+  border-radius: 5mm;
+  background: var(--chip);
+  font-family: var(--mono);
+  font-size: 7.2pt;
+  line-height: 1.2;
   color: var(--accent-deep);
 }
 .links a b {

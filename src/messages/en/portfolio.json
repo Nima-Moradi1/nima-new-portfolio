@@ -597,6 +597,106 @@
       }
     },
     {
+      "id": "zino",
+      "title": "Zino",
+      "category": "E-commerce · Storefront and admin panel",
+      "role": "Software Engineer",
+      "period": "2026",
+      "summary": "Persian online store for home and kitchen organisers, with 3D product views, a cabinet-fit tool, discounted sets, safe checkout and an admin panel.",
+      "image": "/assets/projects/zino/cover.webp",
+      "imageAlt": "Zino home page in Persian with a wooden-handle dish rack, a headline about a dry and tidy sink side, and buttons for product sets and the cabinet-fit tool",
+      "imageWidth": 1600,
+      "imageHeight": 1000,
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "React Three Fiber",
+        "React Aria",
+        "TanStack Query",
+        "MobX",
+        "Zod",
+        "PWA / Service Worker",
+        "Vitest",
+        "Cypress"
+      ],
+      "impact": [
+        "63 products, 6 ready-made sets and 4 interactive 3D models, live at zinooshop.com.",
+        "A fit tool that subtracts the drain pipe and the door hinges before it says what fits a cabinet.",
+        "Prices come only from the server, and a repeated order request never creates a second order.",
+        "188 unit tests, and a Lighthouse accessibility score of 100 with no layout shift on the live home and product pages."
+      ],
+      "links": [
+        {
+          "id": "website",
+          "label": "Website",
+          "href": "https://zinooshop.com/"
+        }
+      ],
+      "href": "/projects/zino",
+      "featured": true,
+      "caseStudy": {
+        "title": "Zino: an online store that checks the fit before you buy",
+        "caption": "The public home page at zinooshop.com, in Persian.",
+        "sections": [
+          {
+            "title": "The business",
+            "paragraphs": [
+              "Zino is an Iranian online store for home and kitchen organisers: dish racks, under-sink drawers, wicker baskets, clothes racks, drying racks and picnic gear. The catalogue holds **63 products** for **six areas of the home**. Visitors can also start from a problem, such as a crowded under-sink cabinet or a rented flat where drilling is not an option.",
+              "The store sells sets as well as single items. **Six ready-made sets** carry a discount of 8 to 12%, and up to two items in a set can be swapped without losing it. A set of the customer's own choice earns 5, 10 or 12% for two, three or four items. Shops and companies can apply for a wholesale account with its own prices."
+            ]
+          },
+          {
+            "title": "My part in the team",
+            "paragraphs": [
+              "I built the frontend in **Next.js 16, React 19 and TypeScript**: the storefront, checkout, customer orders, the wholesale area and the admin panel. A teammate built the API in **Go and PostgreSQL** and the design prototype, and we worked against one written API contract.",
+              "I also ran a security round across the whole stack, with changes in the Go API, the database role and the Nginx configuration."
+            ]
+          },
+          {
+            "title": "Helping the customer decide",
+            "paragraphs": [
+              "The main question about an organiser is whether it fits. The fit tool takes the width, depth and height of a cabinet, subtracts the drain pipe and the door hinges, and lists the products that fit the space that is left.",
+              "Four products have an interactive 3D view in **Three.js and React Three Fiber**: drawers slide, baskets turn, and the under-sink unit can be placed inside a cabinet. The 3D code loads only when a visitor opens the view.",
+              "A three-step finder suggests products by room, problem and style. Filters, variants and cabinet sizes live in the address, so a shared link opens the same view."
+            ]
+          },
+          {
+            "title": "A checkout that is safe to retry",
+            "paragraphs": [
+              "The browser sends only product codes and quantities. The server calculates prices, discounts and shipping, and compares the total the customer saw when the order is placed. If a price changed in between, the customer sees the new total before paying.",
+              "Every order carries an **idempotency key**. When an answer is lost on a weak connection, the retry uses the same key, so one cart never becomes two orders. The customer is sent only to an allowlisted payment address, and the result page trusts only the order status from the server."
+            ]
+          },
+          {
+            "title": "Speed, security and quality",
+            "paragraphs": [
+              "Catalogue pages are prerendered and refreshed in the background. An installable **PWA** keeps visited pages available offline and never stores private ones. Lighthouse measures **100 for accessibility** and no layout shift on the live home and product pages.",
+              "The security round added rate limits per address and phone number, a least-privilege database role and shorter admin sessions, next to a CSP and protection against CSRF, XSS and open redirects. A probe script repeats the checks against a running site.",
+              "**188 unit tests** and Cypress flows cover the cart, sign-in, checkout and payment. The sitemap, structured data and llms.txt are generated from the live catalogue."
+            ]
+          }
+        ],
+        "gallery": [
+          {
+            "src": "/assets/projects/zino/studio.webp",
+            "alt": "Zino 3D view with a two-tier under-sink drawer unit on a wooden plinth, four products to choose from and zoom controls",
+            "width": 1600,
+            "height": 1000,
+            "caption": "The 3D view of an under-sink drawer unit, rendered in the browser."
+          },
+          {
+            "src": "/assets/projects/zino/mobile.webp",
+            "alt": "Zino home page and the cabinet-fit tool at phone width, in two phone outlines",
+            "width": 1600,
+            "height": 1000,
+            "caption": "The home page and the cabinet-fit tool at phone width."
+          }
+        ]
+      }
+    },
+    {
       "id": "pts-guard",
       "title": "PTS Guard",
       "category": "Industrial commerce · Full-stack",

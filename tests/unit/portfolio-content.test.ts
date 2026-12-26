@@ -96,6 +96,7 @@ describe("employer-focused content contract", () => {
       "boof",
       "telsi-erp",
       "telsi-app",
+      "zino",
       "pts-guard",
       "3d-online-shop",
       "moradi-gallery",
@@ -109,6 +110,7 @@ describe("employer-focused content contract", () => {
       "boof",
       "telsi-erp",
       "telsi-app",
+      "zino",
       "pts-guard",
     ]);
     expect(project("hesabo-platform").href).toBe("/projects/hesabo");
@@ -139,6 +141,9 @@ describe("employer-focused content contract", () => {
       "https://robook.co/",
       "https://robook.co/app",
       "https://play.google.com/store/apps/details?id=co.robook.app",
+    ]);
+    expect(project("zino").links.map((l) => l.href)).toEqual([
+      "https://zinooshop.com/",
     ]);
     expect(project("pts-guard").links.map((l) => l.href)).toEqual([
       "https://ptsguardco.com/",
@@ -176,7 +181,7 @@ describe("employer-focused content contract", () => {
 
   it("writes every case study as four or five short sections", () => {
     const studies = portfolio.projects.filter((p) => p.caseStudy);
-    expect(studies).toHaveLength(8);
+    expect(studies).toHaveLength(9);
     for (const item of studies) {
       const sections = item.caseStudy?.sections ?? [];
       expect(sections.length, item.id).toBeGreaterThanOrEqual(4);
@@ -193,6 +198,7 @@ describe("employer-focused content contract", () => {
       }
     }
     expect(project("robook").caseStudy?.gallery).toHaveLength(2);
+    expect(project("zino").caseStudy?.gallery).toHaveLength(2);
     expect(project("pts-guard").caseStudy?.gallery).toHaveLength(2);
   });
 

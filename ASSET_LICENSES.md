@@ -46,6 +46,7 @@ Captured on 25 December 2026 with headless Chromium as a signed-out visitor: no 
 - `public/assets/projects/hesabo/cover.webp`: the public sign-in page of panel.hesabo.app, cropped to the form, and the first intro screen of the employee app at hesabo.app, placed in a browser outline and a phone outline drawn in CSS.
 - `public/assets/projects/robook/cover.webp`, `app.webp` and `mobile.webp`: robook.co and robook.co/app at desktop and phone width. Cropped above the book shelf and the experts band, so no third-party book cover and no portrait of a named person is included.
 - `public/assets/projects/pts-guard/cover.webp`, `catalogue.webp` and `mobile.webp`: ptsguardco.com. The Persian home page in dark theme, the English product search, and the Persian home page and one product page at phone width. First viewport only: the footer and the contact details are not included. Catalogue product names and product photographs belong to their manufacturers.
+- `public/assets/projects/zino/cover.webp`, `studio.webp` and `mobile.webp`: zinooshop.com, captured on 26 December 2026. The Persian home page, the 3D view of an under-sink drawer unit, and the home page and the cabinet-fit tool at phone width. Product photographs, 3D models and the logo belong to Zino.
 - `public/assets/projects/lingo-learn/cover.webp`: the home page of lingo-learn.ir at 1600x1000, scrolled 150 px. The figures visible in it are the site's own statements.
 
 ### Original diagrams

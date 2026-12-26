@@ -19,7 +19,7 @@ export const siteUrl = configuredSiteUrl.replace(/\/$/, "");
  * JSON-LD `dateModified` and the llms files all read this one constant, so
  * bump it whenever the message catalogs or the résumé change.
  */
-export const CONTENT_UPDATED = "2026-12-25";
+export const CONTENT_UPDATED = "2026-12-26";
 
 /**
  * Site facts that are not copy. Everything a reader sees (names, roles,

@@ -37,6 +37,11 @@ export const workSchemas: Record<ProjectSlug, WorkSchema> = {
   boof: { type: "CreativeWork", credit: "contributor" },
   "telsi-erp": { type: "CreativeWork", credit: "contributor" },
   "telsi-app": { type: "CreativeWork", credit: "contributor" },
+  zino: {
+    type: "WebSite",
+    credit: "contributor",
+    productLanguages: ["fa"],
+  },
   "pts-guard": {
     type: "WebSite",
     credit: "creator",

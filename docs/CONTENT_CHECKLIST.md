@@ -2,7 +2,7 @@
 
 - [x] Identity, role, availability, email and positioning match the content brief of the December 2026 update.
 - [x] Six roles, dates, employers, summaries, highlights, and technologies use facts from the content brief.
-- [x] Nine projects are present, eight with a case study. Confidential, internal and pre-release projects carry a status chip and no external links.
+- [x] Ten projects are present, nine with a case study. Confidential, internal and pre-release projects carry a status chip and no external links.
 - [x] LinkedIn and GitHub point to Nima Moradirad's supplied profiles.
 - [x] Education and language proficiency are included.
 - [x] The résumé PDF is linked from the header, the hero and the contact section.

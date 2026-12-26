@@ -5,9 +5,9 @@ Employer-focused portfolio for Nima Moradirad, Software Engineer, App Developer 
 ## What visitors can inspect
 
 - A hero whose single H1 carries the name and the role, with work and résumé links, available without a loading gate.
-- Professional experience first, then skills, the AI-driven engineering workflow, then projects. Selected work is Hesabo, Robook, Boof, Telsi ERP, Telsi 2.0 and PTS Guard; 3D Online Shop, Moradi Gallery and Lingo Learn follow as earlier work.
+- Professional experience first, then skills, the AI-driven engineering workflow, then projects. Selected work is Hesabo, Robook, Boof, Telsi ERP, Telsi 2.0, Zino and PTS Guard; 3D Online Shop, Moradi Gallery and Lingo Learn follow as earlier work.
 - Six professional role entries in a vertical chronology, eight capability groups that each link to a case study, About, education, languages, and direct contact links.
-- Eight case studies with role, period, impact, engineering decisions, a cover image and public links. Confidential, internal and pre-release projects carry a neutral status chip and link nowhere outside the site.
+- Nine case studies with role, period, impact, engineering decisions, a cover image and public links. Confidential, internal and pre-release projects carry a neutral status chip and link nowhere outside the site.
 - An optional workstation scene. Its default still is a genuine capture of the existing scene; the Three.js code loads only after **Explore 3D**. A conventional header control changes theme independently.
 - The original selectable-text, two-page résumé supplied by the owner. The original public URL is retained.
 
@@ -37,7 +37,7 @@ Playwright browser checks can use installed Chrome. Set `PLAYWRIGHT_CHROME=1` wh
 
 Edit `src/messages/{en,fa,de}/portfolio.json` for identity, chronology, projects, skills, the AI-driven engineering block, education, and social profiles. `common.json` holds interface labels. `src/types/portfolio.ts` is the content contract; every locale keeps the same keys, ids, image paths and link destinations.
 
-Case studies live at `/projects/<slug>` with the usual locale prefix: `hesabo`, `robook`, `boof`, `telsi-erp`, `telsi-app`, `pts-guard`, `3d-online-shop` and `moradi-gallery`. `projectSlugs` in `src/content/project-evidence.ts` is the registry. Each slug needs one 18-line wrapper folder under `src/app/[locale]/projects/`, one project with `href: "/projects/<slug>"` and a `caseStudy` in every locale, and one entry in `caseStudySlugs` in `deploy/verify.mjs`. The sitemap and the share image are derived from the registry and the project's cover. `tests/unit/project-routes.test.ts` fails when any of these drift apart.
+Case studies live at `/projects/<slug>` with the usual locale prefix: `hesabo`, `robook`, `boof`, `telsi-erp`, `telsi-app`, `zino`, `pts-guard`, `3d-online-shop` and `moradi-gallery`. `projectSlugs` in `src/content/project-evidence.ts` is the registry. Each slug needs one 18-line wrapper folder under `src/app/[locale]/projects/`, one project with `href: "/projects/<slug>"` and a `caseStudy` in every locale, and one entry in `caseStudySlugs` in `deploy/verify.mjs`. The sitemap and the share image are derived from the registry and the project's cover. `tests/unit/project-routes.test.ts` fails when any of these drift apart.
 
 A project's `href` is its internal case study only. Public destinations go in `links` (id, localized label, https URL) and always open in a new tab with `rel="noopener noreferrer"`. A project with a `badge` (`confidential`, `internal` or `pre-release`) has no links at all. To retire a project, delete its route folder, content and assets and add its slug to `removedSlugs` in `deploy/verify.mjs`, which checks after every deploy that the route answers 404.
 

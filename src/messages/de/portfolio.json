@@ -597,6 +597,106 @@
       }
     },
     {
+      "id": "zino",
+      "title": "Zino",
+      "category": "E-Commerce · Shop und Admin-Panel",
+      "role": "Software Engineer",
+      "period": "2026",
+      "summary": "Persischer Onlineshop für Ordnungssysteme in Haushalt und Küche, mit 3D-Produktansichten, Schrank-Passprüfung, Sets mit Rabatt, sicherem Checkout und Admin-Panel.",
+      "image": "/assets/projects/zino/cover.webp",
+      "imageAlt": "Persische Startseite von Zino mit einem Abtropfgestell mit Holzgriffen, einer Überschrift zum trockenen, aufgeräumten Spülbereich und Schaltflächen für Sets und Passprüfung",
+      "imageWidth": 1600,
+      "imageHeight": 1000,
+      "technologies": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS 4",
+        "React Three Fiber",
+        "React Aria",
+        "TanStack Query",
+        "MobX",
+        "Zod",
+        "PWA / Service Worker",
+        "Vitest",
+        "Cypress"
+      ],
+      "impact": [
+        "63 Produkte, 6 fertige Sets und 4 interaktive 3D-Modelle, live unter zinooshop.com.",
+        "Eine Passprüfung, die Abflussrohr und Türscharniere abzieht, bevor sie sagt, was in den Schrank passt.",
+        "Preise kommen nur vom Server, und eine wiederholte Bestellanfrage erzeugt nie eine zweite Bestellung.",
+        "188 Unit-Tests sowie 100 Punkte für Barrierefreiheit in Lighthouse ohne Layout-Verschiebung auf der Live-Startseite und einer Produktseite."
+      ],
+      "links": [
+        {
+          "id": "website",
+          "label": "Website",
+          "href": "https://zinooshop.com/"
+        }
+      ],
+      "href": "/projects/zino",
+      "featured": true,
+      "caseStudy": {
+        "title": "Zino: ein Onlineshop, der vor dem Kauf prüft, ob es passt",
+        "caption": "Die öffentliche Startseite unter zinooshop.com, auf Persisch.",
+        "sections": [
+          {
+            "title": "Das Geschäft",
+            "paragraphs": [
+              "Zino ist ein iranischer Onlineshop für Ordnungssysteme in Haushalt und Küche: Abtropfgestelle, Schubladen für den Spülenschrank, Körbe aus Korbgeflecht, Kleiderständer, Wäscheständer und Picknickzubehör. Der Katalog umfasst **63 Produkte** für **sechs Wohnbereiche**. Besucher können auch von einem Problem ausgehen, etwa einem überfüllten Spülenschrank oder einer Mietwohnung, in der nicht gebohrt werden darf.",
+              "Der Shop verkauft Sets und Einzelstücke. **Sechs fertige Sets** sind 8 bis 12\u00a0% günstiger, und bis zu zwei Teile lassen sich tauschen, ohne den Rabatt zu verlieren. Ein selbst zusammengestelltes Set bringt 5, 10 oder 12\u00a0% bei zwei, drei oder vier Teilen. Geschäfte und Unternehmen können ein Großhandelskonto mit eigenen Preisen beantragen."
+            ]
+          },
+          {
+            "title": "Mein Anteil im Team",
+            "paragraphs": [
+              "Ich habe das Frontend mit **Next.js 16, React 19 und TypeScript** gebaut: Shop, Checkout, Kundenbestellungen, Großhandelsbereich und Admin-Panel. Die API in **Go und PostgreSQL** und der Design-Prototyp stammen aus dem Team, und wir haben mit einem gemeinsamen, schriftlichen API-Vertrag gearbeitet.",
+              "Außerdem habe ich eine Sicherheitsrunde über den gesamten Stack durchgeführt, mit Änderungen an der Go-API, der Datenbankrolle und der Nginx-Konfiguration."
+            ]
+          },
+          {
+            "title": "Entscheidungshilfe für Kunden",
+            "paragraphs": [
+              "Die wichtigste Frage bei einem Ordnungssystem ist, ob es passt. Die Passprüfung nimmt Breite, Tiefe und Höhe eines Schranks, zieht Abflussrohr und Türscharniere ab und zeigt die Produkte, die in den verbleibenden Raum passen.",
+              "Vier Produkte haben eine interaktive 3D-Ansicht mit **Three.js und React Three Fiber**: Schubladen gleiten, Körbe drehen sich, und das Modell für den Spülenschrank lässt sich in einem Schrank zeigen. Der 3D-Code lädt erst, wenn jemand die Ansicht öffnet.",
+              "Eine Suche in drei Schritten schlägt Produkte nach Raum, Problem und Stil vor. Filter, Varianten und Schrankmaße stehen in der Adresse, sodass ein geteilter Link dieselbe Ansicht öffnet."
+            ]
+          },
+          {
+            "title": "Ein Checkout, der Wiederholungen verträgt",
+            "paragraphs": [
+              "Der Browser sendet nur Artikelnummern und Mengen. Preise, Rabatte und Versand berechnet der Server, und beim Absenden der Bestellung gleicht er die Summe ab, die der Kunde gesehen hat. Hat sich ein Preis geändert, sieht der Kunde die neue Summe vor der Zahlung.",
+              "Jede Bestellung trägt einen **Idempotency-Key**. Geht eine Antwort bei schwacher Verbindung verloren, nutzt der nächste Versuch denselben Schlüssel, und aus einem Warenkorb werden nie zwei Bestellungen. Die Weiterleitung führt nur zu einer freigegebenen Zahlungsadresse, und die Ergebnisseite vertraut allein dem Bestellstatus vom Server."
+            ]
+          },
+          {
+            "title": "Tempo, Sicherheit und Qualität",
+            "paragraphs": [
+              "Katalogseiten sind vorgerendert und werden im Hintergrund aktualisiert. Eine installierbare **PWA** hält besuchte Seiten offline bereit und speichert nie private Seiten. Lighthouse misst **100 für Barrierefreiheit** und keine Layout-Verschiebung auf der Live-Startseite und einer Produktseite.",
+              "Die Sicherheitsrunde brachte Rate Limits pro Adresse und Telefonnummer, eine Datenbankrolle mit minimalen Rechten und kürzere Admin-Sessions, neben einer CSP und Schutz vor CSRF, XSS und offenen Weiterleitungen. Ein Prüfskript wiederholt die Tests gegen eine laufende Website.",
+              "**188 Unit-Tests** und Cypress-Abläufe decken Warenkorb, Anmeldung, Checkout und Zahlung ab. Sitemap, strukturierte Daten und llms.txt entstehen aus dem Live-Katalog."
+            ]
+          }
+        ],
+        "gallery": [
+          {
+            "src": "/assets/projects/zino/studio.webp",
+            "alt": "3D-Ansicht von Zino mit einem zweistöckigen Schubladenelement für den Spülenschrank auf einem Holzsockel, vier wählbaren Produkten und Zoom-Tasten",
+            "width": 1600,
+            "height": 1000,
+            "caption": "Die 3D-Ansicht eines Schubladenelements für den Spülenschrank, im Browser gerendert."
+          },
+          {
+            "src": "/assets/projects/zino/mobile.webp",
+            "alt": "Startseite von Zino und die Schrank-Passprüfung in Smartphone-Breite, in zwei Smartphone-Rahmen",
+            "width": 1600,
+            "height": 1000,
+            "caption": "Die Startseite und die Schrank-Passprüfung in Smartphone-Breite."
+          }
+        ]
+      }
+    },
+    {
       "id": "pts-guard",
       "title": "PTS Guard",
       "category": "Industriehandel · Full-Stack",

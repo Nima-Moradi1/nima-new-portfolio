@@ -19,6 +19,7 @@ const caseStudySlugs = [
   "boof",
   "telsi-erp",
   "telsi-app",
+  "zino",
   "pts-guard",
   "3d-online-shop",
   "moradi-gallery",
